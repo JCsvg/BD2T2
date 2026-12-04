@@ -25,6 +25,7 @@ Com essa lista, a recomendação soma a similaridade dos vizinhos que curtiram c
 \print{e05-recomenda-gds}{Recomendação somando a similaridade dos vizinhos.}
 
 \subsection{PageRank e limpeza}
-O \textbf{PageRank} roda na mesma projeção e dá a cada filme uma pontuação que cresce com o número de usuários que gostaram dele (Figura~\ref{fig:e06-pagerank}). O resultado não é personalizado: é um ranking geral dos filmes mais curtidos, que serve de comparação com as listas individuais. Por fim, a projeção foi descartada com \texttt{CALL gds.graph.drop('curtidas')}, porque ocupa memória.
+O \textbf{PageRank} roda na mesma projeção e dá a cada filme uma pontuação que cresce com o número de usuários que gostaram dele (Figura~\ref{fig:e06-pagerank}). O resultado não é personalizado: é um ranking geral dos filmes mais curtidos, que serve de comparação com as listas individuais. Por fim, a projeção foi descartada, porque ocupa memória (Figura~\ref{fig:e07-limpa}).
 
 \print{e06-pagerank}{PageRank dos filmes na projeção de ``curtidas''.}
+\print{e07-limpa}{Projeção removida da memória.}

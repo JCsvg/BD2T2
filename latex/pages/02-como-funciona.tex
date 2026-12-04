@@ -9,17 +9,9 @@ O Neo4j guarda os dados como um \textbf{grafo de propriedades}. Os blocos são q
   \item \textbf{propriedade}: um par chave e valor, que pode estar em nós e em relações.
 \end{itemize}
 
-A Figura~\ref{fig:exemplo-grafo} mostra um trecho do dataset desta forma. O papel do ator no filme não é propriedade de nenhum dos dois nós, é propriedade da relação que liga os dois.
+A Figura~\ref{fig:b00-exemplo-keanu} mostra um trecho do dataset desta forma: o nó do ator Keanu Reeves, o nó do filme Matrix e a relação \texttt{ACTED\_IN} entre eles. O papel do ator no filme (\texttt{role}) não é propriedade de nenhum dos dois nós, é propriedade da relação que liga os dois, como mostra a Figura~\ref{fig:d02-keanu}.
 
-\begin{figure}[H]\centering
-\begin{tikzpicture}[n/.style={circle,draw=verde,line width=1.2pt,fill=cinza,minimum size=2.2cm,align=center,font=\small},
-  r/.style={-{Stealth},thick,verde}]
-  \node[n](a){\textbf{Actor}\\ name:\\ Keanu Reeves};
-  \node[n,right=5.2cm of a](m){\textbf{Movie}\\ title:\\ Matrix, The};
-  \draw[r](a)--node[above,font=\ttfamily\footnotesize]{ACTED\_IN}node[below,font=\footnotesize,align=center]{role: Neo}(m);
-\end{tikzpicture}
-\caption{Dois nós e uma relação com propriedade (esquema ilustrativo).}\label{fig:exemplo-grafo}
-\end{figure}
+\printw{0.7}{b00-exemplo-keanu}{Dois nós e uma relação, desenhados pelo Neo4j Browser.}
 
 \subsection{Armazenamento e consultas}
 O Neo4j é um banco de grafos nativo: as relações são guardadas junto dos nós e cada nó aponta para as suas relações. Segundo a documentação, isso faz com que percorrer uma relação custe pouco e não dependa do tamanho total do banco. Em um banco relacional, o mesmo caminho é calculado por junções entre tabelas em cada consulta.
@@ -47,18 +39,9 @@ A linguagem de consulta é o \textbf{Cypher}. Ela é declarativa e desenha o pad
 \end{table}
 
 \subsection{Comparação com o modelo relacional}
-Para a pergunta ``quem atuou em Matrix?'', a consulta em SQL junta três tabelas, e a em Cypher descreve o caminho. O SQL abaixo é só ilustrativo, sobre um esquema hipotético, e não foi executado.
+Para a pergunta ``quem atuou em Matrix?'', a consulta em SQL junta três tabelas (Figura~\ref{fig:n03-sql}), e a em Cypher descreve o caminho, como na Figura~\ref{fig:d01-matrix}. O SQL é só ilustrativo, sobre um esquema hipotético, e não foi executado.
 
-\begin{lstlisting}[float=!ht,caption={Mesma pergunta em SQL (esquema hipotético) e em Cypher.}]
-SELECT p.nome
-FROM pessoa p
-JOIN atuacao a ON a.pessoa_id = p.id
-JOIN filme f   ON f.id = a.filme_id
-WHERE f.titulo = 'Matrix, The';
-
-MATCH (p:Person)-[:ACTED_IN]->(:Movie {title: 'Matrix, The'})
-RETURN p.name
-\end{lstlisting}
+\printw{0.8}{n03-sql}{Consulta em SQL (esquema hipotético, não executada), aberta no Neovim.}
 
 A diferença cresce com o tamanho do caminho. Achar o menor caminho entre dois atores, como na Seção~\ref{sec:consultas}, exigiria no SQL uma consulta recursiva. No Cypher é uma linha com \texttt{SHORTEST}.
 

@@ -15,15 +15,15 @@ mkdir -p dados/recommendations
 # 1) banco vazio e primeiros passos
 $C down
 docker volume rm src_neo4j_bd2t2_data >/dev/null 2>&1 || true
-$C up -d; espera
+bash src/comandos/01-subir.sh; espera
 node src/prints/prints.mjs a
 
 # 2) carrega o dump no banco neo4j (substitui o conteúdo) e roda o resto
-$C stop
-docker run --rm -v "$PWD/dados/recommendations":/dumps:ro -v src_neo4j_bd2t2_data:/data \
-  neo4j:5.26.33 neo4j-admin database load neo4j --from-path=/dumps --overwrite-destination=true
-$C up -d; espera
+bash src/comandos/02-carregar-dump.sh; espera
 node src/prints/prints.mjs b c d e
 
-# 3) print do repositório no GitHub
+# 3) print do repositório no GitHub e prints do nvim (comandos fora do Neo4j)
 node src/prints/prints.mjs github
+src/prints/nvim.sh src/comandos/01-subir.sh latex/figuras/n01-subir.png 64
+src/prints/nvim.sh src/comandos/02-carregar-dump.sh latex/figuras/n02-carregar-dump.png 64
+src/prints/nvim.sh src/comandos/matrix.sql latex/figuras/n03-sql.png 64

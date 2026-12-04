@@ -25,14 +25,9 @@ O dataset termina em 2016, então foi inserido um filme de 2024, \emph{Ainda Est
 \printw{0.72}{c08-salles-grafo}{Filmes do Walter Salles com os atores.}
 
 \subsection{Apagar um nó}
-Tentar apagar o filme novo com \texttt{DELETE} dá erro, porque o nó ainda tem relações (Figura~\ref{fig:c09-erro-delete}). Para apagar um nó junto com as relações existe o \texttt{DETACH DELETE}. Ele foi testado em um usuário temporário, criado só para isso, com uma avaliação do Matrix.
+Tentar apagar o filme novo com \texttt{DELETE} dá erro, porque o nó ainda tem relações (Figura~\ref{fig:c09-erro-delete}). Para apagar um nó junto com as relações existe o \texttt{DETACH DELETE}. Ele foi testado em um usuário temporário, criado só para isso (Figuras~\ref{fig:c10-cria-teste} e~\ref{fig:c11-detach}).
 
 \print{c09-erro-delete}{O \texttt{DELETE} recusa apagar um nó com relações.}
 
-\begin{lstlisting}
-MATCH (m:Movie {title: 'Matrix, The'})
-CREATE (:User {userId: 'teste', name: 'Teste'})-[:RATED {rating: 1.0}]->(m)
-
-MATCH (u:User {userId: 'teste'})
-DETACH DELETE u
-\end{lstlisting}
+\print{c10-cria-teste}{Usuário temporário com uma avaliação do Matrix.}
+\print{c11-detach}{\texttt{DETACH DELETE} apaga o nó e a relação.}

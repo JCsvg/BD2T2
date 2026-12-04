@@ -38,6 +38,7 @@ export async function entrar(b) {
     for (let i = 0; i < 60; i++) { await sleep(500); if (await b.ev(`!!document.querySelector('input[type=password]')`)) break; }
     await sleep(1500);
     await b.ev(`(()=>{const e=document.querySelector('input[type=password]');if(e){e.focus();e.click()}})()`);
+    await b.key('a', 'KeyA', 65, 2);
     await b.send('Input.insertText', {text: 'bd2t2-senha-local'});
     await sleep(300);
     await b.click('Connect');
