@@ -1,0 +1,10 @@
+$ docker exec neo4j-bd2t2 cypher-shell -u neo4j -p "$SENHA" "MATCH (n) RETURN labels(n)[0] AS rotulo, count(*) AS total ORDER BY total DESC;"
++----------------------+
+| rotulo    | total    |
++----------------------+
+| "Filme"   | 9742     |
+| "Usuario" | 610      |
+| "Genero"  | 19       |
++----------------------+
+
+3 rows

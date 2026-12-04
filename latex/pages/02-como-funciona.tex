@@ -1,0 +1,68 @@
+\section{Como o Neo4j funciona}\label{sec:funciona}
+
+\subsection{Grafo de propriedades}
+O Neo4j guarda os dados como um \textbf{grafo de propriedades}. Os blocos são quatro:
+\begin{itemize}
+  \item \textbf{nó}: uma entidade, como um ator ou um filme;
+  \item \textbf{rótulo}: o tipo do nó (\texttt{Actor}, \texttt{Movie}). Um nó pode ter mais de um, e no dataset usado o Keanu Reeves tem três (\texttt{Actor}, \texttt{Director} e \texttt{Person});
+  \item \textbf{relação}: uma ligação com tipo e direção entre dois nós, como \texttt{ACTED\_IN}. Toda relação tem exatamente um nó de origem e um de destino;
+  \item \textbf{propriedade}: um par chave e valor, que pode estar em nós e em relações.
+\end{itemize}
+
+A Figura~\ref{fig:exemplo-grafo} mostra um trecho do dataset desta forma. O papel do ator no filme não é propriedade de nenhum dos dois nós, é propriedade da relação que liga os dois.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[n/.style={circle,draw=verde,line width=1.2pt,fill=cinza,minimum size=2.2cm,align=center,font=\small},
+  r/.style={-{Stealth},thick,verde}]
+  \node[n](a){\textbf{Actor}\\ name:\\ Keanu Reeves};
+  \node[n,right=5.2cm of a](m){\textbf{Movie}\\ title:\\ Matrix, The};
+  \draw[r](a)--node[above,font=\ttfamily\footnotesize]{ACTED\_IN}node[below,font=\footnotesize,align=center]{role: Neo}(m);
+\end{tikzpicture}
+\caption{Dois nós e uma relação com propriedade (esquema ilustrativo).}\label{fig:exemplo-grafo}
+\end{figure}
+
+\subsection{Armazenamento e consultas}
+O Neo4j é um banco de grafos nativo: as relações são guardadas junto dos nós e cada nó aponta para as suas relações. Segundo a documentação, isso faz com que percorrer uma relação custe pouco e não dependa do tamanho total do banco. Em um banco relacional, o mesmo caminho é calculado por junções entre tabelas em cada consulta.
+
+Os índices servem para achar o \textbf{ponto de partida} de uma consulta, como o nó do filme com um certo título. A partir dali o banco segue as relações. As \textbf{constraints} impõem regras aos dados. Na edição Community, usada aqui, só a de unicidade (\texttt{IS UNIQUE}) funciona. As de existência e de chave exigem a edição Enterprise, e isso foi confirmado por erro ao testar. As transações seguem o modelo ACID.
+
+\subsection{Cypher}
+A linguagem de consulta é o \textbf{Cypher}. Ela é declarativa e desenha o padrão procurado em formato de texto: nós entre parênteses e relações entre colchetes com uma seta. O padrão \texttt{(p:Person)-[:ACTED\_IN]->(m:Movie)} lê-se como ``uma pessoa que atuou em um filme''. Os comandos usados neste trabalho aparecem na Tabela~\ref{tab:cypher}.
+
+\begin{table}[H]\centering
+\caption{Comandos do Cypher usados no estudo.}\label{tab:cypher}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{}}\toprule
+\textbf{Comando} & \textbf{Para que serve}\\\midrule
+\texttt{MATCH}, \texttt{WHERE} & achar e filtrar padrões\\
+\texttt{RETURN}, \texttt{ORDER BY}, \texttt{LIMIT} & escolher, ordenar e limitar o resultado\\
+\texttt{count}, \texttt{avg}, \texttt{collect} & agregar linhas\\
+\texttt{CREATE}, \texttt{MERGE} & criar dados (o \texttt{MERGE} só cria se ainda não existir)\\
+\texttt{SET}, \texttt{REMOVE} & alterar e remover propriedades\\
+\texttt{DELETE}, \texttt{DETACH DELETE} & apagar relações e nós\\
+\texttt{UNWIND}, \texttt{WITH} & percorrer listas e encadear etapas\\
+\texttt{SHORTEST} & menor caminho entre dois nós\\
+\texttt{PROFILE} & mostrar o plano e o custo da execução\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparação com o modelo relacional}
+Para a pergunta ``quem atuou em Matrix?'', a consulta em SQL junta três tabelas, e a em Cypher descreve o caminho. O SQL abaixo é só ilustrativo, sobre um esquema hipotético, e não foi executado.
+
+\begin{lstlisting}[float=!ht,caption={Mesma pergunta em SQL (esquema hipotético) e em Cypher.}]
+SELECT p.nome
+FROM pessoa p
+JOIN atuacao a ON a.pessoa_id = p.id
+JOIN filme f   ON f.id = a.filme_id
+WHERE f.titulo = 'Matrix, The';
+
+MATCH (p:Person)-[:ACTED_IN]->(:Movie {title: 'Matrix, The'})
+RETURN p.name
+\end{lstlisting}
+
+A diferença cresce com o tamanho do caminho. Achar o menor caminho entre dois atores, como na Seção~\ref{sec:consultas}, exigiria no SQL uma consulta recursiva. No Cypher é uma linha com \texttt{SHORTEST}.
+
+\subsection{Para que serve e a biblioteca GDS}
+Bancos de grafos costumam ser usados onde as ligações importam tanto quanto os dados: recomendação, detecção de fraude, redes sociais, gestão de redes de computadores e investigação de crimes. O repositório de exemplos do Neo4j traz bases prontas para vários desses casos.
+
+O Neo4j também tem a biblioteca \textbf{Graph Data Science (GDS)}, com algoritmos como similaridade entre nós e PageRank. Ela trabalha em uma cópia do grafo na memória, a \textbf{projeção}: o grafo é projetado, o algoritmo roda e a projeção é descartada. A Seção~\ref{sec:recomendacao} usa dois deles.

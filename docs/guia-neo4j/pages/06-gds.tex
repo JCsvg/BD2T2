@@ -1,0 +1,206 @@
+\section{Algoritmos de grafo com a GDS}
+\label{sec:gds}
+
+A biblioteca Graph Data Science (GDS) roda algoritmos de grafo sobre uma cópia
+do grafo em memória. A Aula 4 cobre travessia (BFS, DFS), centralidade
+(grau, proximidade, intermediação), componentes conexos, k-core e k-NN. Esta
+seção segue a Aula 4 e acrescenta PageRank, Louvain e Dijkstra, que o manual da
+GDS documenta. Os exemplos usam o grafo da seção \ref{sec:exemplo}.
+
+\textbf{Nada desta seção foi executado.} Os nomes de procedimentos e as colunas de
+saída de PageRank, Louvain, WCC, grau, proximidade, Dijkstra, BFS e
+\texttt{gds.graph.project} foram conferidos nas páginas do manual da GDS
+em 15/11/2026. Intermediação, SCC, k-core, DFS e k-NN seguem só a Aula 4.
+
+\subsection{Projeção e modos de execução}
+
+A GDS não lê o banco direto. Primeiro se cria uma \emph{projeção}: um subgrafo
+(rótulos e tipos de relação escolhidos) copiado para a memória e guardado
+no catálogo com um nome. Depois cada algoritmo recebe o nome do grafo
+(Aula 4).
+
+\origem{Aula 4 e manual da GDS (gds.graph.project), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+// grafo de citações, na direção do banco (quem cita -> quem é citado)
+CALL gds.graph.project('citacoes', 'Artigo', {CITA: {orientation: 'NATURAL'}})
+YIELD graphName, nodeCount, relationshipCount;
+
+// o mesmo grafo sem direção, para componentes e comunidades
+CALL gds.graph.project('citacoes_nd', 'Artigo', {CITA: {orientation: 'UNDIRECTED'}});
+
+// rede inteira (autores, artigos, temas), sem direção
+CALL gds.graph.project('rede', ['Autor', 'Artigo', 'Tema'],
+  { ESCREVEU: {orientation: 'UNDIRECTED'},
+    CITA:     {orientation: 'UNDIRECTED'},
+    TRATA_DE: {orientation: 'UNDIRECTED'} });
+
+CALL gds.graph.list() YIELD graphName, nodeCount, relationshipCount;
+CALL gds.graph.drop('citacoes');
+\end{cyphercode}
+
+A orientação da relação vem do manual: \texttt{NATURAL} mantém a direção do
+banco, \texttt{REVERSE} inverte e \texttt{UNDIRECTED} carrega cada relação nos
+dois sentidos. A Aula 4 também mostra a projeção por consulta Cypher
+(\texttt{MATCH ... RETURN gds.graph.project(nome, s, t)}). Na
+\texttt{gds.graph.project} com rótulos, escrever \verb|["City","City"]| (Aula 4,
+k-core) repete o rótulo à toa. Um basta.
+
+Cada algoritmo tem sufixos que são os \emph{modos}. A Aula 4 lista três
+(\texttt{stream}, \texttt{stats}, \texttt{mutate}) e diz que \texttt{mutate}
+``persiste como propriedade de nó''. O manual da GDS (página do PageRank)
+lista quatro e diz outra coisa:
+
+\begin{itemize}
+  \item \texttt{stream}: devolve uma linha por nó, sem efeito colateral. É o modo
+    usado nas aulas.
+  \item \texttt{stats}: devolve um resumo (tempo, distribuição dos valores).
+  \item \texttt{mutate}: grava o resultado como propriedade no grafo \emph{em
+    memória}, não no banco.
+  \item \texttt{write}: grava como propriedade de nó no \emph{banco}.
+\end{itemize}
+
+Então a Aula 4 erra ao dizer que \texttt{mutate} persiste. Quem persiste é o
+\texttt{write}.
+
+O ID que sai dos algoritmos (\texttt{nodeId}) é interno da GDS. A função
+\verb|gds.util.asNode(nodeId)| devolve o nó, de onde se lê \texttt{.titulo}.
+
+\subsection{Algoritmos}
+
+\subsubsection{Centralidade de grau}
+
+\emph{Para que serve}: conta relações por nó. Com a orientação \texttt{REVERSE}
+conta as que chegam, o que no domínio é o número de citações recebidas. A
+orientação padrão (\texttt{NATURAL}) conta as que saem; \texttt{UNDIRECTED}
+soma as duas (manual, Aula 4).
+
+\origem{Aula 4 (gds.degree.stream), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+CALL gds.degree.stream('citacoes', {orientation: 'REVERSE'})
+YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).titulo AS artigo, score AS citacoesRecebidas
+ORDER BY citacoesRecebidas DESC;
+\end{cyphercode}
+
+\emph{Saída}: \texttt{score} é um decimal (o grau). Maior é mais citado. Nota:
+os exemplos do manual invertem a direção ao projetar, e não vi a página
+dizer como \texttt{orientation} no \texttt{stream} interage com a
+projeção \texttt{NATURAL}. Conferir o resultado contra a contagem manual
+(consulta 3 da seção \ref{sec:exemplo}).
+
+\subsubsection{PageRank}
+
+\emph{Para que serve}: mede a importância de um nó pelo número de relações que
+chegam e pela importância de quem as manda. Um artigo citado por artigos
+muito citados pontua mais que um citado por artigos isolados. A Aula 1 o cita
+como exemplo clássico (influência de páginas web).
+
+\origem{manual da GDS (PageRank), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+CALL gds.pageRank.stream('citacoes', {maxIterations: 20, dampingFactor: 0.85})
+YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).titulo AS artigo, score
+ORDER BY score DESC;
+\end{cyphercode}
+
+\emph{Saída}: \texttt{score} decimal, maior é mais importante. Os padrões do
+manual são 20 iterações e fator de amortecimento 0,85.
+
+\subsubsection{Proximidade e intermediação}
+
+\emph{Proximidade} (closeness): quão perto o nó está de todos os outros,
+pela distância do caminho mínimo. A fórmula crua da Aula 4 é
+$1/\sum_y d(x,y)$ (no slide, nó E: $1/9 = 0{,}11$) e a normalizada é
+$(|G|-1)/\sum_y d(x,y)$ (E: $7/9 = 0{,}77$). Pelo manual, a GDS devolve a
+versão normalizada, e a opção \texttt{useWassermanFaust: true} serve para
+grafo desconectado. Num grafo de citações desconexo, isso importa.
+
+\emph{Intermediação} (betweenness): quantos caminhos mínimos entre pares de
+nós passam pelo nó. Acha pontes e gargalos. A Aula 4 mostra
+\texttt{gds.betweenness.stream} e avisa que para grafo não direcionado a
+projeção tem de ser \texttt{UNDIRECTED}.
+
+\origem{Aula 4 (closeness e betweenness), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+CALL gds.closeness.stream('citacoes_nd') YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).titulo AS artigo, score ORDER BY score DESC;
+
+CALL gds.betweenness.stream('citacoes_nd') YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).titulo AS artigo, score ORDER BY score DESC;
+\end{cyphercode}
+
+\subsubsection{Componentes conexos}
+
+\emph{Para que serve}: separa o grafo em blocos de nós alcançáveis entre si.
+O \emph{fraco} (WCC) ignora a direção da relação (manual). O \emph{forte} (SCC)
+exige caminho nos dois sentidos, e num grafo de citações, que não tem ciclo,
+cada artigo tende a ser um componente sozinho.
+
+\origem{Aula 4 (gds.wcc.stream e gds.scc.stream), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+CALL gds.wcc.stream('citacoes_nd') YIELD nodeId, componentId
+RETURN componentId, count(*) AS tamanho, collect(gds.util.asNode(nodeId).id) AS ids
+ORDER BY tamanho DESC;
+\end{cyphercode}
+
+\emph{Saída}: \texttt{componentId} é um identificador de bloco. Nós com o mesmo
+valor estão no mesmo componente. O manual avisa que o número em si pode
+mudar entre execuções, então só compare igualdade.
+
+\subsubsection{Comunidades: Louvain e k-core}
+
+\emph{Louvain}: acha grupos de nós mais ligados entre si do que com o resto.
+O sumário da Aula 4 lista o Louvain, mas o PDF não tem slide sobre ele. O manual
+recomenda projeção não direcionada. A coluna \texttt{communityId} diz o grupo.
+
+\emph{k-core}: o maior subgrafo em que todo nó tem grau de pelo menos $k$.
+\texttt{coreValue} é o maior $k$ de que o nó participa. Serve para achar o núcleo
+denso e os nós periféricos (Aula 4).
+
+\origem{manual da GDS (Louvain) e Aula 4 (k-core), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+CALL gds.louvain.stream('rede') YIELD nodeId, communityId
+RETURN communityId, collect(coalesce(gds.util.asNode(nodeId).titulo,
+                                     gds.util.asNode(nodeId).nome)) AS membros;
+
+CALL gds.kcore.stream('citacoes_nd') YIELD nodeId, coreValue
+RETURN gds.util.asNode(nodeId).titulo AS artigo, coreValue ORDER BY coreValue DESC;
+\end{cyphercode}
+
+\subsubsection{Travessia e caminho mínimo}
+
+\emph{BFS} visita os vizinhos de cada nó antes dos vizinhos dos vizinhos; \emph{DFS}
+vai o mais fundo possível e volta (Aula 4). Os dois respondem ``o que se
+alcança a partir deste nó'', na ordem da visita. O \texttt{gds.bfs.stream}
+devolve \texttt{sourceNode}, \texttt{nodeIds} (na ordem) e \texttt{path}.
+
+\emph{Dijkstra} calcula o caminho de menor custo entre dois nós, somando
+pesos de relação (Aula 2, passo a passo; GDS no manual). Sem
+\texttt{relationshipWeightProperty} ele roda sem peso. A coluna \texttt{totalCost}
+é a soma dos pesos. O manual diz que a opção \texttt{targetNode} está
+deprecated: use \texttt{targetNodes}. O grafo de exemplo não tem peso.
+
+\origem{Aula 4 (BFS) e manual da GDS (Dijkstra), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+MATCH (origem:Artigo {id: 'a1'})
+CALL gds.bfs.stream('citacoes', {sourceNode: origem})
+YIELD path RETURN path;
+
+MATCH (s:Artigo {id: 'a1'}), (t:Artigo {id: 'a4'})
+CALL gds.shortestPath.dijkstra.stream('citacoes', {sourceNode: s, targetNodes: t})
+YIELD index, totalCost, nodeIds
+RETURN index, totalCost, [id IN nodeIds | gds.util.asNode(id).id] AS caminho;
+\end{cyphercode}
+
+\textbf{Erros pequenos na Aula 4.} O slide do DFS tem o título ``BFS from the
+GDS Library'' (copiado do slide do BFS). O k-NN da aula usa uma propriedade
+\texttt{location} de cidades, e o domínio de artigos não tem propriedade
+numérica que o justifique, então este guia não o aplica.
+
+\subsection{O que usar no trabalho}
+
+A Community da GDS roda todos os algoritmos, com um limite de 4 núcleos de CPU
+(manual da GDS). Para o trabalho, quatro algoritmos bastam: grau reverso
+(citações recebidas), PageRank (importância), WCC (blocos) e caminho mínimo.
+Cada um responde uma pergunta que o SQL faria com recursão ou
+com junções repetidas.

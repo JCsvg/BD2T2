@@ -1,0 +1,215 @@
+\section{Cypher essencial}
+
+Um comando do Cypher descreve um padrão em ASCII: nós entre parênteses,
+relações entre colchetes, e a seta dá a direção (Aula 1, Aula 2).
+
+\origem{Aula 2, sintaxe básica}
+\begin{cyphercode}
+MATCH (p:Person)-[w:WORKS_IN]->(c:Company)
+//     variável:Rótulo  [variável:TIPO]  seta = direção
+\end{cyphercode}
+
+A seta controla a direção: \verb|-[:T]->| segue a seta, \verb|<-[:T]-| vai
+no sentido contrário e \verb|-[:T]-| aceita qualquer direção. Rótulo, tipo e
+variável podem ser omitidos: \verb|(n)-[e]->(m)| casa com qualquer tipo de nó e de
+relação.
+
+Os exemplos desta seção usam o domínio de artigos e estão marcados como
+autorais e não executados, salvo quando a origem diz o contrário.
+
+\subsection{Criar: CREATE e MERGE}
+
+\origem{Aula 1 (corrigido), exemplos autorais no domínio de artigos. Não executado.}
+\begin{cyphercode}
+CREATE (:Autor {id: 'au1', nome: 'Ana Lima'});
+CREATE (:Artigo {id: 'a1', titulo: 'Consultas em grafos', ano: 2022});
+
+// relação entre nós que já existem
+MATCH (au:Autor {id: 'au1'}), (a:Artigo {id: 'a1'})
+CREATE (au)-[:ESCREVEU {ordem: 1}]->(a);
+
+// nós e relação num só comando
+CREATE (:Autor {id: 'au2', nome: 'Bruno Souza'})
+       -[:ESCREVEU {ordem: 2}]->(:Artigo {id: 'a1b', titulo: 'Outro'});
+\end{cyphercode}
+
+\textbf{Erro nos slides da Aula 1.} O exemplo de relação está escrito como
+\verb|(:Person {name:"Larissa")-[:KNOWS ...|, sem a chave de fechamento, e
+com aspas curvas. No Cypher valem aspas retas (simples ou duplas), e o mapa
+de propriedades fecha com \verb|}|.
+
+\texttt{CREATE} sempre cria, mesmo que o nó já exista. \texttt{MERGE} procura o
+padrão e só cria se não achar (a Aula 1 resume: encontra ou cria). É o comando
+certo para cargas que podem rodar duas vezes.
+
+\origem{autoral, com base na Aula 1. Não executado.}
+\begin{cyphercode}
+MERGE (a:Artigo {id: 'a1'})
+  ON CREATE SET a.titulo = 'Consultas em grafos', a.ano = 2022
+  ON MATCH  SET a.ultimaCarga = date();
+
+MATCH (au:Autor {id: 'au1'}), (a:Artigo {id: 'a1'})
+MERGE (au)-[e:ESCREVEU]->(a)
+  ON CREATE SET e.ordem = 1;
+\end{cyphercode}
+
+\textbf{Armadilha do MERGE} (conhecimento meu): ele casa o padrão
+\emph{inteiro}. Um \texttt{MERGE} que une um autor, a relação e um artigo num só padrão
+cria de novo o autor e o artigo se a relação não existir. Faça \texttt{MERGE}
+de cada nó separado, ou use \texttt{MATCH} nos nós e \texttt{MERGE} só na relação,
+como acima. Coloque no \texttt{MERGE} só a propriedade que identifica o nó
+(\texttt{id}) e o resto no \texttt{SET}.
+
+\subsection{Ler: MATCH, WHERE, RETURN}
+
+\origem{Aula 2 (MATCH, RETURN, WHERE, LIMIT, ORDER BY), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+MATCH (a:Artigo) RETURN a;                         // o nó inteiro
+MATCH (a:Artigo) RETURN a.titulo AS titulo, a.ano; // projeção, como SELECT
+MATCH (a:Artigo {ano: 2022}) RETURN a.titulo;      // igualdade no padrão
+MATCH (a:Artigo) WHERE a.ano >= 2020 AND a.titulo CONTAINS 'grafos'
+RETURN a.titulo ORDER BY a.ano DESC, a.titulo SKIP 0 LIMIT 5;
+MATCH (a:Artigo) RETURN DISTINCT a.ano;
+MATCH (a:Artigo) WHERE a.doi IS NULL RETURN a.id;  // propriedade ausente
+MATCH (a:Artigo) WHERE a.ano IN [2020, 2021] RETURN a.id;
+MATCH p = (:Autor)-[:ESCREVEU]->(:Artigo) RETURN p; // devolve o caminho
+MATCH (a:Artigo)-[e:!CITA]->(b) RETURN a, e, b;     // tipo diferente de CITA
+\end{cyphercode}
+
+Operadores de texto úteis: \texttt{STARTS WITH}, \texttt{ENDS WITH},
+\texttt{CONTAINS} e a expressão regular \verb|=~ '.*grafos.*'|. A negação do
+tipo de relação (\verb|[:!CITA]|) é da Aula 2.
+
+\textbf{Erro na Aula 2.} O slide mostra
+\verb|MATCH (n:Person) RETURN n.name ORDER BY name|. A variável \texttt{name}
+não existe: o certo é \verb|ORDER BY n.name|, ou dar um apelido no
+\texttt{RETURN} (\verb|RETURN n.name AS name ORDER BY name|).
+
+\textbf{Outro erro na Aula 2.} O slide diz que \verb|type(n.name)| devolve o
+tipo de uma propriedade (texto, inteiro). No Cypher, \texttt{type()} devolve o
+tipo de uma \emph{relação} (\texttt{ESCREVEU}). Para o tipo de um valor existe
+\texttt{valueType()}, que, pelo que lembro, é do Neo4j 5.13 em diante (conferir).
+O uso certo de \texttt{type()} aparece na Aula 3: \verb|RETURN type(e), count(*)|.
+
+\subsection{Atualizar e apagar}
+
+\origem{Aula 1 (SET, REMOVE, DELETE), adaptado. Não executado.}
+\begin{cyphercode}
+MATCH (a:Artigo {id: 'a1'})
+SET a.ano = 2023,                  // cria ou troca uma propriedade
+    a.revisado = true;
+MATCH (a:Artigo {id: 'a1'}) SET a += {doi: '10.1000/x', paginas: 12};
+MATCH (a:Artigo {id: 'a1'}) SET a:Destaque;       // acrescenta um rótulo
+MATCH (a:Artigo {id: 'a1'}) REMOVE a:Destaque;    // tira o rótulo
+MATCH (a:Artigo {id: 'a1'}) REMOVE a.revisado;    // tira a propriedade
+
+MATCH (:Artigo {id: 'a1'})-[c:CITA]->(:Artigo {id: 'a2'}) DELETE c;
+MATCH (a:Artigo {id: 'a9'}) DETACH DELETE a;      // apaga o nó e suas relações
+\end{cyphercode}
+
+A Aula 1 insiste em dois pontos. Trocar rótulo é acrescentar o novo e
+remover o antigo. E \texttt{DELETE} num nó que ainda tem relações dá erro:
+\texttt{DETACH DELETE} apaga o nó e as relações juntos. \texttt{SET n = \{...\}}
+troca todas as propriedades do nó, \texttt{SET n += \{...\}} só acrescenta ou
+altera as listadas (esta diferença é do manual do Cypher, conhecimento meu).
+
+\subsection{Agregação}
+
+Funções como \texttt{count}, \texttt{sum}, \texttt{avg}, \texttt{min},
+\texttt{max} e \texttt{collect} agregam as linhas casadas (Aula 3). Não existe
+\texttt{GROUP BY}. As colunas do \texttt{RETURN} que \emph{não} são agregação
+viram, sozinhas, a chave de agrupamento (\emph{grouping key}, Aula 3).
+
+\origem{Aula 3 (ideia), exemplos autorais. Não executado.}
+\begin{cyphercode}
+MATCH (a:Artigo) RETURN count(a), avg(a.ano), min(a.ano);   // sem chave: 1 linha
+MATCH (au:Autor)-[:ESCREVEU]->(a:Artigo)
+RETURN au.nome, count(a) AS artigos;                         // chave: au.nome
+MATCH (au:Autor)-[:ESCREVEU]->(a:Artigo)
+RETURN au.nome, collect(a.titulo) AS titulos;               // junta em lista
+MATCH (a:Artigo) RETURN a.ano / 10 * 10 AS decada, count(*); // chave calculada
+\end{cyphercode}
+
+A diferença entre agrupar por \texttt{au.nome} e por \texttt{au} (o nó) é a
+da Aula 3: dois autores com o mesmo nome ficam no mesmo grupo no primeiro
+caso e em grupos separados no segundo. Em \texttt{a.ano / 10 * 10} a divisão
+entre inteiros é inteira no Cypher (2022 vira 202, depois 2020).
+Para evitar dúvida, a Aula 3 usa \texttt{toInteger(p.age / 10) * 10}.
+
+\subsection{WITH, OPTIONAL MATCH, UNWIND}
+
+\texttt{WITH} encadeia partes de uma consulta: passa adiante só as variáveis
+listadas, e é onde se filtra depois de agregar (o \texttt{HAVING} do SQL).
+\texttt{OPTIONAL MATCH} é o \emph{left outer join} (Aula 2): linhas sem par
+ficam com \texttt{null} em vez de sumir. \texttt{UNWIND} faz o contrário de
+\texttt{collect}: abre uma lista em linhas.
+
+\origem{Aula 2 (OPTIONAL MATCH) e Aula 3 (WITH), exemplos autorais. Não executado.}
+\begin{cyphercode}
+// autores com 2 ou mais artigos (filtro depois da agregação)
+MATCH (au:Autor)-[:ESCREVEU]->(a:Artigo)
+WITH au, count(a) AS n
+WHERE n >= 2
+RETURN au.nome, n;
+
+// todos os artigos, citados ou não; sem citação, c vem null e count dá 0
+MATCH (a:Artigo)
+OPTIONAL MATCH (a)<-[:CITA]-(c:Artigo)
+RETURN a.titulo, count(c) AS citacoes;
+
+// UNWIND abre uma lista em linhas
+UNWIND ['Grafos', 'Bancos de dados'] AS nome
+MERGE (:Tema {nome: nome});
+\end{cyphercode}
+
+\subsection{União, interseção, diferença e subconsultas}
+
+\texttt{UNION} (sem repetidos) e \texttt{UNION ALL} (com repetidos) juntam
+resultados de duas consultas com as mesmas colunas (Aula 3). Não há
+\texttt{INTERSECT} nem \texttt{EXCEPT}: a Aula 3 simula com padrões e
+\texttt{NOT EXISTS}.
+
+\origem{Aula 3 (UNION, WHERE NOT, EXISTS), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+MATCH (au:Autor) RETURN au.nome AS nome
+UNION
+MATCH (t:Tema)   RETURN t.nome  AS nome;
+
+// artigos de Grafos que NÃO tratam de Bancos de dados
+MATCH (a:Artigo)-[:TRATA_DE]->(:Tema {nome: 'Grafos'})
+WHERE NOT EXISTS { (a)-[:TRATA_DE]->(:Tema {nome: 'Bancos de dados'}) }
+RETURN a.titulo;
+
+// EXISTS também funciona dentro do RETURN, devolvendo true ou false
+MATCH (a:Artigo)
+RETURN a.titulo, EXISTS { (a)<-[:CITA]-() } AS foiCitado;
+\end{cyphercode}
+
+A Aula 3 escreve a negação como \texttt{WHERE NOT EXISTS ((padrão))} (parênteses
+duplos) e também como \texttt{WHERE NOT (padrão)}. O manual do Neo4j 5 ainda
+documenta a função \texttt{exists(padrão)}, mas o manual atual descreve o
+\texttt{EXISTS \{ ... \}} (com chaves), que aceita \texttt{WHERE} e
+\texttt{MATCH} dentro. Prefira as chaves. Se a forma de parênteses duplos
+funciona na 2026.10 eu não verifiquei.
+
+Subconsulta com \texttt{CALL}: roda uma vez por linha de entrada (Aula 3). A
+forma da aula, \verb|CALL (n) { ... }|, importa a variável \texttt{n}.
+
+\origem{Aula 3, adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+MATCH (au:Autor)
+CALL (au) {
+  MATCH (au)-[:ESCREVEU]->(a:Artigo)
+  RETURN count(a) AS artigos
+}
+RETURN au.nome, artigos;
+\end{cyphercode}
+
+\subsection{Carregar dados em volume}
+
+A Aula 1 mostra \texttt{LOAD CSV WITH HEADERS FROM "file:///pessoas.csv" AS
+linha} (núcleo do Neo4j) e \texttt{apoc.\allowbreak load.\allowbreak json} (plugin APOC). O arquivo
+precisa estar na pasta \texttt{import} do Neo4j. Para 30 a 50 nós, um
+script de \texttt{MERGE} com \texttt{UNWIND} (seção \ref{sec:exemplo}) dá
+menos trabalho do que montar CSVs. Nos PDFs, a sequência \texttt{file:///}
+saiu como \texttt{le:///} (a ligadura ``fi'' foi perdida na conversão).

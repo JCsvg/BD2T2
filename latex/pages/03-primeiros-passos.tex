@@ -1,0 +1,38 @@
+\section{Primeiros passos}\label{sec:primeiros}
+Antes de usar um dataset pronto, foi feito um estudo pequeno, à mão, em um banco vazio. O Neo4j foi iniciado pelo Docker Compose do projeto, que também instala a biblioteca GDS na primeira subida.
+
+\begin{lstlisting}[language=bash]
+docker compose -f src/compose.yaml up -d
+\end{lstlisting}
+
+A primeira consulta confere as versões do banco e da biblioteca (Figura~\ref{fig:a01-versao}).
+
+\print{a01-versao}{Versões do Neo4j, da edição e do GDS.}
+
+O grafo montado tem três pessoas e um banco de dados: João Carlos, Pietro, Larissa e o Neo4j. Os nós foram criados com \texttt{MERGE}, que só cria o que ainda não existe, e o \texttt{RETURN *} devolve tudo o que foi criado para o Browser desenhar o grafo (Figura~\ref{fig:a02-primeiro-grafo}).
+
+\printw{0.72}{a02-primeiro-grafo}{Primeiro grafo, criado com \texttt{MERGE}.}
+
+Para saber com quem o Pietro faz iniciação científica a partir do João Carlos, a consulta percorre duas relações em um único \texttt{MATCH} (Figura~\ref{fig:a03-caminho}).
+
+\print{a03-caminho}{Caminho de duas relações a partir do João Carlos.}
+
+\subsection{O \texttt{CREATE} duplica e a constraint impede}
+Para ver a diferença entre \texttt{CREATE} e \texttt{MERGE}, foi criado de propósito um segundo nó Pietro com \texttt{CREATE}, que não verifica se o nó já existe. Ao contar as relações dos nós com esse nome, aparecem dois, e o novo não tem nenhuma ligação (Figura~\ref{fig:a05-duplicado}).
+
+\print{a05-duplicado}{Dois nós Pietro, só um deles com relações.}
+
+O nó repetido foi apagado pelo filtro de quem não tem relação nenhuma. Para que isso não se repita, foi criada uma constraint de unicidade em \texttt{Pessoa.nome}. Com ela, uma nova tentativa de criar o Pietro falha com erro (Figura~\ref{fig:a08-erro-unico}).
+
+\begin{lstlisting}
+CREATE (:Pessoa {nome: 'Pietro'})
+
+MATCH (p:Pessoa {nome: 'Pietro'})
+WHERE COUNT { (p)--() } = 0
+DELETE p
+
+CREATE CONSTRAINT pessoa_nome
+FOR (p:Pessoa) REQUIRE p.nome IS UNIQUE
+\end{lstlisting}
+
+\print{a08-erro-unico}{O banco recusa o nome repetido.}

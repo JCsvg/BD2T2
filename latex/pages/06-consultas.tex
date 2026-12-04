@@ -1,0 +1,44 @@
+\section{Consultas}\label{sec:consultas}
+As consultas abaixo exploram o que o modelo de grafo faz bem: seguir relações, juntar dados de vários tipos de nó e achar caminhos.
+
+\subsection{Quem fez o Matrix?}
+Um padrão com duas relações possíveis, \texttt{DIRECTED} ou \texttt{ACTED\_IN}, e o \texttt{RETURN p} devolvendo o caminho inteiro mostram em um só desenho quem atuou e quem dirigiu o filme (Figura~\ref{fig:d01-matrix}). São quatro atores e duas diretoras.
+
+\printw{0.72}{d01-matrix}{Elenco e direção do Matrix.}
+
+\subsection{Filmografia de um ator}
+Os filmes do Keanu Reeves com a nota do IMDb e o papel, que é propriedade da relação \texttt{ACTED\_IN}, ordenados pela nota (Figura~\ref{fig:d02-keanu}). O primeiro é o próprio Matrix, e o segundo, \emph{Side by Side}, um documentário em que ele aparece como ele mesmo.
+
+\print{d02-keanu}{Os filmes do Keanu Reeves mais bem avaliados no IMDb.}
+
+\subsection{Diretores que atuam e parcerias}
+O mesmo nó \texttt{Person} aparece dos dois lados do padrão para achar quem dirigiu e atuou no mesmo filme (Figura~\ref{fig:d03-diretor-ator}). Clint Eastwood lidera, com 20 filmes. Já as parcerias entre um diretor e um ator, que se repetem em vários filmes, vêm de um padrão com os dois rótulos (Figura~\ref{fig:d04-parcerias}). A mais frequente é a de Akira Kurosawa com Toshirô Mifune.
+
+\print{d03-diretor-ator}{Pessoas que dirigiram e atuaram no mesmo filme.}
+\print{d04-parcerias}{Duplas de diretor e ator que mais trabalharam juntas.}
+
+\subsection{Agregações sobre as avaliações}
+Os filmes mais bem avaliados, só entre os que têm pelo menos 100 avaliações, para que uma nota alta de poucos votos não ocupe o topo (Figura~\ref{fig:d05-mais-bem-avaliados}). Em seguida, o número de filmes, de avaliações e a nota média de cada gênero (Figura~\ref{fig:d06-generos}).
+
+\print{d05-mais-bem-avaliados}{Média de notas, com pelo menos 100 avaliações.}
+\print{d06-generos}{Avaliações e nota média por gênero.}
+
+\subsection{Caminhos de tamanho variável}
+Quantos atores trabalharam com o Keanu Reeves? O padrão \texttt{[:ACTED\_IN*2]} segue duas relações, ou seja, vai de um ator a um filme e de lá a outro ator. Com \texttt{*4}, o caminho passa por dois filmes. A Figura~\ref{fig:d07-distancia} mostra 94 atores a um filme de distância e 1545 por caminhos de exatamente quatro relações. O Neo4j encontra os intermediários sozinho.
+
+\print{d07-distancia}{Atores a um e a dois filmes de distância do Keanu Reeves.}
+
+\subsection{Menor caminho entre dois atores}
+O \texttt{SHORTEST 1} acha o menor caminho entre dois nós. Foram escolhidas Fernanda Montenegro e Keanu Reeves (Figura~\ref{fig:d08-menor-caminho}). O caminho passa pelo \emph{Ainda Estou Aqui}, inserido na Seção~\ref{sec:insercao}, e por mais três filmes. A mesma consulta em formato de tabela mostra a lista de nós do caminho e o número de filmes (Figura~\ref{fig:d09-menor-caminho-tabela}).
+
+\printw{0.72}{d08-menor-caminho}{Menor caminho entre Fernanda Montenegro e Keanu Reeves.}
+\print{d09-menor-caminho-tabela}{O mesmo caminho em tabela.}
+
+\subsection{Desempenho: PROFILE com e sem índice}
+O \texttt{PROFILE} executa a consulta e mostra, para cada operador do plano, quantas linhas passaram e quantos acessos ao banco (\emph{DB Hits}) ocorreram. A consulta conta os filmes com mais de 220 minutos. A propriedade \texttt{runtime} não tem índice, então o plano começa por \texttt{NodeByLabelScan}, que lê os 9126 nós \texttt{Movie}, e o \texttt{Filter} testa a duração de cada um. O total foi de 18253 acessos para achar 34 filmes (Figura~\ref{fig:d10-profile-antes}).
+
+\print{d10-profile-antes}{\texttt{PROFILE} sem índice em \texttt{runtime}.}
+
+Foi criado um índice em \texttt{Movie.runtime} com \texttt{CREATE INDEX filme\_duracao FOR (m:Movie) ON (m.runtime)} e a mesma consulta foi executada de novo. O plano passou a usar \texttt{NodeIndexSeekByRange}, que vai direto aos filmes da faixa pedida, e o total caiu para 35 acessos (Figura~\ref{fig:d12-profile-depois}).
+
+\print{d12-profile-depois}{O mesmo \texttt{PROFILE} com índice.}

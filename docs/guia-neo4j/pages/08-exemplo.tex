@@ -1,0 +1,183 @@
+\section{Exemplo completo: rede de artigos}
+\label{sec:exemplo}
+
+O exemplo tem 9 nós (3 autores, 4 artigos, 2 temas) e 16 relações (6
+\texttt{ESCREVEU}, 5 \texttt{CITA}, 5 \texttt{TRATA\_DE}). É pequeno de
+propósito, para dar para conferir cada resposta à mão. Para chegar a 30 a 50
+nós, repita o padrão de carga com mais linhas.
+
+Tudo nesta seção é autoral e \textbf{não foi executado}. As saídas marcadas como
+``saída esperada'' foram calculadas à mão a partir dos dados abaixo.
+
+\subsection{Constraints e carga}
+
+\origem{autoral. Não executado.}
+\begin{cyphercode}
+CREATE CONSTRAINT autor_id  IF NOT EXISTS FOR (n:Autor)  REQUIRE n.id   IS UNIQUE;
+CREATE CONSTRAINT artigo_id IF NOT EXISTS FOR (n:Artigo) REQUIRE n.id   IS UNIQUE;
+CREATE CONSTRAINT tema_nome IF NOT EXISTS FOR (n:Tema)   REQUIRE n.nome IS UNIQUE;
+
+UNWIND [
+  {id: 'au1', nome: 'Ana Lima',    instituicao: 'UEL'},
+  {id: 'au2', nome: 'Bruno Souza', instituicao: 'USP'},
+  {id: 'au3', nome: 'Carla Dias',  instituicao: 'UEL'}
+] AS x
+MERGE (a:Autor {id: x.id}) SET a.nome = x.nome, a.instituicao = x.instituicao;
+
+UNWIND [
+  {id: 'a1', titulo: 'Consultas em grafos',        ano: 2022},
+  {id: 'a2', titulo: 'Caminhos mínimos em redes',  ano: 2020},
+  {id: 'a3', titulo: 'Armazenamento de redes',     ano: 2021},
+  {id: 'a4', titulo: 'Fundamentos de grafos',      ano: 2018}
+] AS x
+MERGE (a:Artigo {id: x.id}) SET a.titulo = x.titulo, a.ano = x.ano;
+
+UNWIND ['Grafos', 'Bancos de dados'] AS nome MERGE (:Tema {nome: nome});
+
+// autor -> artigo, com a ordem do autor no artigo
+UNWIND [
+  {au: 'au1', a: 'a1', o: 1}, {au: 'au2', a: 'a1', o: 2},
+  {au: 'au2', a: 'a2', o: 1}, {au: 'au3', a: 'a2', o: 2},
+  {au: 'au3', a: 'a3', o: 1}, {au: 'au1', a: 'a4', o: 1}
+] AS x
+MATCH (au:Autor {id: x.au}), (a:Artigo {id: x.a})
+MERGE (au)-[e:ESCREVEU]->(a) SET e.ordem = x.o;
+
+// quem cita -> quem é citado
+UNWIND [['a1','a2'], ['a1','a3'], ['a3','a2'], ['a2','a4'], ['a3','a4']] AS par
+MATCH (de:Artigo {id: par[0]}), (para:Artigo {id: par[1]})
+MERGE (de)-[:CITA]->(para);
+
+UNWIND [['a1','Grafos'], ['a1','Bancos de dados'], ['a2','Grafos'],
+        ['a3','Bancos de dados'], ['a4','Grafos']] AS par
+MATCH (a:Artigo {id: par[0]}), (t:Tema {nome: par[1]})
+MERGE (a)-[:TRATA_DE]->(t);
+\end{cyphercode}
+
+Para conferir a carga, as duas consultas abaixo devem dar 3, 4 e 2 nós
+(\texttt{Autor}, \texttt{Artigo}, \texttt{Tema}) e 6, 5 e 5 relações
+(\texttt{ESCREVEU}, \texttt{CITA}, \texttt{TRATA\_DE}), em alguma ordem.
+
+\origem{autoral. Não executado.}
+\begin{cyphercode}
+MATCH (n)      RETURN labels(n), count(*);
+MATCH ()-[r]->() RETURN type(r), count(*);
+\end{cyphercode}
+
+\subsection{Atualização e remoção}
+
+\origem{autoral, com base na Aula 1. Não executado.}
+\begin{cyphercode}
+// SET e REMOVE
+MATCH (a:Artigo {id: 'a3'}) SET a.doi = '10.0000/exemplo.a3', a.revisado = true;
+MATCH (a:Artigo {id: 'a3'}) REMOVE a.revisado;
+MATCH (a:Artigo {id: 'a4'}) SET a:Classico;           // acrescenta rótulo
+MATCH (:Autor {id: 'au2'})-[e:ESCREVEU]->(:Artigo {id: 'a2'}) SET e.ordem = 1;
+
+// nó temporário, só para exercitar DETACH DELETE sem mexer nos dados
+CREATE (:Artigo {id: 'a9', titulo: 'Rascunho', ano: 2026});
+MATCH (a:Artigo {id: 'a9'})
+CREATE (a)-[:TRATA_DE]->(:Tema {nome: 'Teste'});
+MATCH (a:Artigo {id: 'a9'}) DETACH DELETE a;
+MATCH (t:Tema {nome: 'Teste'}) DELETE t;
+\end{cyphercode}
+
+\subsection{Oito consultas, da mais simples à GDS}
+
+\textbf{Consulta 1. Padrão simples:} quem escreveu o quê.
+
+\origem{autoral. Não executado.}
+\begin{cyphercode}
+MATCH (au:Autor)-[:ESCREVEU]->(a:Artigo)
+RETURN au.nome AS autor, a.titulo AS artigo
+ORDER BY autor, artigo;
+\end{cyphercode}
+Saída esperada: 6 linhas. Ana Lima com ``Consultas em grafos'' e ``Fundamentos
+de grafos''; Bruno Souza com ``Caminhos mínimos em redes'' e ``Consultas em
+grafos''; Carla Dias com ``Armazenamento de redes'' e ``Caminhos mínimos em
+redes''.
+
+\textbf{Consulta 2. Agregação:} artigos por tema.
+
+\origem{autoral. Não executado.}
+\begin{cyphercode}
+MATCH (a:Artigo)-[:TRATA_DE]->(t:Tema)
+RETURN t.nome AS tema, count(a) AS artigos
+ORDER BY artigos DESC;
+\end{cyphercode}
+Saída esperada: Grafos 3, Bancos de dados 2.
+
+\textbf{Consulta 3. OPTIONAL MATCH:} citações recebidas por artigo, inclusive zero.
+
+\origem{autoral, com base na Aula 2. Não executado.}
+\begin{cyphercode}
+MATCH (a:Artigo)
+OPTIONAL MATCH (a)<-[:CITA]-(c:Artigo)
+RETURN a.titulo AS artigo, count(c) AS citacoes
+ORDER BY citacoes DESC, artigo;
+\end{cyphercode}
+Saída esperada: ``Caminhos mínimos em redes'' 2, ``Fundamentos de grafos'' 2,
+``Armazenamento de redes'' 1, ``Consultas em grafos'' 0.
+
+\textbf{Consulta 4. Padrão com dois autores:} coautores de Ana Lima.
+
+\origem{autoral. Não executado.}
+\begin{cyphercode}
+MATCH (ana:Autor {nome: 'Ana Lima'})-[:ESCREVEU]->(a:Artigo)<-[:ESCREVEU]-(co:Autor)
+WHERE co <> ana
+RETURN co.nome AS coautor, collect(a.titulo) AS em;
+\end{cyphercode}
+Saída esperada: uma linha, Bruno Souza, em ``Consultas em grafos''.
+
+\textbf{Consulta 5. Caminho de tamanho variável} (sintaxe antiga): o que o
+artigo a1 alcança por citações em até 3 saltos, e a menor distância de cada um.
+
+\origem{autoral, com base na Aula 2. Não executado.}
+\begin{cyphercode}
+MATCH p = (:Artigo {id: 'a1'})-[:CITA*1..3]->(b:Artigo)
+RETURN b.titulo AS citado, min(length(p)) AS saltos
+ORDER BY saltos, citado;
+\end{cyphercode}
+Saída esperada: ``Armazenamento de redes'' 1, ``Caminhos mínimos em redes'' 1,
+``Fundamentos de grafos'' 2. (O caminho a1, a3, a2, a4 tem 3 saltos, mas a4 já
+tem um de 2.)
+
+\textbf{Consulta 6. Caminho mínimo} (sintaxe nova, Neo4j 5.21 ou mais novo): todos
+os caminhos mais curtos de a1 até a4.
+
+\origem{autoral, com base na Aula 2. Não executado.}
+\begin{cyphercode}
+MATCH p = ALL SHORTEST (:Artigo {id: 'a1'})-[:CITA]->+(:Artigo {id: 'a4'})
+RETURN [n IN nodes(p) | n.id] AS caminho, length(p) AS saltos;
+\end{cyphercode}
+Saída esperada: duas linhas empatadas em 2 saltos, \texttt{[a1, a2, a4]} e
+\texttt{[a1, a3, a4]}. Na sintaxe antiga: \verb|allShortestPaths((x)-[:CITA*]->(y))|.
+
+\textbf{Consulta 7. Subconsulta:} artigos que ninguém cita.
+
+\origem{autoral, com base na Aula 3. Não executado.}
+\begin{cyphercode}
+MATCH (a:Artigo)
+WHERE NOT EXISTS { (:Artigo)-[:CITA]->(a) }
+RETURN a.titulo AS semCitacao;
+\end{cyphercode}
+Saída esperada: ``Consultas em grafos''.
+
+\textbf{Consulta 8. GDS:} PageRank sobre as citações.
+
+\origem{autoral, com base na Aula 4 e no manual da GDS. Não executado.}
+\begin{cyphercode}
+CALL gds.graph.project('citacoes', 'Artigo', {CITA: {orientation: 'NATURAL'}});
+
+CALL gds.pageRank.stream('citacoes', {maxIterations: 20, dampingFactor: 0.85})
+YIELD nodeId, score
+RETURN gds.util.asNode(nodeId).titulo AS artigo, score
+ORDER BY score DESC;
+
+CALL gds.graph.drop('citacoes');
+\end{cyphercode}
+Saída esperada na ordem: ``Fundamentos de grafos'', ``Caminhos mínimos em
+redes'', ``Armazenamento de redes'', ``Consultas em grafos''. Um cálculo à mão
+(amortecimento 0,85, valor-base 0,15, sem tratar o nó sem saída) dá cerca de
+0,50, 0,30, 0,21 e 0,15. Os valores que a GDS devolve podem diferir (por
+exemplo, na forma de normalizar), então confira a ordem, não os decimais.

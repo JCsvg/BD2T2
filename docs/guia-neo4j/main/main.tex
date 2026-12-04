@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[brazilian]{babel}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-\do\_}\makeatother
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% Dados do documento (titulo, autor, data)
+\input{main/config}
+
+% Blocos de codigo
+\usepackage{style/code/cypher-code}
+\usepackage{style/code/python-code}
+\usepackage{style/code/sh-code}
+\usepackage{style/code/term-code}
+
+\emergencystretch=2em
+\setlist{itemsep=1pt,topsep=3pt}
+\setcounter{tocdepth}{1}
+\tcbset{codebox/.append style={top=7pt,bottom=7pt,left=11pt,right=11pt,before skip=6pt,after skip=6pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% Linha de origem de um bloco de codigo: \origem{Aula 2, nao executado}
+\newcommand{\origem}[1]{\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]{\footnotesize\sffamily\color{codecomment}Origem: #1}\par\nopagebreak[4]}
+
+\title{\titulo \\ \large \subtitulo}
+\author{\autor \\ \instituicao}
+\date{\data}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\input{pages/01-modelo}
+\input{pages/02-docker}
+\input{pages/03-cypher}
+\input{pages/04-constraints}
+\input{pages/05-caminhos}
+\input{pages/06-gds}
+\input{pages/07-python}
+\input{pages/08-exemplo}
+\input{pages/09-cola}
+\input{pages/10-referencias}
+
+\end{document}

@@ -1,0 +1,6 @@
+Prints do PDF. Nome numerado (P01-..., P02-...), lista em ROADMAP.md, etapa 13.
+.txt  saida do cypher-shell, salva por redirecionamento pelo script de src/, sem edicao.
+      No PDF: \saidatexto{P09-top-filmes}{legenda}
+.png  captura do Neo4j Browser (grafo, plano de EXPLAIN).
+      No PDF: \printresultado{P14-shortest-grafo}{legenda}
+P00-exemplo-formato.txt e so um modelo do formato (valores esperados pelos CSV, nao e saida do banco). Apagar antes da entrega.

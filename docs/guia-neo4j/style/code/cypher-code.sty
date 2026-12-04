@@ -1,0 +1,32 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/code/cypher-code}[2026/11/15 Bloco de codigo Cypher]
+\RequirePackage{style/code/code-base}
+
+% O listings nao conhece Cypher. Lista parcial: clausulas na classe 1,
+% funcoes na classe 3. Nao diferencia maiusculas de minusculas.
+\lstdefinelanguage{Cypher}{
+  sensitive=false,
+  morekeywords={MATCH,OPTIONAL,WHERE,RETURN,ORDER,BY,LIMIT,SKIP,CREATE,MERGE,SET,
+    REMOVE,DELETE,DETACH,WITH,UNWIND,DISTINCT,AS,ON,UNION,ALL,CALL,YIELD,EXISTS,
+    NOT,AND,OR,XOR,IN,IS,NULL,CONSTRAINT,INDEX,FOR,REQUIRE,UNIQUE,SHOW,DROP,IF,
+    SHORTEST,ANY,GROUPS,DESC,DESCENDING,ASC,STARTS,ENDS,CONTAINS,CASE,WHEN,THEN,
+    ELSE,END,LOAD,CSV,FROM,HEADERS,NODE,KEY,CONSTRAINTS,INDEXES,TEXT,RANGE,
+    CYPHER,TRUE,FALSE,NONE,SINGLE,ANY,FOREACH,USING,PERIODIC,COMMIT},
+  morekeywords=[3]{count,collect,avg,min,max,sum,size,length,nodes,relationships,
+    type,labels,toInteger,toFloat,toString,coalesce,shortestPath,allShortestPaths,
+    id,elementId,properties,keys,head,last,range,date,datetime,toLower,toUpper,
+    apoc.load.json,gds.graph.project,gds.graph.list,gds.graph.drop,gds.util.asNode,
+    gds.pageRank.stream,gds.degree.stream,gds.closeness.stream,gds.betweenness.stream,
+    gds.louvain.stream,gds.wcc.stream,gds.scc.stream,gds.kcore.stream,gds.bfs.stream,
+    gds.dfs.stream,gds.shortestPath.dijkstra.stream,gds.knn.stream,gds.knn.write,
+    gds.version,db.schema.visualization,dbms.components},
+  morecomment=[l]{//},
+  morestring=[b]',
+  morestring=[b]",
+}
+\lstdefinestyle{cypherdark}{
+  style=codebase,
+  language=Cypher,
+}
+\DeclareCodeLang{cypher}{cypherdark}
+\endinput

@@ -1,0 +1,57 @@
+\newpage
+\section{Cola de uma página}
+
+\begin{cyphercode}[listing options={basicstyle=\ttfamily\footnotesize\color{codetext}}]
+// CRIAR
+CREATE (:Artigo {id:'a1', titulo:'X', ano:2022})
+MERGE (a:Artigo {id:'a1'}) ON CREATE SET a.ano=2022 ON MATCH SET a.vistas=1
+MATCH (x:Autor {id:'au1'}), (y:Artigo {id:'a1'}) MERGE (x)-[:ESCREVEU {ordem:1}]->(y)
+UNWIND [{id:'a1'}, {id:'a2'}] AS r MERGE (:Artigo {id: r.id})
+// LER
+MATCH (a:Artigo)-[:TRATA_DE]->(t:Tema) WHERE a.ano >= 2020 AND t.nome = 'Grafos'
+RETURN DISTINCT a.titulo AS t, a.ano ORDER BY a.ano DESC SKIP 0 LIMIT 10
+OPTIONAL MATCH (a)<-[:CITA]-(c)        // left join, sem par vira null
+WHERE a.doi IS NULL    a.nome STARTS WITH 'A'    a.ano IN [2020,2021]
+WHERE NOT EXISTS { (a)-[:TRATA_DE]->() }    EXISTS { (a)<-[:CITA]-() } AS citado
+// AGREGAR (colunas sem função viram o GROUP BY)
+RETURN t.nome, count(a), collect(a.titulo), avg(a.ano), min(a.ano), max(a.ano)
+MATCH ... WITH au, count(a) AS n WHERE n >= 2 RETURN au.nome, n    // HAVING
+MATCH ... RETURN x.nome AS nome UNION MATCH ... RETURN y.nome AS nome
+CALL (au) { MATCH (au)-[:ESCREVEU]->(a) RETURN count(a) AS n } RETURN au.nome, n
+// ALTERAR E APAGAR
+SET a.ano = 2023, a += {doi:'x'}, a:Destaque     REMOVE a.doi, a:Destaque
+DELETE rel        DETACH DELETE a        // DELETE de nó com relação dá erro
+// CAMINHOS
+-[:CITA*1..3]->     -[:CITA*]->     (antiga, ainda vale)
+-[:CITA]->{1,3}     -[:CITA]->+     (nova)
+MATCH p = shortestPath((a)-[:CITA*]->(b)) RETURN length(p), nodes(p)       // antiga
+MATCH p = SHORTEST 1 (a)-[:CITA]->+(b) RETURN p                            // 5.21+
+MATCH p = ALL SHORTEST (a)-[:CITA]->+(b) RETURN p, length(p)               // 5.21+
+// ESQUEMA
+CREATE CONSTRAINT nome IF NOT EXISTS FOR (a:Artigo) REQUIRE a.id IS UNIQUE
+CREATE INDEX nome IF NOT EXISTS FOR (a:Artigo) ON (a.ano)
+SHOW CONSTRAINTS    SHOW INDEXES    DROP CONSTRAINT nome    CALL db.schema.visualization()
+// GDS
+CALL gds.graph.project('g', 'Artigo', {CITA:{orientation:'NATURAL'}})
+CALL gds.graph.list()    CALL gds.graph.drop('g')
+CALL gds.degree.stream('g', {orientation:'REVERSE'}) YIELD nodeId, score
+CALL gds.pageRank.stream('g') YIELD nodeId, score
+CALL gds.wcc.stream('g') YIELD nodeId, componentId
+CALL gds.louvain.stream('g') YIELD nodeId, communityId
+RETURN gds.util.asNode(nodeId).titulo AS artigo, score ORDER BY score DESC
+\end{cyphercode}
+
+\begin{termcode}[listing options={basicstyle=\ttfamily\scriptsize\color{codetext}}]
+$ docker run -d --name neo4j-bd2 -p 7474:7474 -p 7687:7687 -v neo4j_bd2_data:/data \
+    -e NEO4J_AUTH=neo4j/senha-aqui -e NEO4J_PLUGINS='["graph-data-science"]' neo4j:2026.10.2
+$ docker logs -f neo4j-bd2     # ver o log      docker stop/start neo4j-bd2
+\end{termcode}
+
+\textbf{Python} (\texttt{pip install neo4j}):
+\begin{pycode}[listing options={basicstyle=\ttfamily\footnotesize\color{codetext}}]
+with GraphDatabase.driver(URI, auth=(user, senha)) as driver:
+    registros, resumo, colunas = driver.execute_query(texto, nome=valor, database_="neo4j")
+\end{pycode}
+
+Os blocos acima são a cola e não foram executados. Versões e o exemplo
+completo em Python estão nas seções 2 e 7.

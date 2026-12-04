@@ -1,0 +1,94 @@
+\section{Constraints e índices}
+\label{sec:constraints}
+
+Sem esquema fixo, nada impede dois artigos com o mesmo \texttt{id} ou um
+artigo sem título. A Aula 2 trata o esquema do Neo4j como três coisas:
+rótulos e propriedades (criados ao inserir), \emph{constraints} (regras de
+consistência) e índices (velocidade de busca).
+
+\subsection{Tipos de constraint e edição}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.5cm}p{7.2cm}p{3cm}@{}}
+\toprule
+Constraint & Garante & Edição \\
+\midrule
+\texttt{IS UNIQUE} & valor único no rótulo (ou tipo de relação); aceita
+combinação de propriedades & Community \\
+\texttt{IS NOT NULL} & a propriedade existe & Enterprise \\
+\texttt{IS :: <TIPO>} & a propriedade tem um tipo & Enterprise \\
+\texttt{IS NODE KEY}, \texttt{IS RELATIONSHIP KEY} & existe e é única (como
+chave primária) & Enterprise \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A Aula 2 e a página \emph{Managing constraints} do manual (lida em
+15/11/2026) concordam: existência, tipo e chave são só da Enterprise. A
+unicidade não vem marcada como Enterprise nas duas fontes, e dela concluo
+que é da Community (inferência minha, a página não diz isso por extenso).
+
+Na Community, então, não há como o banco exigir que \texttt{titulo} exista
+nem que \texttt{ano} seja inteiro. Quem garante isso é o script de carga, ou
+o código Python. Para o trabalho, o texto pode registrar essa limitação como
+achado: o único controle de integridade do próprio banco é a unicidade.
+
+\subsection{Criar, listar e apagar}
+
+\origem{Aula 2 e manual (Managing constraints), exemplos adaptados ao domínio. Não executado.}
+\begin{cyphercode}
+CREATE CONSTRAINT artigo_id IF NOT EXISTS
+FOR (a:Artigo) REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT autor_id IF NOT EXISTS
+FOR (a:Autor) REQUIRE a.id IS UNIQUE;
+
+CREATE CONSTRAINT tema_nome IF NOT EXISTS
+FOR (t:Tema) REQUIRE t.nome IS UNIQUE;
+
+// unicidade em relação (Aula 2)
+CREATE CONSTRAINT escreveu_id IF NOT EXISTS
+FOR ()-[r:ESCREVEU]-() REQUIRE r.id IS UNIQUE;
+
+// combinação de propriedades: parênteses
+CREATE CONSTRAINT artigo_titulo_ano IF NOT EXISTS
+FOR (a:Artigo) REQUIRE (a.titulo, a.ano) IS UNIQUE;
+
+SHOW CONSTRAINTS;
+SHOW CONSTRAINTS YIELD name, type, createStatement;
+DROP CONSTRAINT artigo_id;
+\end{cyphercode}
+
+Três detalhes. \texttt{IF NOT EXISTS} deixa o script rodar de novo sem erro. O
+nome da constraint é opcional, mas dá um nome que você usa no \texttt{DROP}.
+E uma constraint de unicidade só vale para nós que \emph{têm} a propriedade
+(Aula 2): nós sem \texttt{id} passam.
+
+\textbf{Diferença entre aula e manual.} Os slides escrevem
+\verb|REQUIRE n.property IS NODE KEY| sem parênteses. O manual escreve
+\verb|REQUIRE (n.property) IS NODE KEY|. Ao criar a constraint
+de chave (se tiver uma Enterprise), siga o manual.
+
+\subsection{Índices}
+
+A Aula 2 só cita os índices como ``acelera buscas''. Os comandos abaixo são
+do manual do Cypher, de memória (não conferi a página nesta sessão).
+Uma constraint de unicidade já cria o índice dela sozinha, e apagar a
+constraint apaga esse índice (manual).
+
+\origem{autoral, conhecimento do manual de índices, conferir. Não executado.}
+\begin{cyphercode}
+CREATE INDEX artigo_ano IF NOT EXISTS FOR (a:Artigo) ON (a.ano);      // range
+CREATE TEXT INDEX artigo_titulo_txt IF NOT EXISTS
+FOR (a:Artigo) ON (a.titulo);                          // busca CONTAINS
+CREATE FULLTEXT INDEX artigo_ft IF NOT EXISTS
+FOR (a:Artigo) ON EACH [a.titulo];                     // busca por palavras
+SHOW INDEXES;
+DROP INDEX artigo_ano;
+\end{cyphercode}
+
+Com 30 a 50 nós o índice não muda o tempo de resposta. Faz sentido criá-lo
+para mostrar o recurso no trabalho, e usar \texttt{EXPLAIN} ou \texttt{PROFILE}
+antes da consulta para ver se o plano usou o índice (\texttt{NodeIndexSeek}
+em vez de \texttt{NodeByLabelScan}). Os nomes de operadores são de memória.

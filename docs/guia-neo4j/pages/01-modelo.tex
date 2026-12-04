@@ -1,0 +1,90 @@
+\section{O que é o Neo4j e o modelo de grafo de propriedades}
+
+O Neo4j é um banco de dados de grafos. Ele guarda dados como nós e
+relações, e a consulta descreve um desenho (um padrão) que o banco procura no
+grafo, em vez de juntar tabelas. A linguagem de consulta se chama Cypher. As
+quatro aulas deste guia (Larissa C. Shimomura) usam o Neo4j em três camadas: o
+núcleo do banco, o plugin APOC (importação de JSON e utilitários) e a
+biblioteca Graph Data Science, a GDS, que tem os algoritmos de grafo (Aula 1,
+Aula 4).
+
+\subsection{Os quatro elementos do modelo}
+
+O Neo4j usa o modelo de \emph{grafo de propriedades rotulado} (Aula 1). Ele tem
+quatro elementos:
+
+\begin{itemize}
+  \item \textbf{Nó}: uma entidade (um artigo, um autor). Pode ter zero, um ou
+    vários \emph{rótulos}. Na Aula 1, o mesmo nó tem os rótulos \texttt{Person} e
+    \texttt{Employee}.
+  \item \textbf{Relação}: uma ligação entre dois nós. Tem exatamente um
+    \emph{tipo} (\texttt{ESCREVEU}, \texttt{CITA}) e uma \emph{direção}, do nó
+    de origem para o de destino.
+  \item \textbf{Propriedade}: par chave e valor, guardado em nós e também em
+    relações (\texttt{since: 2025} na relação \texttt{KNOWS} da Aula 1).
+  \item \textbf{Rótulo}: etiqueta que agrupa nós do mesmo tipo, como a tabela
+    agrupa linhas no modelo relacional.
+\end{itemize}
+
+A definição formal da Aula 1 deixa uma relação ter um conjunto de rótulos. No
+Neo4j isso não vale: a relação tem um único tipo. Quem for escrever o texto do
+trabalho deve usar ``tipo de relação'' para o Neo4j e ``rótulo'' só para nós.
+
+Os valores de propriedade aceitam texto, inteiro, decimal, booleano, datas e
+listas de valores do mesmo tipo. Um mapa não pode ser valor de propriedade (conhecimento
+meu, conferir no manual de tipos de valor).
+
+Convenção de nomes, seguida em todo o guia: rótulos em \texttt{CamelCase}
+(\texttt{Artigo}), tipos de relação em maiúsculas com sublinhado
+(\texttt{TRATA\_DE}), propriedades em minúsculas (\texttt{titulo}). Rótulos,
+tipos e propriedades diferenciam maiúscula de minúscula. As palavras-chave do
+Cypher (\texttt{MATCH} e \texttt{match} são o mesmo comando) não diferenciam.
+
+\subsection{Sem esquema fixo}
+
+A Aula 2 chama o Neo4j de \emph{schema-less}. Rótulos e propriedades passam a
+existir no primeiro \texttt{CREATE} que os usa. Dois nós \texttt{Person} podem
+ter propriedades diferentes, e \texttt{Age: "not known"} entra sem erro,
+enquanto o SQL recusaria um texto numa coluna \texttt{INTEGER}. O esquema que
+dá para impor vem de constraints e índices (seção \ref{sec:constraints}). O
+comando \texttt{CALL db.schema.visualization()} desenha o que o banco tem
+hoje.
+
+\subsection{Quando o grafo compensa}
+
+A Aula 1 lista três usos: análise de redes (redes sociais), caminhos (dados de
+mobilidade) e grafos de conhecimento. O argumento central é que a relação é
+dado de primeira classe: uma ligação N:M como funcionário e departamento é uma
+relação, sem tabela de junção. Uma pergunta como ``quais cursos a Larissa
+leciona no DSI'' vira um padrão de três nós. A segunda vantagem é aplicar
+algoritmos de grafo (PageRank, caminho mínimo, comunidades) direto nos dados,
+assunto da seção \ref{sec:gds}.
+
+A Aula 1 também situa o Neo4j entre os sistemas de grafos: ele é de grafo de
+propriedades, como o Amazon Neptune e o TigerGraph. O GraphDB e o Virtuoso
+usam o outro modelo, o RDF (triplas, consultado em SPARQL). O padrão GQL, citado
+nas aulas, é a linguagem de consulta padronizada para grafos de propriedades, e o
+Cypher serviu de base para ele.
+
+\subsection{O domínio deste guia}
+
+Os exemplos usam a rede de artigos científicos do trabalho: nós
+\texttt{Artigo}, \texttt{Autor} e \texttt{Tema}, e três tipos de relação.
+
+\begin{center}
+\begin{tikzpicture}[
+  no/.style={draw, rounded corners=3pt, minimum width=2.4cm, minimum height=0.9cm, align=center, font=\small},
+  seta/.style={-{Stealth[length=2.2mm]}, thick},
+  rot/.style={font=\scriptsize\ttfamily, midway, fill=white, inner sep=1.5pt}]
+  \node[no] (au) {Autor\\{\scriptsize id, nome, instituicao}};
+  \node[no, right=3.2cm of au] (ar) {Artigo\\{\scriptsize id, titulo, ano}};
+  \node[no, right=3.2cm of ar] (te) {Tema\\{\scriptsize id, nome}};
+  \draw[seta] (au) -- node[rot] {ESCREVEU \{ordem\}} (ar);
+  \draw[seta] (ar) -- node[rot] {TRATA\_DE} (te);
+  \draw[seta] (ar) to[out=60, in=120, looseness=6] node[rot, above=1pt] {CITA} (ar);
+\end{tikzpicture}
+\end{center}
+
+\texttt{CITA} sai do artigo que cita e chega no artigo citado. Essa direção
+decide o resultado de várias consultas e do PageRank, então fica fixa em todo
+o guia.
