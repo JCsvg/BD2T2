@@ -1,18 +1,27 @@
 #!/usr/bin/env bash
-# Print do nvim aberto num arquivo. Roda o nvim de verdade (com a config do usuario) dentro de um
-# tmux sem tela, captura a tela com as cores e desenha em PNG (ansi2png.py). Nao abre janela.
-# Uso: src/prints/nvim.sh arquivo saida.png [colunas]
-set -e
-arq="$(realpath "$1")"; saida="$(realpath -m "$2")"; cols="${3:-90}"
-aqui="$(cd "$(dirname "$0")" && pwd)"
+# Print real do nvim: abre um foot flutuante (sem tomar o foco) no tamanho pedido, com o nvim
+# do usuario, tira print da janela com grim e fecha so essa janela.
+# Funciona no Hyprland com config em Lua (hl.exec_cmd aceita regras de janela).
+# Uso: src/prints/nvim.sh arquivo saida.png [largura_px] [altura_px]
+arq="$(realpath "$1")"; saida="$(realpath -m "$2")"; larg="${3:-520}"
 linhas=$(wc -l < "$arq")
-rows=$((linhas + 2))
-tmux -L printnvim kill-server 2>/dev/null || true
-tmux -L printnvim -f /dev/null new-session -d -s s -x "$cols" -y "$rows" \
-  "COLORTERM=truecolor nvim -n -c 'set nowrap' '$arq'"
-tmux -L printnvim set -g default-terminal tmux-256color >/dev/null
-tmux -L printnvim set -as terminal-features ',*:RGB' >/dev/null
-sleep 6        # nvim e o realce de sintaxe terminam de carregar
-tmux -L printnvim capture-pane -t s -e -p > /tmp/printnvim.ansi
-tmux -L printnvim kill-server
-python3 "$aqui/ansi2png.py" /tmp/printnvim.ansi "$saida" "$cols"
+alt="${4:-$(( (linhas + 1) * 18 + 30 ))}"   # uma linha de texto tem uns 18 px, mais a barra de status
+cmd="foot --app-id=printnvim -o colors.alpha=1.0 nvim -n -c 'set nowrap nospell' '$arq'"
+# o hyprctl devolve erro 7 mesmo executando o comando (retorno do exec_cmd), por isso o "|| true"
+hyprctl dispatch "hl.exec_cmd(\"$cmd\", {float=true, size=\"$larg $alt\", move=\"60 90\", no_initial_focus=true})" >/dev/null 2>&1 || true
+info=""
+for _ in $(seq 40); do
+  info=$(hyprctl clients -j | python3 -c "import sys,json
+c=[w for w in json.load(sys.stdin) if w['class']=='printnvim']
+print('%d,%d %dx%d %d'%(c[0]['at'][0],c[0]['at'][1],c[0]['size'][0],c[0]['size'][1],c[0]['pid']) if c else '')")
+  [ -n "$info" ] && break; sleep 0.5
+done
+[ -n "$info" ] || { echo "a janela do nvim nao apareceu" >&2; exit 1; }
+sleep 5        # nvim e realce de sintaxe terminam de carregar
+info=$(hyprctl clients -j | python3 -c "import sys,json
+c=[w for w in json.load(sys.stdin) if w['class']=='printnvim'][0]
+print('%d,%d %dx%d %d'%(c['at'][0],c['at'][1],c['size'][0],c['size'][1],c['pid']))")
+pid="${info##* }"; geo="${info% *}"
+grim -g "$geo" "$saida"
+kill "$pid" 2>/dev/null
+sleep 1

@@ -27,7 +27,7 @@ Os comandos de terminal e o SQL de comparação ficam em `src/comandos/` (`01-su
 
 ## Como os prints são feitos
 
-`src/prints/nvim.sh` roda o nvim de verdade (com a config do usuário) num tmux sem tela, captura a tela com as cores e desenha o PNG (`ansi2png.py`), sem abrir janela. `src/prints/prints.mjs` abre o Neo4j Browser em um Chromium sem janela, com tema escuro, digita cada consulta no editor, roda e recorta o editor junto do resultado. As consultas vêm dos `.cypher` (a primeira linha, `//: tabela`, `//: grafo`, `//: plano` ou `//: erro`, diz qual vista capturar e não é digitada).
+`src/prints/nvim.sh` abre o nvim do usuário em uma janela flutuante do foot (Hyprland, `hl.exec_cmd` com regras de janela), tira print só dessa janela com `grim` e fecha. Roda na área de trabalho ativa por uns 8 segundos. `src/prints/prints.mjs` abre o Neo4j Browser em um Chromium sem janela, com tema escuro, digita cada consulta no editor, roda e recorta o editor junto do resultado. As consultas vêm dos `.cypher` (a primeira linha, `//: tabela`, `//: grafo`, `//: plano` ou `//: erro`, diz qual vista capturar e não é digitada).
 
 ## Ver no navegador
 

@@ -49,3 +49,10 @@
 - `pkill -f <nome>` mata o próprio shell se o comando contiver o nome. Não usar.
 - Dados do dump: alguns nomes e países têm espaço no início (`" Lilly Wachowski"`, `" Germany"`).
 - `LuaLaTeX` falhou com a fonte Optima do modelo antigo (assunto encerrado: o PDF usa pdflatex e a fonte padrão).
+
+## [2026-12-04] Hyprland em Lua e prints do nvim
+
+- `hyprctl dispatch exec "[float; ...] cmd"` não funciona mais (config em Lua). Usar `hyprctl dispatch 'hl.exec_cmd("cmd", {float=true, size="520 150", move="60 90", no_initial_focus=true})'`; o comando sai com código 7 mas executa. Assinaturas em `/usr/share/hypr/stubs/hl.meta.lua`.
+- A janela abre na área de trabalho ativa do JC (uns 8 s por print). Nunca usar `pkill -x foot` ou `pkill -f`: derruba o terminal do JC ou o próprio shell. Fechar só pelo pid da janela `printnvim`.
+- Altura da janela do nvim: (linhas + 1) x 18 + 30 px; sem `nospell` aparecem sublinhados vermelhos nos comentários.
+- O login do robô do Neo4j Browser precisa selecionar o campo antes de digitar (Ctrl+A), senão a senha se acumula nas tentativas.

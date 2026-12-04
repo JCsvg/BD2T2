@@ -67,3 +67,8 @@ Perguntas (d) e (g) do TASK.md. (d) Prints: tabelas em texto, salvas direto da s
 
 - **Decisão (JC):** nenhum código em texto no PDF. Cypher aparece como print do editor do Neo4j Browser; comandos de terminal e o SQL de comparação aparecem como print do nvim. Nada de grafo desenhado à mão (a Figura 1 virou print do Neo4j). Faixa verde no topo e no pé de todas as páginas, com o número da página em círculo branco e número preto sobre a faixa de baixo. O texto do PDF não cita pastas nem scripts do projeto (o professor só recebe o PDF).
 - **Como o nvim vira print:** o compositor da máquina (Hyprland com config em Lua) não aceitou abrir janela flutuante por `hyprctl dispatch exec`, e mexer nas janelas do JC enquanto ele usa a máquina foi descartado. O `src/prints/nvim.sh` roda o nvim real num tmux sem tela, captura com as cores e desenha o PNG com a fonte JetBrainsMono Nerd Font. É a tela real do nvim, desenhada por script, não uma captura de janela.
+
+## [2026-12-04, 2] Visual igual ao do Marco; nvim em tamanho real
+
+- **Decisão (JC):** tirar a faixa verde e o círculo do número; páginas no padrão do Marco (número simples embaixo, capa só com o logo). Os prints do nvim passam a ser captura real da janela, em tamanho real (não a versão grande desenhada por script). Plano B do JC, se não desse: trechos com o estilo de código do template LaTeX.
+- **Como saiu:** o Hyprland 0.56 usa config em Lua. `hyprctl dispatch 'hl.exec_cmd("comando", {float=true, size="W H", move="X Y", no_initial_focus=true})'` abre a janela flutuante sem tomar o foco (o hyprctl devolve erro 7 mesmo executando). Supera a nota de 2026-12-04 sobre o tmux (o `ansi2png.py` foi apagado). Plano B não foi preciso.
