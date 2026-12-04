@@ -2,40 +2,40 @@
 Com o dataset carregado, as consultas seguem as relações entre pessoas, filmes, gêneros e usuários, que é onde o modelo de grafo mais ajuda: em vez de juntar tabelas, o Cypher descreve o caminho e o Neo4j o percorre.
 
 \subsection{Quem fez o Matrix?}
-O \texttt{RETURN p} devolve o caminho inteiro e mostra em um só desenho quem atuou e quem dirigiu: quatro atores e duas diretoras (Código~\ref{cod:matrix}).
+O \texttt{RETURN p} devolve o caminho inteiro e mostra em um só desenho quem atuou e quem dirigiu: quatro atores e duas diretoras (Figura~\ref{fig:matrix}).
 
-\cod[0.58]{matrix}{Elenco e direção do Matrix.}{d01-matrix}
+\tela[0.58]{matrix}{Elenco e direção do Matrix.}{d01-matrix}
 
 \subsection{Filmografia de um ator}
-Os filmes do Keanu Reeves por nota no IMDb, com o papel, que é propriedade da relação (Código~\ref{cod:keanu-filmes}). O segundo, \emph{Side by Side}, é um documentário em que ele aparece como ele mesmo.
+Os filmes do Keanu Reeves por nota no IMDb, com o papel, que é propriedade da relação (Figura~\ref{fig:keanu-filmes}). O segundo, \emph{Side by Side}, é um documentário em que ele aparece como ele mesmo.
 
-\cod{keanu-filmes}{Filmes do Keanu Reeves mais bem avaliados no IMDb.}{d02-keanu}
+\tela{keanu-filmes}{Filmes do Keanu Reeves mais bem avaliados no IMDb.}{d02-keanu}
 
 \subsection{Diretores que atuam e parcerias}
-O mesmo nó \texttt{Person} nos dois lados do padrão acha quem dirigiu e atuou no mesmo filme, e Clint Eastwood lidera, com 20. A dupla de diretor e ator mais frequente é Akira Kurosawa e Toshirô Mifune (Código~\ref{cod:parcerias}).
+O mesmo nó \texttt{Person} nos dois lados do padrão acha quem dirigiu e atuou no mesmo filme, e Clint Eastwood lidera, com 20. A dupla de diretor e ator mais frequente é Akira Kurosawa e Toshirô Mifune (Figura~\ref{fig:parcerias}).
 
-\codg{parcerias}{Quem dirigiu e atuou no mesmo filme (a) e duplas de diretor e ator (b).}{%
+\telas{parcerias}{Quem dirigiu e atuou no mesmo filme (a) e duplas de diretor e ator (b).}{%
   \p{a}{d03-diretor-ator}\p{b}{d04-parcerias}}
 
 \subsection{Agregações}
-Os filmes mais bem avaliados, só entre os que têm pelo menos 100 avaliações, e a nota média por gênero (Código~\ref{cod:agregacoes}).
+Os filmes mais bem avaliados, só entre os que têm pelo menos 100 avaliações, e a nota média por gênero (Figura~\ref{fig:agregacoes}).
 
-\codg{agregacoes}{Média de notas com pelo menos 100 avaliações (a) e média por gênero (b).}{%
+\telas{agregacoes}{Média de notas com pelo menos 100 avaliações (a) e média por gênero (b).}{%
   \p{a}{d05-mais-bem-avaliados}\p{b}{d06-generos}}
 
 \subsection{Caminhos de tamanho variável}
-O padrão \texttt{[:ACTED\_IN*2]} segue duas relações, de um ator a um filme e a outro ator, e o \texttt{*4} passa por dois filmes. São 94 atores a um filme de distância do Keanu Reeves e 1545 por caminhos de quatro relações (Código~\ref{cod:distancia}).
+O padrão \texttt{[:ACTED\_IN*2]} segue duas relações, de um ator a um filme e a outro ator, e o \texttt{*4} passa por dois filmes. São 94 atores a um filme de distância do Keanu Reeves e 1545 por caminhos de quatro relações (Figura~\ref{fig:distancia}).
 
-\cod{distancia}{Atores a um e a dois filmes do Keanu Reeves.}{d07-distancia}
+\tela{distancia}{Atores a um e a dois filmes do Keanu Reeves.}{d07-distancia}
 
 \subsection{Menor caminho entre dois atores}
-O \texttt{SHORTEST 1} achou o caminho de Fernanda Montenegro até Keanu Reeves: quatro filmes, um deles o \emph{Ainda Estou Aqui}, inserido na Seção~\ref{sec:insercao} (Código~\ref{cod:caminho-curto}).
+O \texttt{SHORTEST 1} achou o caminho de Fernanda Montenegro até Keanu Reeves: quatro filmes, um deles o \emph{Ainda Estou Aqui}, inserido na Seção~\ref{sec:insercao} (Figura~\ref{fig:caminho-curto}).
 
-\codg{caminho-curto}{Menor caminho entre Fernanda Montenegro e Keanu Reeves, em grafo (a) e em tabela (b).}{%
+\telas{caminho-curto}{Menor caminho entre Fernanda Montenegro e Keanu Reeves, em grafo (a) e em tabela (b).}{%
   \p{a}{d08-menor-caminho}\p{b}{d09-menor-caminho-tabela}}
 
 \subsection{Desempenho: PROFILE com e sem índice}
-A consulta conta os filmes com mais de 220 minutos. Sem índice em \texttt{runtime}, o \texttt{NodeByLabelScan} lê os 9126 filmes e o total é de 18253 acessos ao banco para achar 34. Com o índice, o \texttt{NodeIndexSeekByRange} vai direto à faixa e o total cai para 35 (Código~\ref{cod:profile}).
+A consulta conta os filmes com mais de 220 minutos. Sem índice em \texttt{runtime}, o \texttt{NodeByLabelScan} lê os 9126 filmes e o total é de 18253 acessos ao banco para achar 34. Com o índice, o \texttt{NodeIndexSeekByRange} vai direto à faixa e o total cai para 35 (Figura~\ref{fig:profile}).
 
-\codg{profile}{\texttt{PROFILE} sem índice (a), criação do índice (b) e \texttt{PROFILE} com índice (c).}{%
+\telas{profile}{\texttt{PROFILE} sem índice (a), criação do índice (b) e \texttt{PROFILE} com índice (c).}{%
   \p{a}{d10-profile-antes}\p{b}{d11-indice}\p{c}{d12-profile-depois}}

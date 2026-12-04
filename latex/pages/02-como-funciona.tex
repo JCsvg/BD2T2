@@ -10,9 +10,9 @@ O Neo4j guarda os dados como um \textbf{grafo de propriedades}, com quatro bloco
   \item \textbf{propriedade}: um par chave e valor, em nós ou em relações.
 \end{itemize}
 
-O Código~\ref{cod:keanu} mostra um trecho do dataset: o ator, o filme e a relação entre eles. O papel do ator (\texttt{role}) é propriedade da relação, não de um dos nós (Código~\ref{cod:keanu-filmes}).
+A Figura~\ref{fig:keanu} mostra um trecho do dataset: o ator, o filme e a relação entre eles. O papel do ator (\texttt{role}) é propriedade da relação, não de um dos nós (Figura~\ref{fig:keanu-filmes}).
 
-\cod[0.55]{keanu}{Dois nós e uma relação, desenhados pelo Neo4j Browser.}{b00-exemplo-keanu}
+\tela[0.55]{keanu}{Dois nós e uma relação, desenhados pelo Neo4j Browser.}{b00-exemplo-keanu}
 
 As relações ficam guardadas junto dos nós, então percorrê-las custa pouco e, segundo a documentação, não depende do tamanho do banco. Os índices servem só para achar o nó de partida.
 
@@ -38,9 +38,9 @@ A linguagem de consulta é o \textbf{Cypher}. Ela é declarativa e desenha o pad
 \end{table}
 
 \subsection{Comparação com o modelo relacional}
-Para ``quem atuou em Matrix?'', o SQL junta três tabelas (Código~\ref{cod:sql}, esquema hipotético, não executado) e o Cypher descreve o caminho (Código~\ref{cod:matrix}). Para o menor caminho entre dois atores, como na Seção~\ref{sec:consultas}, o SQL pediria uma consulta recursiva, e o Cypher resolve com \texttt{SHORTEST}.
+Para ``quem atuou em Matrix?'', o SQL junta três tabelas (Código~\ref{cod:sql}, esquema hipotético, não executado) e o Cypher descreve o caminho (Figura~\ref{fig:matrix}). Para o menor caminho entre dois atores, como na Seção~\ref{sec:consultas}, o SQL pediria uma consulta recursiva, e o Cypher resolve com \texttt{SHORTEST}.
 
-\cod[0.75]{sql}{Consulta em SQL, aberta no Neovim.}{n03-sql}
+\cod[0.9]{sql}{Consulta em SQL, aberta no Neovim.}{n03-sql}
 
 \subsection{Usos e biblioteca GDS}
 Bancos de grafos são usados onde as ligações importam tanto quanto os dados, como recomendação, detecção de fraude, redes sociais e redes de computadores. O Neo4j também tem a biblioteca \textbf{Graph Data Science (GDS)}, com algoritmos como similaridade entre nós e PageRank. Eles rodam em uma cópia do grafo na memória, a \textbf{projeção}, usada na Seção~\ref{sec:recomendacao}.

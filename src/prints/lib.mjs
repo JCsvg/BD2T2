@@ -90,7 +90,8 @@ export async function foto(b, consulta, vista, saida) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'foto-'));
   await b.shot(`${tmp}/full.png`);
   const cut = (x, y, w, h, o) => execFileSync('magick', [`${tmp}/full.png`, '-crop', `${Math.round(w*2)}x${Math.round(h*2)}+${Math.round(x*2)}+${Math.round(y*2)}`, '+repage', o]);
-  cut(rp[0], cm[1] - 14, rp[2], cm[3] + 28, `${tmp}/ed.png`);
+  // a faixa do editor para antes do painel de resultados, senao a barra da tabela sai duplicada
+  cut(rp[0], cm[1] - 14, rp[2], Math.min(cm[3] + 28, rp[1] - cm[1] + 14), `${tmp}/ed.png`);
   cut(rp[0], rp[1], rp[2], Math.min(fundo, rp[1] + rp[3]) - rp[1], `${tmp}/res.png`);
   execFileSync('magick', [`${tmp}/ed.png`, `${tmp}/res.png`, '-append', saida]);
   fs.rmSync(tmp, {recursive: true, force: true});

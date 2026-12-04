@@ -1,19 +1,19 @@
 \section{Primeiros passos}\label{sec:primeiros}
 Antes de usar um dataset pronto, foi feito um estudo pequeno, à mão, em um banco vazio. O Neo4j sobe pelo Docker Compose, junto com a biblioteca GDS (versões 5.26.33, edição Community, e 2.13.15) (Código~\ref{cod:subir}).
 
-\cod[0.75]{subir}{Comando que sobe o Neo4j, aberto no Neovim.}{n01-subir}
+\cod[0.9]{subir}{Comando que sobe o Neo4j, aberto no Neovim.}{n01-subir}
 
-O grafo tem três pessoas e um banco de dados: Caio Rossate, Pietro Pelizon, Larissa e o Neo4j. Os nós foram criados com \texttt{MERGE}, que só cria o que ainda não existe (Código~\ref{cod:grafo-pequeno}). Uma consulta de duas relações mostra com quem o colega do Caio faz iniciação científica (Código~\ref{cod:caminho}).
+O grafo tem três pessoas e um banco de dados: Caio Rossate, Pietro Pelizon, Larissa e o Neo4j. Os nós foram criados com \texttt{MERGE}, que só cria o que ainda não existe (Figura~\ref{fig:grafo-pequeno}). Uma consulta de duas relações mostra com quem o colega do Caio faz iniciação científica (Figura~\ref{fig:caminho}).
 
-\cod[0.58]{grafo-pequeno}{Primeiro grafo, criado com \texttt{MERGE}.}{a02-primeiro-grafo}
+\tela[0.58]{grafo-pequeno}{Primeiro grafo, criado com \texttt{MERGE}.}{a02-primeiro-grafo}
 
-\cod{caminho}{Caminho de duas relações a partir do Caio.}{a03-caminho}
+\tela{caminho}{Caminho de duas relações a partir do Caio.}{a03-caminho}
 
 \subsection{O \texttt{CREATE} duplica e a constraint impede}
-O \texttt{CREATE}, ao contrário do \texttt{MERGE}, não verifica se o nó existe. Foi criado de propósito um segundo Pietro, e a contagem mostra dois nós com esse nome, o novo sem relações. O repetido foi apagado (Código~\ref{cod:duplicado}). Com uma constraint de unicidade em \texttt{Pessoa.nome}, criar o Pietro de novo falha com erro (Código~\ref{cod:constraint}).
+O \texttt{CREATE}, ao contrário do \texttt{MERGE}, não verifica se o nó existe. Foi criado de propósito um segundo Pietro, e a contagem mostra dois nós com esse nome, o novo sem relações. O repetido foi apagado (Figura~\ref{fig:duplicado}). Com uma constraint de unicidade em \texttt{Pessoa.nome}, criar o Pietro de novo falha com erro (Figura~\ref{fig:constraint}).
 
-\codg{duplicado}{\texttt{CREATE} duplica o nó: (a) criação, (b) dois Pietro, só um com relações, (c) remoção do repetido.}{%
+\telas{duplicado}{\texttt{CREATE} duplica o nó: (a) criação, (b) dois Pietro, só um com relações, (c) remoção do repetido.}{%
   \p{a}{a04-create}\p{b}{a05-duplicado}\p{c}{a06-apaga-duplicado}}
 
-\codg{constraint}{Constraint de unicidade: (a) criação, (b) o banco recusa o nome repetido.}{%
+\telas{constraint}{Constraint de unicidade: (a) criação, (b) o banco recusa o nome repetido.}{%
   \p{a}{a07-constraint}\p{b}{a08-erro-unico}}

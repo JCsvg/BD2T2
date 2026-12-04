@@ -6,4 +6,4 @@ mkdir -p build
 for _ in 1 2 3; do
   pdflatex -interaction=nonstopmode -output-directory=build main/main.tex >build/log.txt || { grep -A5 '^!' build/log.txt; exit 1; }
 done
-cp build/main.pdf ../main.pdf
+cp build/main.pdf ../Neo4J-Grafos-JC.pdf
