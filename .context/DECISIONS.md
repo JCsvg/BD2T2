@@ -62,3 +62,8 @@ Perguntas (d) e (g) do TASK.md. (d) Prints: tabelas em texto, salvas direto da s
 - **Motivo:** exemplo oficial diferente do dos colegas, com mais tipos de nó para consultas de caminho; o JC achou o formato do Marco mais leve; código e resultado aparecem juntos em cada print, então o apêndice com o script ficou redundante (o enunciado pede um único arquivo, e o PDF é esse arquivo). Os `.cypher` ficam em `src/consultas/`.
 - Supera: decisão de 2026-11-16 (MovieLens e script em apêndice) e o visual de `modelo/`/`exemplo/` (movidos para a lixeira, recuperáveis).
 - Nota: as notas do usuário `jc` (7 filmes) e o filme "Ainda Estou Aqui" são dados de exemplo inseridos pelo trabalho. "Daniel dos Santos Kaster" vem do `.context` do repo BD-2 (o JC escreveu "Daniel Santos Kaster").
+
+## [2026-12-04] Todo código vira imagem; faixa verde em todas as páginas
+
+- **Decisão (JC):** nenhum código em texto no PDF. Cypher aparece como print do editor do Neo4j Browser; comandos de terminal e o SQL de comparação aparecem como print do nvim. Nada de grafo desenhado à mão (a Figura 1 virou print do Neo4j). Faixa verde no topo e no pé de todas as páginas, com o número da página em círculo branco e número preto sobre a faixa de baixo. O texto do PDF não cita pastas nem scripts do projeto (o professor só recebe o PDF).
+- **Como o nvim vira print:** o compositor da máquina (Hyprland com config em Lua) não aceitou abrir janela flutuante por `hyprctl dispatch exec`, e mexer nas janelas do JC enquanto ele usa a máquina foi descartado. O `src/prints/nvim.sh` roda o nvim real num tmux sem tela, captura com as cores e desenha o PNG com a fonte JetBrainsMono Nerd Font. É a tela real do nvim, desenhada por script, não uma captura de janela.

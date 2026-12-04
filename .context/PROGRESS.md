@@ -16,6 +16,8 @@ Restrição de tempo do JC de 2026-11-16: no máximo 1 h por dia e 15 h no total
 
 ## Feito
 
+- [2026-12-04] Ajustes pedidos pelo JC: faixa verde em todas as páginas e número da página em círculo branco sobre a faixa; todo código como imagem (Cypher em prints do Neo4j Browser, comandos e SQL em prints do nvim, `src/comandos/` e `src/prints/nvim.sh`); Figura 1 virou print do Neo4j (`b00`); texto sem menção a pastas e scripts. `main.pdf` com 25 páginas, 0 avisos de Overfull.
+
 - [2026-12-03] Trabalho completo: `src/rodar.sh` rodou do zero (banco vazio, grafo pequeno à mão, carga do dump oficial, inserção, atualização e remoção, consultas, `PROFILE` com e sem índice, recomendação em Cypher e com GDS) e gerou 44 prints (38 entram no PDF) em `latex/figuras/`. `latex/` refeito no formato do Marco (capa com faixas verdes e logo da UEL, página 1 na Introdução, número da página em círculo), `main.pdf` na raiz por `make`. Versões antigas (`modelo/`, `exemplo/`, esqueleto de `latex/`) foram para a lixeira (`gio trash`). Números conferidos: 28863 nós, 166261 relações, 18253 acessos sem índice e 35 com índice, 94 e 1545 atores a 1 e 2 filmes do Keanu Reeves.
 
 - [2026-12-03] Modelo no formato do Marco montado em `exemplo/` (`make`, pdflatex, 5 páginas, só marcadores, 3 prints reais, logo da UEL na capa).

@@ -39,6 +39,7 @@ O \texttt{PROFILE} executa a consulta e mostra, para cada operador do plano, qua
 
 \print{d10-profile-antes}{\texttt{PROFILE} sem índice em \texttt{runtime}.}
 
-Foi criado um índice em \texttt{Movie.runtime} com \texttt{CREATE INDEX filme\_duracao FOR (m:Movie) ON (m.runtime)} e a mesma consulta foi executada de novo. O plano passou a usar \texttt{NodeIndexSeekByRange}, que vai direto aos filmes da faixa pedida, e o total caiu para 35 acessos (Figura~\ref{fig:d12-profile-depois}).
+Foi criado um índice em \texttt{Movie.runtime} (Figura~\ref{fig:d11-indice}) e a mesma consulta foi executada de novo. O plano passou a usar \texttt{NodeIndexSeekByRange}, que vai direto aos filmes da faixa pedida, e o total caiu para 35 acessos (Figura~\ref{fig:d12-profile-depois}).
 
+\print{d11-indice}{Criação do índice.}
 \print{d12-profile-depois}{O mesmo \texttt{PROFILE} com índice.}
