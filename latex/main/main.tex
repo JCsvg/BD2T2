@@ -5,7 +5,7 @@
 \usepackage[a4paper,top=2.4cm,bottom=2.3cm,left=3cm,right=2.5cm]{geometry}
 \usepackage{graphicx,float,caption,xcolor,tikz,booktabs,listings,fancyhdr,microtype}
 \usepackage[hidelinks]{hyperref}
-\usepackage{eso-pic}
+
 \usetikzlibrary{arrows.meta,positioning}
 
 \definecolor{verde}{HTML}{0B6B3A}
@@ -14,14 +14,6 @@
 \setlength{\parskip}{7pt}
 \captionsetup{font=small,labelfont=bf}
 
-% faixa verde no topo e no pé de todas as páginas; o número da página fica sobre a faixa
-% de baixo, em um círculo branco com número preto
-\newif\ifnumerar \numerarfalse
-\AddToShipoutPictureBG{%
-  \put(0,0){\color{verde}\rule{\paperwidth}{0.9cm}}%
-  \put(0,\LenToUnit{\dimexpr\paperheight-0.9cm\relax}){\color{verde}\rule{\paperwidth}{0.9cm}}}
-\AddToShipoutPictureFG{\ifnumerar
-  \put(\LenToUnit{0.5\paperwidth},\LenToUnit{0.45cm}){\makebox(0,0){\tikz[baseline=(n.base)]\node[circle,fill=white,text=black,inner sep=0pt,minimum size=19pt](n){\small\thepage};}}\fi}
 \pagestyle{empty}
 
 % print do Neo4j Browser (imagem em tema escuro, com borda fina)
@@ -42,7 +34,7 @@
 \input{pages/00-capa}
 \setcounter{tocdepth}{1}\tableofcontents
 \clearpage
-\numerartrue\setcounter{page}{1}
+\pagestyle{plain}\setcounter{page}{1}
 \input{pages/01-introducao}
 \input{pages/02-como-funciona}
 \input{pages/03-primeiros-passos}
