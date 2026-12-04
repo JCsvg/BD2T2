@@ -2,24 +2,24 @@
 Para o usuário Caio Rossate, foram testadas três formas de recomendar filmes que ele ainda não avaliou. Em todas, só contam as notas de 4,0 ou mais.
 
 \subsection{Usuários parecidos, em Cypher}
-A consulta acha os 30 usuários que mais gostaram dos mesmos filmes que ele e recomenda o que eles curtiram e o Caio não viu, ordenado pelo número de vizinhos (Código~\ref{cod:vizinhos}). O primeiro é o Fight Club, cuja avaliação foi apagada na Seção~\ref{sec:insercao}: 22 vizinhos, com média 4,66.
+A consulta acha os 30 usuários que mais gostaram dos mesmos filmes que ele e recomenda o que eles curtiram e o Caio não viu, ordenado pelo número de vizinhos (Figura~\ref{fig:vizinhos}). No topo ficam empatados \emph{Pulp Fiction} e o \emph{Fight Club}, cuja avaliação foi apagada na Seção~\ref{sec:insercao}: 22 vizinhos cada, com média 4,66.
 
-\cod{vizinhos}{Recomendação por usuários parecidos.}{e01-colaborativa}
+\tela{vizinhos}{Recomendação por usuários parecidos.}{e01-colaborativa}
 
 \subsection{Elenco e direção, em Cypher}
-Esta consulta não usa os outros usuários: parte dos filmes de que o Caio gostou, vai aos atores e diretores deles e chega a outros filmes dessas pessoas (Código~\ref{cod:elenco}). Lideram \emph{The Dark Knight Rises} (Christian Bale, Christopher Nolan e Tom Hardy) e \emph{Matrix Reloaded}. O nome com espaço no início, \texttt{" Lilly Wachowski"}, vem dos dados originais.
+Esta consulta não usa os outros usuários: parte dos filmes de que o Caio gostou, vai aos atores e diretores deles e chega a outros filmes dessas pessoas (Figura~\ref{fig:elenco}). Lideram \emph{The Dark Knight Rises} (Christian Bale, Christopher Nolan e Tom Hardy) e \emph{Matrix Reloaded}. O nome com espaço no início, \texttt{" Lilly Wachowski"}, vem dos dados originais.
 
-\cod{elenco}{Recomendação por elenco e direção em comum.}{e02-elenco}
+\tela{elenco}{Recomendação por elenco e direção em comum.}{e02-elenco}
 
 \subsection{Similaridade com GDS}
-O grafo foi projetado na memória só com as notas de 4,0 ou mais (6842 nós e 51574 relações). O \textbf{Node Similarity} compara os usuários pelos filmes que curtiram, pelo índice de Jaccard, e a maior similaridade com o Caio é 0,222 (Código~\ref{cod:gds}). Somando a similaridade dos vizinhos que curtiram cada filme, o topo é \emph{The Shawshank Redemption}, diferente da primeira lista porque os mais parecidos pesam mais (Código~\ref{cod:gds-rec}).
+O grafo foi projetado na memória só com as notas de 4,0 ou mais (6842 nós e 51574 relações). O \textbf{Node Similarity} compara os usuários pelos filmes que curtiram, pelo índice de Jaccard, e a maior similaridade com o Caio é 0,222 (Figura~\ref{fig:gds}). Somando a similaridade dos vizinhos que curtiram cada filme, o topo é \emph{The Shawshank Redemption}, diferente da primeira lista porque os mais parecidos pesam mais (Figura~\ref{fig:gds-rec}).
 
-\codg{gds}{Projeção de ``curtidas'' (a) e usuários mais parecidos com o Caio (b).}{%
+\telas{gds}{Projeção de ``curtidas'' (a) e usuários mais parecidos com o Caio (b).}{%
   \p{a}{e03-projecao}\p{b}{e04-similaridade}}
 
-\cod{gds-rec}{Recomendação somando a similaridade dos vizinhos.}{e05-recomenda-gds}
+\tela{gds-rec}{Recomendação somando a similaridade dos vizinhos.}{e05-recomenda-gds}
 
 \subsection{PageRank}
-O \textbf{PageRank} dá a cada filme uma pontuação que cresce com o número de usuários que gostaram dele (Código~\ref{cod:pagerank}). Não é personalizado, é um ranking geral para comparar com as listas acima.
+O \textbf{PageRank} dá a cada filme uma pontuação que cresce com o número de usuários que gostaram dele (Figura~\ref{fig:pagerank}). Não é personalizado, é um ranking geral para comparar com as listas acima.
 
-\cod{pagerank}{PageRank dos filmes na projeção de ``curtidas''.}{e06-pagerank}
+\tela{pagerank}{PageRank dos filmes na projeção de ``curtidas''.}{e06-pagerank}

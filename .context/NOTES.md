@@ -56,3 +56,6 @@
 - A janela abre na área de trabalho ativa do JC (uns 8 s por print). Nunca usar `pkill -x foot` ou `pkill -f`: derruba o terminal do JC ou o próprio shell. Fechar só pelo pid da janela `printnvim`.
 - Altura da janela do nvim: (linhas + 1) x 18 + 30 px; sem `nospell` aparecem sublinhados vermelhos nos comentários.
 - O login do robô do Neo4j Browser precisa selecionar o campo antes de digitar (Ctrl+A), senão a senha se acumula nas tentativas.
+- [2026-12-04] O foot fica opaco em fullscreen. Para o print com wallpaper desfocado, `nvim.sh` usa janela flutuante de 1346x724 em um workspace vazio (`hl.dsp.focus({ workspace = "9" })`) e volta ao anterior. A linha acima sobre altura (linhas x 18) e janela na área ativa ficou [SUPERADO].
+- [2026-12-04] O dump tem 210 títulos repetidos (442 filmes). Agrupar por `rec.title` junta filmes diferentes (Gladiator de 2000 com 15 vizinhos e de 1992 com 1 viravam 16). Agrupar pelo nó (`WITH rec, ...`). Apontado pelo Codex.
+- [2026-12-04] Em consulta com 9 ou mais linhas, o recorte do editor invadia o painel de resultados e duplicava o topo da barra da tabela. Corrigido em `foto` (`lib.mjs`).

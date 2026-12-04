@@ -4,6 +4,8 @@
 \usepackage[brazilian]{babel}
 \usepackage[a4paper,top=2.4cm,bottom=2.3cm,left=3cm,right=2.5cm]{geometry}
 \usepackage{graphicx,float,caption,xcolor,tikz,booktabs,listings,fancyhdr,microtype}
+\usepackage[titles]{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \usepackage[hidelinks,pageanchor=false]{hyperref}
 
 \usetikzlibrary{arrows.meta,positioning}
@@ -16,17 +18,19 @@
 
 \pagestyle{empty}
 
-% prints (imagem em tema escuro, com borda fina). Trechos de código saem como "Código N";
-% a figura comum (print do GitHub) continua como "Figura N".
+% prints (imagem em tema escuro, com borda fina). Só o código aberto no Neovim sai como "Código N";
+% os prints do Neo4j Browser e do GitHub saem como "Figura N".
 \newfloat{codigo}{H}{loc}\floatname{codigo}{Código}
 \newcommand{\moldura}[2]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
   \fcolorbox{gray!70}{white}{\includegraphics[width=\dimexpr#1\linewidth-0.8pt\relax]{figuras/#2.png}}}}
-% um print: \cod[largura]{rotulo}{legenda}{arquivo}
+% código no Neovim: \cod[largura]{rotulo}{legenda}{arquivo}
 \newcommand{\cod}[4][0.72]{\par\medskip\begin{minipage}{\linewidth}\centering\moldura{#1}{#4}\captionof{codigo}{#3}\label{cod:#2}\end{minipage}\par\medskip}
-% vários prints em um só item, com (a), (b)...: \codg{rotulo}{legenda}{\p{a}{arquivo}\p{b}{arquivo}}
+% um print do Neo4j Browser: \tela[largura]{rotulo}{legenda}{arquivo}
+\newcommand{\tela}[4][0.72]{\par\medskip\begin{minipage}{\linewidth}\centering\moldura{#1}{#4}\captionof{figure}{#3}\label{fig:#2}\end{minipage}\par\medskip}
+% vários prints em uma só figura, com (a), (b)...: \telas{rotulo}{legenda}{\p{a}{arquivo}\p{b}{arquivo}}
 % (o item pode quebrar de página entre um print e outro; a legenda fica colada no último)
 \newcommand{\p}[2]{\begin{center}\begin{minipage}{0.72\linewidth}\raggedright{\small\textbf{(#1)}}\\[2pt]\moldura{1}{#2}\end{minipage}\end{center}\vspace{-6pt}}
-\newcommand{\codg}[3]{\par\medskip{\centering #3\par\nopagebreak\captionof{codigo}{#2}\label{cod:#1}\par}\medskip}
+\newcommand{\telas}[3]{\par\medskip{\centering #3\par\nopagebreak\captionof{figure}{#2}\label{fig:#1}\par}\medskip}
 \newcommand{\figura}[3]{\begin{figure}[H]\centering\moldura{0.72}{#3}\caption{#2}\label{fig:#1}\end{figure}}
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
@@ -37,7 +41,7 @@
 \begin{document}
 \pagestyle{empty}
 \input{pages/00-capa}
-\setcounter{tocdepth}{1}\tableofcontents
+\setcounter{tocdepth}{2}\tableofcontents
 \clearpage
 \pagestyle{plain}\setcounter{page}{1}
 \input{pages/01-introducao}

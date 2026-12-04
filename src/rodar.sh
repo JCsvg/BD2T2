@@ -26,4 +26,4 @@ node src/prints/prints.mjs b c d e
 node src/prints/prints.mjs github
 src/prints/nvim.sh src/comandos/01-subir.sh latex/figuras/n01-subir.png
 src/prints/nvim.sh src/comandos/02-carregar-dump.sh latex/figuras/n02-carregar-dump.png
-src/prints/nvim.sh src/comandos/matrix.sql latex/figuras/n03-sql.png
+HORA=15:46 src/prints/nvim.sh src/comandos/matrix.sql latex/figuras/n03-sql.png

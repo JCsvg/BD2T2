@@ -16,6 +16,20 @@ Restrição de tempo do JC de 2026-11-16: no máximo 1 h por dia e 15 h no total
 
 ## Feito
 
+- [2026-12-04, 10] A pedido do JC, commit de tudo desde `13236e5` (as entradas 4 a 9, que dizem "Sem commit", entram nele). Ele recusou os dois ajustes extras propostos (explicar o 9126 e comentar mais a recomendação).
+
+- [2026-12-04, 9] Correção do JC: só os 3 prints do nvim são "Código N"; os prints do Neo4j Browser e do GitHub são "Figura N" (26). Macros em `latex/main/main.tex`: `\cod` (nvim), `\tela` e `\telas` (Browser), `\figura` (GitHub). `Neo4J-Grafos-JC.pdf` com 25 páginas, 0 avisos. Sem commit. A entrada 3, que fala em 28 itens "Código", está [SUPERADO].
+
+- [2026-12-04, 8] Seção 7.1: frase aprovada pelo JC registrando o empate entre Pulp Fiction e Fight Club (22 vizinhos, média 4,66). Sem commit.
+
+- [2026-12-04, 7] Aplicado o que saiu das avaliações (minha 8,5, Codex 9): `e01`, `e02`, `e05` e `e06` passam a agrupar pelo nó do filme e mostrar o ano (as 8 linhas impressas não mudaram), 4 prints refeitos, parágrafo de modelagem aprovado pelo JC na seção 4, e corrigida em `src/prints/lib.mjs` a barra da tabela duplicada em consultas longas. `Neo4J-Grafos-JC.pdf` com 25 páginas, 0 Overfull. Sem referências (decisão do JC). Ponto ainda aberto: letra pequena dos prints do Browser. Sem commit.
+
+- [2026-12-04, 6] Pedidos do JC: capa com título, "Banco de Dados II" e "Londrina" em negrito e nome maior; seção 5 renomeada para "Manipulando dados" (a anterior ficava igual à do Marco); prints do nvim refeitos em tela cheia, letra 18, com o wallpaper desfocado atrás, caminho `Github-Projects/BD2T2/src/...` e hora 15:45 e 15:46 na barra (definidos por `src/prints/barra.lua`, não são a hora real da captura). `Neo4J-Grafos-JC.pdf` com 24 páginas, 0 Overfull. Sem commit.
+
+- [2026-12-04, 5] A pedido do JC, o PDF da raiz passou a se chamar `Neo4J-Grafos-JC.pdf` (antes `main.pdf`). A fonte continua `latex/main/main.tex`; mudaram `Makefile`, `latex/.make/build.sh`, `README.md`, `PASSO-A-PASSO.md` e `PROJECT.md`. Entradas antigas que citam `main.pdf` valem para o nome anterior.
+
+- [2026-12-04, 4] Pedidos do JC: data da capa fixa em "30 de novembro de 2026" (no lugar de `\today`) e sumário com pontilhado até o número da página, incluindo as subseções (`tocloft`, `tocdepth` 2). `main.pdf` segue com 23 páginas, 0 Overfull. Ainda sem commit.
+
 - [2026-12-04, 3] Ajustes do JC: introdução só com o parágrafo que ele ditou (colega Pietro Pelizon, IC com a professora Larissa); cada seção abre direto no assunto (sem "esta seção explica"); texto bem mais curto; trechos de código viram "Código N" (28 itens, prints agrupados com (a), (b), (c)) e só o print do GitHub é "Figura"; imagens do nvim maiores; usuário de exemplo trocado de João Carlos para Caio Rossate (e id do filme novo `novo-1`), com OCR de todos os prints sem nenhuma menção ao autor. `main.pdf` com 23 páginas, 0 avisos. Rodada completa de `src/rodar.sh` refeita.
 
 - [2026-12-04, 2] PDF no padrão do Marco: sem faixa verde nem círculo (número simples embaixo, capa só com logo, página 1 na Introdução). Prints do nvim refeitos como captura real da janela em tamanho real (`src/prints/nvim.sh` com Hyprland Lua). `main.pdf` com 25 páginas, 0 Overfull.
@@ -80,7 +94,11 @@ Lista de 2026-11-16 (a de 2026-11-15 está abaixo, marcada):
 
 ## Próximo passo
 
-[2026-12-03, fim] O JC lê o `main.pdf`, ajusta o texto (decisão e autoria são dele) e entrega até 07/12/2026. Se quiser refazer com outro conjunto, seguir `PASSO-A-PASSO.md`.
+[2026-12-04] O JC lê o `Neo4J-Grafos-JC.pdf` inteiro, roda `! git push -u origin main` (o push é negado ao Claude pelo `.claude/settings.json`) e entrega no Classroom até 07/12/2026.
+
+[SUPERADO 2026-12-04]
+
+[2026-12-03, fim] O JC lê o `Neo4J-Grafos-JC.pdf`, ajusta o texto (decisão e autoria são dele) e entrega até 07/12/2026. Se quiser refazer com outro conjunto, seguir `PASSO-A-PASSO.md`.
 
 [SUPERADO 2026-12-03, fim]
 

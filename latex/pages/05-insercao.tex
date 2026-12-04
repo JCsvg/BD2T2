@@ -1,25 +1,25 @@
-\section{Inserção, atualização e remoção de dados}\label{sec:insercao}
-Para ver como os dados entram, mudam e saem, foi criado um usuário novo, Caio Rossate, que avalia sete filmes (as notas são de exemplo). O \texttt{MERGE} cria o usuário e o \texttt{UNWIND} percorre a lista de títulos e notas, criando uma relação \texttt{RATED} por filme, com a nota e o momento como propriedades (Códigos~\ref{cod:usuario} e~\ref{cod:avaliacoes-grafo}).
+\section{Manipulando dados}\label{sec:insercao}
+Para ver como os dados entram, mudam e saem, foi criado um usuário novo, Caio Rossate, que avalia sete filmes (as notas são de exemplo). O \texttt{MERGE} cria o usuário e o \texttt{UNWIND} percorre a lista de títulos e notas, criando uma relação \texttt{RATED} por filme, com a nota e o momento como propriedades (Figuras~\ref{fig:usuario} e~\ref{fig:avaliacoes-grafo}).
 
-\codg{usuario}{Criação do usuário (a) e das sete avaliações (b).}{%
+\telas{usuario}{Criação do usuário (a) e das sete avaliações (b).}{%
   \p{a}{c01-usuario}\p{b}{c02-avaliacoes}}
 
-\cod[0.58]{avaliacoes-grafo}{O usuário e os sete filmes avaliados.}{c03-avaliacoes-grafo}
+\tela[0.58]{avaliacoes-grafo}{O usuário e os sete filmes avaliados.}{c03-avaliacoes-grafo}
 
 \subsection{Atualizar e remover}
-O \texttt{SET} mudou a nota do Fight Club e criou uma propriedade nova, \texttt{revisto}, na relação. O \texttt{REMOVE} tirou a propriedade, e o \texttt{DELETE} apagou a relação, deixando o usuário com seis avaliações (Código~\ref{cod:atualiza}).
+O \texttt{SET} mudou a nota do Fight Club e criou uma propriedade nova, \texttt{revisto}, na relação. O \texttt{REMOVE} tirou a propriedade, e o \texttt{DELETE} apagou a relação, deixando o usuário com seis avaliações (Figura~\ref{fig:atualiza}).
 
-\codg{atualiza}{\texttt{SET} (a), \texttt{REMOVE} (b) e \texttt{DELETE} da relação (c).}{%
+\telas{atualiza}{\texttt{SET} (a), \texttt{REMOVE} (b) e \texttt{DELETE} da relação (c).}{%
   \p{a}{c04-atualiza}\p{b}{c05-remove}\p{c}{c06-apaga-relacao}}
 
 \subsection{Um filme novo ligado ao que já existe}
-Foi inserido um filme de 2024, \emph{Ainda Estou Aqui}, com título em português porque \emph{I'm Still Here}, de 2010, já existe no dataset. O diretor e os atores já estavam no banco: o \texttt{MATCH} acha cada um e o \texttt{MERGE} só cria as relações com o filme novo (Código~\ref{cod:filme-novo}).
+Foi inserido um filme de 2024, \emph{Ainda Estou Aqui}, com título em português porque \emph{I'm Still Here}, de 2010, já existe no dataset. O diretor e os atores já estavam no banco: o \texttt{MATCH} acha cada um e o \texttt{MERGE} só cria as relações com o filme novo (Figura~\ref{fig:filme-novo}).
 
-\codg{filme-novo}{Filme novo ligado a pessoas que já existiam (a) e filmes do Walter Salles com os atores (b).}{%
+\telas{filme-novo}{Filme novo ligado a pessoas que já existiam (a) e filmes do Walter Salles com os atores (b).}{%
   \p{a}{c07-filme-novo}\p{b}{c08-salles-grafo}}
 
 \subsection{Apagar um nó}
-O \texttt{DELETE} de um nó com relações dá erro. O \texttt{DETACH DELETE} apaga o nó junto com as relações, e foi testado em um usuário temporário (Código~\ref{cod:apagar}).
+O \texttt{DELETE} de um nó com relações dá erro. O \texttt{DETACH DELETE} apaga o nó junto com as relações, e foi testado em um usuário temporário (Figura~\ref{fig:apagar}).
 
-\codg{apagar}{\texttt{DELETE} recusado (a), usuário temporário (b) e \texttt{DETACH DELETE} (c).}{%
+\telas{apagar}{\texttt{DELETE} recusado (a), usuário temporário (b) e \texttt{DETACH DELETE} (c).}{%
   \p{a}{c09-erro-delete}\p{b}{c10-cria-teste}\p{c}{c11-detach}}

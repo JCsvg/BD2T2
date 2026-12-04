@@ -3,18 +3,20 @@ Para ter volume de dados, foi usado o exemplo de recomendação de filmes do rep
 
 \figura{repositorio}{Repositório do exemplo de recomendação de filmes.}{repositorio}
 
-\cod[0.75]{dump}{Comandos que carregam o dump, abertos no Neovim.}{n02-carregar-dump}
+\cod[0.9]{dump}{Comandos que carregam o dump, abertos no Neovim.}{n02-carregar-dump}
 
-São 28863 nós e 166261 relações (Código~\ref{cod:contagens}). Os totais de avaliações (100004), filmes (9125) e usuários (671) batem com os do MovieLens pequeno, de 2016, que parece ser a origem das avaliações.
+São 28863 nós e 166261 relações (Figura~\ref{fig:contagens}). Os totais de avaliações (100004), filmes (9125) e usuários (671) batem com os do MovieLens pequeno, de 2016, que parece ser a origem das avaliações.
 
-\codg{contagens}{Tamanho do grafo: (a) nós por rótulo, (b) relações por tipo.}{%
+\telas{contagens}{Tamanho do grafo: (a) nós por rótulo, (b) relações por tipo.}{%
   \p{a}{b01-rotulos}\p{b}{b02-relacoes}}
 
-O modelo foi desenhado pelo próprio banco (Código~\ref{cod:modelo}). \texttt{Person}, que também pode ser \texttt{Actor} ou \texttt{Director}, liga a \texttt{Movie} por \texttt{ACTED\_IN} e \texttt{DIRECTED}. \texttt{Movie} liga a \texttt{Genre} por \texttt{IN\_GENRE}, e \texttt{User} liga a \texttt{Movie} por \texttt{RATED}, com a nota e o momento da avaliação.
+O modelo foi desenhado pelo próprio banco (Figura~\ref{fig:modelo}). \texttt{Person}, que também pode ser \texttt{Actor} ou \texttt{Director}, liga a \texttt{Movie} por \texttt{ACTED\_IN} e \texttt{DIRECTED}. \texttt{Movie} liga a \texttt{Genre} por \texttt{IN\_GENRE}, e \texttt{User} liga a \texttt{Movie} por \texttt{RATED}, com a nota e o momento da avaliação.
 
-\cod[0.58]{modelo}{Modelo de dados do dataset.}{b03-modelo}
+\tela[0.58]{modelo}{Modelo de dados do dataset.}{b03-modelo}
 
-Um filme tem propriedades como ano, nota no IMDb e duração, e o dump já traz constraints de unicidade e índices (Código~\ref{cod:filme}).
+A nota e o momento ficam na relação \texttt{RATED}, e não no usuário nem no filme, porque pertencem à avaliação que um usuário deu a um filme. O gênero é um nó, então filmes do mesmo gênero ficam ligados entre si e a média por gênero sai de um caminho. Já quem atua e dirige é um só nó \texttt{Person}, com os rótulos \texttt{Actor} e \texttt{Director}.
 
-\codg{filme}{Propriedades do filme Matrix (a) e constraints que vieram no dump (b).}{%
+Um filme tem propriedades como ano, nota no IMDb e duração, e o dump já traz constraints de unicidade e índices (Figura~\ref{fig:filme}).
+
+\telas{filme}{Propriedades do filme Matrix (a) e constraints que vieram no dump (b).}{%
   \p{a}{b04-filme}\p{b}{b05-constraints}}

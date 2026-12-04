@@ -6,7 +6,7 @@ Como o trabalho foi feito, na ordem, para repetir sozinho. Cada passo tem um arq
 
 ```bash
 src/rodar.sh   # banco vazio, 4 fases, uns 50 prints (uns 15 minutos)
-make           # compila o PDF e deixa ./main.pdf na raiz
+make           # compila o PDF e deixa ./Neo4J-Grafos-JC.pdf na raiz
 ```
 
 Precisa de `docker`, `node` 22, `chromium`, `imagemagick` e LaTeX (`pdflatex`). O `rodar.sh` apaga o volume de dados do Neo4j do projeto (`src_neo4j_bd2t2_data`) antes de começar.
@@ -27,7 +27,7 @@ Os comandos de terminal e o SQL de comparação ficam em `src/comandos/` (`01-su
 
 ## Como os prints são feitos
 
-`src/prints/nvim.sh` abre o nvim do usuário em uma janela flutuante do foot (Hyprland, `hl.exec_cmd` com regras de janela), tira print só dessa janela com `grim` e fecha. Roda na área de trabalho ativa por uns 8 segundos. `src/prints/prints.mjs` abre o Neo4j Browser em um Chromium sem janela, com tema escuro, digita cada consulta no editor, roda e recorta o editor junto do resultado. As consultas vêm dos `.cypher` (a primeira linha, `//: tabela`, `//: grafo`, `//: plano` ou `//: erro`, diz qual vista capturar e não é digitada).
+`src/prints/nvim.sh` vai para um workspace vazio, abre o nvim do usuário em um foot flutuante que ocupa a tela (letra 18, transparência normal, wallpaper desfocado atrás), tira print só dessa janela com `grim`, fecha e volta. A tela fica ocupada por uns 10 segundos. O arquivo é aberto a partir de uma cópia temporária em `Github-Projects/BD2T2/src`, e `src/prints/barra.lua` define o caminho e a hora (variável `HORA`) da barra de status. `src/prints/prints.mjs` abre o Neo4j Browser em um Chromium sem janela, com tema escuro, digita cada consulta no editor, roda e recorta o editor junto do resultado. As consultas vêm dos `.cypher` (a primeira linha, `//: tabela`, `//: grafo`, `//: plano` ou `//: erro`, diz qual vista capturar e não é digitada).
 
 ## Ver no navegador
 
