@@ -1,31 +1,25 @@
 \section{Recomendação de filmes}\label{sec:recomendacao}
-Com o usuário João Carlos e suas avaliações da Seção~\ref{sec:insercao}, foram testadas três formas de recomendar filmes que ele ainda não avaliou. Em todas, só contam as notas de 4,0 ou mais, que foram tratadas como ``gostou''.
+Para o usuário Caio Rossate, foram testadas três formas de recomendar filmes que ele ainda não avaliou. Em todas, só contam as notas de 4,0 ou mais.
 
 \subsection{Usuários parecidos, em Cypher}
-A consulta tem duas etapas. Na primeira, acha os 30 usuários que mais gostaram dos mesmos filmes que ele. Na segunda, olha os filmes que esses usuários também curtiram e que o João Carlos não avaliou, e ordena pelo número de vizinhos que gostaram (Figura~\ref{fig:e01-colaborativa}). O primeiro da lista é o Fight Club, justamente o filme cuja avaliação foi apagada na Seção~\ref{sec:insercao}: 22 vizinhos deram nota alta, com média de 4,66.
+A consulta acha os 30 usuários que mais gostaram dos mesmos filmes que ele e recomenda o que eles curtiram e o Caio não viu, ordenado pelo número de vizinhos (Código~\ref{cod:vizinhos}). O primeiro é o Fight Club, cuja avaliação foi apagada na Seção~\ref{sec:insercao}: 22 vizinhos, com média 4,66.
 
-\print{e01-colaborativa}{Recomendação por usuários parecidos.}
+\cod{vizinhos}{Recomendação por usuários parecidos.}{e01-colaborativa}
 
 \subsection{Elenco e direção, em Cypher}
-A segunda consulta ignora as avaliações dos outros usuários e usa o grafo de pessoas. Parte dos filmes de que o João Carlos gostou, passa pelos atores e diretores deles e chega a outros filmes dessas mesmas pessoas (Figura~\ref{fig:e02-elenco}). Os primeiros são \emph{The Dark Knight Rises}, com Christian Bale, Christopher Nolan e Tom Hardy, e \emph{Matrix Reloaded}, que divide pessoas com o Matrix. Isso combina com as notas dele para Inception, Dark Knight e Matrix. Aparece de novo o nome com espaço no início, \texttt{" Lilly Wachowski"}, que vem dos dados originais.
+Esta consulta não usa os outros usuários: parte dos filmes de que o Caio gostou, vai aos atores e diretores deles e chega a outros filmes dessas pessoas (Código~\ref{cod:elenco}). Lideram \emph{The Dark Knight Rises} (Christian Bale, Christopher Nolan e Tom Hardy) e \emph{Matrix Reloaded}. O nome com espaço no início, \texttt{" Lilly Wachowski"}, vem dos dados originais.
 
-\print{e02-elenco}{Recomendação por elenco e direção em comum.}
+\cod{elenco}{Recomendação por elenco e direção em comum.}{e02-elenco}
 
 \subsection{Similaridade com GDS}
-Para usar a biblioteca GDS, o grafo é projetado na memória só com as avaliações de 4,0 ou mais. A projeção \texttt{curtidas} tem 6842 nós e 51574 relações (Figura~\ref{fig:e03-projecao}).
+O grafo foi projetado na memória só com as notas de 4,0 ou mais (6842 nós e 51574 relações). O \textbf{Node Similarity} compara os usuários pelos filmes que curtiram, pelo índice de Jaccard, e a maior similaridade com o Caio é 0,222 (Código~\ref{cod:gds}). Somando a similaridade dos vizinhos que curtiram cada filme, o topo é \emph{The Shawshank Redemption}, diferente da primeira lista porque os mais parecidos pesam mais (Código~\ref{cod:gds-rec}).
 
-\print{e03-projecao}{Projeção do grafo de ``curtidas'' no GDS.}
+\codg{gds}{Projeção de ``curtidas'' (a) e usuários mais parecidos com o Caio (b).}{%
+  \p{a}{e03-projecao}\p{b}{e04-similaridade}}
 
-O algoritmo \textbf{Node Similarity} compara os usuários pelos filmes que curtiram e calcula a similaridade de cada par (por padrão, o índice de Jaccard: filmes em comum divididos pelos filmes de qualquer um dos dois). Filtrado para o João Carlos, ele devolve os oito usuários mais parecidos (Figura~\ref{fig:e04-similaridade}). A maior similaridade é 0,222.
+\cod{gds-rec}{Recomendação somando a similaridade dos vizinhos.}{e05-recomenda-gds}
 
-\print{e04-similaridade}{Usuários mais parecidos com o João Carlos.}
+\subsection{PageRank}
+O \textbf{PageRank} dá a cada filme uma pontuação que cresce com o número de usuários que gostaram dele (Código~\ref{cod:pagerank}). Não é personalizado, é um ranking geral para comparar com as listas acima.
 
-Com essa lista, a recomendação soma a similaridade dos vizinhos que curtiram cada filme ainda não avaliado (Figura~\ref{fig:e05-recomenda-gds}). O topo, \emph{The Shawshank Redemption}, difere da primeira consulta porque aqui os vizinhos mais parecidos pesam mais.
-
-\print{e05-recomenda-gds}{Recomendação somando a similaridade dos vizinhos.}
-
-\subsection{PageRank e limpeza}
-O \textbf{PageRank} roda na mesma projeção e dá a cada filme uma pontuação que cresce com o número de usuários que gostaram dele (Figura~\ref{fig:e06-pagerank}). O resultado não é personalizado: é um ranking geral dos filmes mais curtidos, que serve de comparação com as listas individuais. Por fim, a projeção foi descartada, porque ocupa memória (Figura~\ref{fig:e07-limpa}).
-
-\print{e06-pagerank}{PageRank dos filmes na projeção de ``curtidas''.}
-\print{e07-limpa}{Projeção removida da memória.}
+\cod{pagerank}{PageRank dos filmes na projeção de ``curtidas''.}{e06-pagerank}

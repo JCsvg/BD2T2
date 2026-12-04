@@ -1,4 +1,4 @@
 //: tabela
-MERGE (u:User {userId: 'jc'})
-SET u.name = 'João Carlos'
+MERGE (u:User {userId: 'caio'})
+SET u.name = 'Caio Rossate'
 RETURN u.userId AS id, u.name AS nome;

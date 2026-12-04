@@ -1,5 +1,5 @@
 //: tabela
-MATCH (eu:User {userId: 'jc'})-[a:RATED]->(m)<-[b:RATED]-(v:User)
+MATCH (eu:User {userId: 'caio'})-[a:RATED]->(m)<-[b:RATED]-(v:User)
 WHERE a.rating >= 4 AND b.rating >= 4
 WITH eu, v, count(m) AS comuns
 ORDER BY comuns DESC, v.userId LIMIT 30

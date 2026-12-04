@@ -1,5 +1,5 @@
 //: tabela
-MERGE (m:Movie {movieId: 'jc-1'})
+MERGE (m:Movie {movieId: 'novo-1'})
 SET m.title = 'Ainda Estou Aqui', m.year = 2024
 WITH m
 MATCH (d:Person {name: 'Walter Salles'})

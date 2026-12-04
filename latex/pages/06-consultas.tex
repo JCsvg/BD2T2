@@ -1,45 +1,41 @@
 \section{Consultas}\label{sec:consultas}
-As consultas abaixo exploram o que o modelo de grafo faz bem: seguir relações, juntar dados de vários tipos de nó e achar caminhos.
+Com o dataset carregado, as consultas seguem as relações entre pessoas, filmes, gêneros e usuários, que é onde o modelo de grafo mais ajuda: em vez de juntar tabelas, o Cypher descreve o caminho e o Neo4j o percorre.
 
 \subsection{Quem fez o Matrix?}
-Um padrão com duas relações possíveis, \texttt{DIRECTED} ou \texttt{ACTED\_IN}, e o \texttt{RETURN p} devolvendo o caminho inteiro mostram em um só desenho quem atuou e quem dirigiu o filme (Figura~\ref{fig:d01-matrix}). São quatro atores e duas diretoras.
+O \texttt{RETURN p} devolve o caminho inteiro e mostra em um só desenho quem atuou e quem dirigiu: quatro atores e duas diretoras (Código~\ref{cod:matrix}).
 
-\printw{0.72}{d01-matrix}{Elenco e direção do Matrix.}
+\cod[0.58]{matrix}{Elenco e direção do Matrix.}{d01-matrix}
 
 \subsection{Filmografia de um ator}
-Os filmes do Keanu Reeves com a nota do IMDb e o papel, que é propriedade da relação \texttt{ACTED\_IN}, ordenados pela nota (Figura~\ref{fig:d02-keanu}). O primeiro é o próprio Matrix, e o segundo, \emph{Side by Side}, um documentário em que ele aparece como ele mesmo.
+Os filmes do Keanu Reeves por nota no IMDb, com o papel, que é propriedade da relação (Código~\ref{cod:keanu-filmes}). O segundo, \emph{Side by Side}, é um documentário em que ele aparece como ele mesmo.
 
-\print{d02-keanu}{Os filmes do Keanu Reeves mais bem avaliados no IMDb.}
+\cod{keanu-filmes}{Filmes do Keanu Reeves mais bem avaliados no IMDb.}{d02-keanu}
 
 \subsection{Diretores que atuam e parcerias}
-O mesmo nó \texttt{Person} aparece dos dois lados do padrão para achar quem dirigiu e atuou no mesmo filme (Figura~\ref{fig:d03-diretor-ator}). Clint Eastwood lidera, com 20 filmes. Já as parcerias entre um diretor e um ator, que se repetem em vários filmes, vêm de um padrão com os dois rótulos (Figura~\ref{fig:d04-parcerias}). A mais frequente é a de Akira Kurosawa com Toshirô Mifune.
+O mesmo nó \texttt{Person} nos dois lados do padrão acha quem dirigiu e atuou no mesmo filme, e Clint Eastwood lidera, com 20. A dupla de diretor e ator mais frequente é Akira Kurosawa e Toshirô Mifune (Código~\ref{cod:parcerias}).
 
-\print{d03-diretor-ator}{Pessoas que dirigiram e atuaram no mesmo filme.}
-\print{d04-parcerias}{Duplas de diretor e ator que mais trabalharam juntas.}
+\codg{parcerias}{Quem dirigiu e atuou no mesmo filme (a) e duplas de diretor e ator (b).}{%
+  \p{a}{d03-diretor-ator}\p{b}{d04-parcerias}}
 
-\subsection{Agregações sobre as avaliações}
-Os filmes mais bem avaliados, só entre os que têm pelo menos 100 avaliações, para que uma nota alta de poucos votos não ocupe o topo (Figura~\ref{fig:d05-mais-bem-avaliados}). Em seguida, o número de filmes, de avaliações e a nota média de cada gênero (Figura~\ref{fig:d06-generos}).
+\subsection{Agregações}
+Os filmes mais bem avaliados, só entre os que têm pelo menos 100 avaliações, e a nota média por gênero (Código~\ref{cod:agregacoes}).
 
-\print{d05-mais-bem-avaliados}{Média de notas, com pelo menos 100 avaliações.}
-\print{d06-generos}{Avaliações e nota média por gênero.}
+\codg{agregacoes}{Média de notas com pelo menos 100 avaliações (a) e média por gênero (b).}{%
+  \p{a}{d05-mais-bem-avaliados}\p{b}{d06-generos}}
 
 \subsection{Caminhos de tamanho variável}
-Quantos atores trabalharam com o Keanu Reeves? O padrão \texttt{[:ACTED\_IN*2]} segue duas relações, ou seja, vai de um ator a um filme e de lá a outro ator. Com \texttt{*4}, o caminho passa por dois filmes. A Figura~\ref{fig:d07-distancia} mostra 94 atores a um filme de distância e 1545 por caminhos de exatamente quatro relações. O Neo4j encontra os intermediários sozinho.
+O padrão \texttt{[:ACTED\_IN*2]} segue duas relações, de um ator a um filme e a outro ator, e o \texttt{*4} passa por dois filmes. São 94 atores a um filme de distância do Keanu Reeves e 1545 por caminhos de quatro relações (Código~\ref{cod:distancia}).
 
-\print{d07-distancia}{Atores a um e a dois filmes de distância do Keanu Reeves.}
+\cod{distancia}{Atores a um e a dois filmes do Keanu Reeves.}{d07-distancia}
 
 \subsection{Menor caminho entre dois atores}
-O \texttt{SHORTEST 1} acha o menor caminho entre dois nós. Foram escolhidas Fernanda Montenegro e Keanu Reeves (Figura~\ref{fig:d08-menor-caminho}). O caminho passa pelo \emph{Ainda Estou Aqui}, inserido na Seção~\ref{sec:insercao}, e por mais três filmes. A mesma consulta em formato de tabela mostra a lista de nós do caminho e o número de filmes (Figura~\ref{fig:d09-menor-caminho-tabela}).
+O \texttt{SHORTEST 1} achou o caminho de Fernanda Montenegro até Keanu Reeves: quatro filmes, um deles o \emph{Ainda Estou Aqui}, inserido na Seção~\ref{sec:insercao} (Código~\ref{cod:caminho-curto}).
 
-\printw{0.72}{d08-menor-caminho}{Menor caminho entre Fernanda Montenegro e Keanu Reeves.}
-\print{d09-menor-caminho-tabela}{O mesmo caminho em tabela.}
+\codg{caminho-curto}{Menor caminho entre Fernanda Montenegro e Keanu Reeves, em grafo (a) e em tabela (b).}{%
+  \p{a}{d08-menor-caminho}\p{b}{d09-menor-caminho-tabela}}
 
 \subsection{Desempenho: PROFILE com e sem índice}
-O \texttt{PROFILE} executa a consulta e mostra, para cada operador do plano, quantas linhas passaram e quantos acessos ao banco (\emph{DB Hits}) ocorreram. A consulta conta os filmes com mais de 220 minutos. A propriedade \texttt{runtime} não tem índice, então o plano começa por \texttt{NodeByLabelScan}, que lê os 9126 nós \texttt{Movie}, e o \texttt{Filter} testa a duração de cada um. O total foi de 18253 acessos para achar 34 filmes (Figura~\ref{fig:d10-profile-antes}).
+A consulta conta os filmes com mais de 220 minutos. Sem índice em \texttt{runtime}, o \texttt{NodeByLabelScan} lê os 9126 filmes e o total é de 18253 acessos ao banco para achar 34. Com o índice, o \texttt{NodeIndexSeekByRange} vai direto à faixa e o total cai para 35 (Código~\ref{cod:profile}).
 
-\print{d10-profile-antes}{\texttt{PROFILE} sem índice em \texttt{runtime}.}
-
-Foi criado um índice em \texttt{Movie.runtime} (Figura~\ref{fig:d11-indice}) e a mesma consulta foi executada de novo. O plano passou a usar \texttt{NodeIndexSeekByRange}, que vai direto aos filmes da faixa pedida, e o total caiu para 35 acessos (Figura~\ref{fig:d12-profile-depois}).
-
-\print{d11-indice}{Criação do índice.}
-\print{d12-profile-depois}{O mesmo \texttt{PROFILE} com índice.}
+\codg{profile}{\texttt{PROFILE} sem índice (a), criação do índice (b) e \texttt{PROFILE} com índice (c).}{%
+  \p{a}{d10-profile-antes}\p{b}{d11-indice}\p{c}{d12-profile-depois}}
