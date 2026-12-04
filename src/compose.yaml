@@ -1,0 +1,26 @@
+# Neo4j Community 5.26.33 com GDS, para o trabalho de BD2 (estudo de caso).
+# Subir: docker compose -f src/compose.yaml up -d
+services:
+  neo4j:
+    image: neo4j:5.26.33          # versão fixa, nunca latest
+    container_name: neo4j-bd2t2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7474:7474"     # Browser (HTTP), só localhost
+      - "127.0.0.1:7687:7687"     # Bolt (drivers), só localhost
+    environment:
+      # Usuário neo4j e senha local de estudo. Só vale com /data vazio.
+      - NEO4J_AUTH=neo4j/bd2t2-senha-local
+      # A imagem baixa o plugin GDS na primeira subida.
+      - NEO4J_PLUGINS=["graph-data-science"]
+      # Libera os procedimentos gds.* (forma de variável de ambiente do Docker).
+      # Testado: sem esta linha o GDS também funciona, porque a imagem já grava
+      # dbms.security.procedures.unrestricted=gds.* ao instalar o plugin. Fica por clareza.
+      - NEO4J_dbms_security_procedures_unrestricted=gds.*
+    volumes:
+      - neo4j_bd2t2_data:/data
+      - neo4j_bd2t2_plugins:/plugins
+
+volumes:
+  neo4j_bd2t2_data:
+  neo4j_bd2t2_plugins:

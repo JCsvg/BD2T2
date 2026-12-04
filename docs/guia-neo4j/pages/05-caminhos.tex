@@ -1,0 +1,138 @@
+\section{Consultas de caminho}
+\label{sec:caminhos}
+
+Um caminho é uma sequência de nós ligados por relações (Aula 2). No domínio,
+``os artigos que o artigo A1 alcança por citações'' é uma consulta de caminho.
+O Cypher tem duas sintaxes para caminhos de tamanho variável, e as aulas as
+misturam. Esta seção separa.
+
+\subsection{Padrão de relação fixa}
+
+Um salto: \verb|(a)-[:CITA]->(b)|. Dois saltos: encadear os padrões,
+\verb|(a)-[:CITA]->(:Artigo)-[:CITA]->(c)|. O caminho inteiro pode ficar numa
+variável (\verb|p = ...|), e as funções \texttt{length(p)},
+\texttt{nodes(p)} e \texttt{relationships(p)} abrem o caminho. Em um mesmo
+padrão, o Neo4j não passa duas vezes pela mesma relação (conhecimento meu).
+
+\subsection{Sintaxe antiga: tamanho variável com asterisco}
+
+É a forma mais antiga, e o manual atual diz que ela
+``ainda está disponível, mas não é compatível com o GQL''. As Aulas 2 e 3
+chamam essa forma de \emph{quantified path queries}, nome que hoje pertence à
+sintaxe nova (próxima subseção).
+
+\origem{Aula 2 (cidades A a G), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+MATCH (a:Artigo {id: 'a1'})-[:CITA*2]->(b)      RETURN DISTINCT b.titulo;  // 2 saltos
+MATCH (a:Artigo {id: 'a1'})-[:CITA*1..3]->(b)   RETURN DISTINCT b.titulo;  // de 1 a 3
+MATCH (a:Artigo {id: 'a1'})-[:CITA*..3]->(b)    RETURN DISTINCT b.titulo;  // até 3
+MATCH (a:Artigo {id: 'a1'})-[:CITA*2..]->(b)    RETURN DISTINCT b.titulo;  // 2 ou mais
+MATCH (a:Artigo {id: 'a1'})-[:CITA*]->(b)       RETURN DISTINCT b.titulo;  // 1 ou mais
+MATCH p = (:Artigo {id: 'a1'})-[:CITA|ESCREVEU*1..3]-(x) RETURN p;  // vários tipos, sem direção
+\end{cyphercode}
+
+\texttt{DISTINCT} entra porque vários caminhos podem chegar ao mesmo nó (a
+Aula 2 faz o mesmo para o nó E). Sem limite superior (\verb|*|), a busca pode
+explodir num grafo grande, então ponha um teto (\verb|*..6|) em dados reais.
+
+\textbf{Erro de notação na Aula 2.} Um slide mostra \verb|[:label*{n..m}]|.
+Essa forma não existe. O certo é \verb|[:TIPO*n..m]|, como nos exemplos acima.
+
+\subsection{Caminho mínimo, sintaxe antiga: shortestPath}
+
+\origem{manual do Cypher (funções shortestPath e allShortestPaths), autoral no domínio. Não executado.}
+\begin{cyphercode}
+MATCH p = shortestPath(
+  (:Artigo {id: 'a1'})-[:CITA*]->(:Artigo {id: 'a4'}))
+RETURN [n IN nodes(p) | n.id] AS caminho, length(p) AS saltos;
+
+MATCH p = allShortestPaths(
+  (:Artigo {id: 'a1'})-[:CITA*]->(:Artigo {id: 'a4'}))
+RETURN [n IN nodes(p) | n.id] AS caminho;
+\end{cyphercode}
+
+A Aula 2 escreve \texttt{allShortestPath()}, no singular. O nome é
+\texttt{allShortestPaths()}. O manual atual diz que as duas funções continuam
+valendo e que não são compatíveis com o GQL.
+
+\subsection{Sintaxe nova: relações quantificadas e SHORTEST}
+
+A Aula 2 e a Aula 3 usam a forma do GQL, que o Neo4j tem desde a versão
+5.21. O quantificador vai \emph{depois} da seta, e a palavra \texttt{SHORTEST}
+(ou \texttt{ALL SHORTEST}) vem antes do padrão.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.6cm}p{5.8cm}p{3.6cm}@{}}
+\toprule
+Antiga & Nova & Quer dizer \\
+\midrule
+\verb|-[:CITA*2]->| & \verb|-[:CITA]->{2}| & exatamente 2 saltos \\
+\verb|-[:CITA*1..3]->| & \verb|-[:CITA]->{1,3}| & de 1 a 3 saltos \\
+\verb|-[:CITA*]->| & \verb|-[:CITA]->+| & 1 ou mais \\
+\verb|shortestPath((a)-[:CITA*]->(b))| & \verb|SHORTEST 1 (a)-[:CITA]->+(b)| & um caminho mínimo \\
+\verb|allShortestPaths(...)| & \verb|ALL SHORTEST (a)-[:CITA]->+(b)| & todos os mínimos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A coluna ``Nova'' é minha, montada com a tabela da Aula 2 (\texttt{*} é
+zero ou mais e \texttt{+} é um ou mais) e o manual, que usa \verb|{1,10}| e
+\verb|-[:LINK]-+|. Não executei nenhuma. O manual atual lista cinco seletores:
+\texttt{SHORTEST k}, \texttt{ALL SHORTEST}, \texttt{SHORTEST k GROUPS},
+\texttt{ANY k} e \texttt{ALL}.
+
+\origem{Aula 2 (SHORTEST), manual (seletores), adaptado ao domínio. Não executado.}
+\begin{cyphercode}
+// um caminho mínimo
+MATCH p = SHORTEST 1 (:Artigo {id: 'a1'})-[:CITA]->+(:Artigo {id: 'a4'})
+RETURN [n IN nodes(p) | n.id] AS caminho;
+
+// os 2 mais curtos, e todos os empatados no menor tamanho
+MATCH p = SHORTEST 2 (:Artigo {id: 'a1'})-[:CITA]->+(:Artigo {id: 'a4'})
+RETURN p;
+MATCH p = ALL SHORTEST (:Artigo {id: 'a1'})-[:CITA]->+(:Artigo {id: 'a4'})
+RETURN p, length(p);
+
+// sem direção (como na Aula 2): -[e]-+
+MATCH p = SHORTEST 1 (:Artigo {id: 'a1'})-[e]-+(:Artigo {id: 'a4'})
+RETURN length(p);
+\end{cyphercode}
+
+Quando a relação é quantificada, a variável da relação (\texttt{e} acima)
+vira uma \emph{lista} de relações. Por dentro, o Neo4j resolve o
+\texttt{SHORTEST} com busca em largura (Aula 2, citando o manual). A busca em
+largura serve para grafo sem peso: ela conta saltos, não custo. Para
+caminho com peso é o algoritmo de Dijkstra, que está na GDS (seção
+\ref{sec:gds}).
+
+\textbf{Erros e desvios nos slides.}
+\begin{itemize}
+  \item Aula 3, resumo: \verb|SHORTEST 1 (...)-[*]->+(...)|. Mistura o
+    asterisco antigo com o \texttt{+} novo. Deve ser \verb|-[]->+| (ou com tipo,
+    \verb|-[:TIPO]->+|). Não testei.
+  \item Aula 2: \verb|SHORTEST 1 (n:City {name:`A' })...| usa crase e
+    apóstrofo curvo. Só aspas retas valem.
+  \item Aula 2, exemplo \verb|(n:City {name:"C"})<-[:TO]-+(t:City {name:"C"})|:
+    origem e destino são o mesmo nó. Não sei o que o Neo4j devolve nesse caso, e
+    não usaria em um exemplo.
+\end{itemize}
+
+\subsection{Padrões de caminho quantificados}
+
+A sintaxe nova também quantifica um \emph{trecho} do padrão, entre parênteses,
+e deixa pôr filtro dentro de cada passo. A forma é a do manual
+(\verb|(()--(n:Station WHERE ...))+|).
+
+\origem{autoral, forma tirada do manual (Shortest paths). Não executado.}
+\begin{cyphercode}
+// caminhos de citação de a1 a a2 em que todo artigo citado é de 2020 ou depois
+MATCH p = (:Artigo {id: 'a1'})
+          (()-[:CITA]->(n:Artigo WHERE n.ano >= 2020))+
+          (:Artigo {id: 'a2'})
+RETURN [x IN nodes(p) | x.id] AS caminho;
+\end{cyphercode}
+
+Saída esperada (calculada à mão, não executada): dois caminhos,
+\texttt{[a1, a2]} e \texttt{[a1, a3, a2]}, com os dados da seção
+\ref{sec:exemplo}.

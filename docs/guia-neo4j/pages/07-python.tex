@@ -1,0 +1,91 @@
+\section{Usando o Neo4j pelo Python}
+
+A Aula 3 só aponta para o manual do driver Python e para um PDF de instalação que não recebi. O pacote se chama \texttt{neo4j} e, segundo o manual, exige Python 3.10 ou mais novo.
+Nesta máquina o Python é o 3.14.8; não testei o driver nele. No Arch use um
+ambiente virtual, porque o \texttt{pip} global é bloqueado:
+
+\origem{manual do driver Python (instalação), autoral no resto. Não executado.}
+\begin{shcode}
+python -m venv .venv
+source .venv/bin/activate
+pip install neo4j
+\end{shcode}
+
+\subsection{Conectar, criar e consultar}
+
+O caminho mais curto é \texttt{driver.execute\_query}. Ele abre a transação,
+roda, fecha e devolve uma tupla \texttt{(records, summary, keys)} (manual).
+Os parâmetros entram como argumentos nomeados (\verb|$nome| na consulta). Nunca monte a
+consulta com concatenação de texto: com parâmetros o banco reaproveita o plano
+e a entrada do usuário não vira código. O banco de destino vai em
+\texttt{database\_} (com o sublinhado). Nomes de parâmetro não podem terminar em
+um único sublinhado.
+
+\origem{autoral, estrutura do manual do driver Python (execute\_query). Não executado.}
+\begin{pycode}
+from neo4j import GraphDatabase
+
+URI = "bolt://localhost:7687"
+AUTH = ("neo4j", "troque-esta-senha")   # a mesma do NEO4J_AUTH
+BANCO = "neo4j"
+
+with GraphDatabase.driver(URI, auth=AUTH) as driver:
+    driver.verify_connectivity()        # falha cedo se a senha ou a porta estiverem erradas
+
+    # cria (MERGE: pode rodar duas vezes sem duplicar)
+    driver.execute_query(
+        "MERGE (a:Autor {id: $id}) SET a.nome = $nome",
+        id="au1", nome="Ana Lima", database_=BANCO,
+    )
+    driver.execute_query(
+        """
+        MERGE (a:Artigo {id: $id})
+        SET a.titulo = $titulo, a.ano = $ano
+        """,
+        id="a1", titulo="Consultas em grafos", ano=2022, database_=BANCO,
+    )
+    driver.execute_query(
+        """
+        MATCH (au:Autor {id: $autor}), (a:Artigo {id: $artigo})
+        MERGE (au)-[e:ESCREVEU]->(a) SET e.ordem = $ordem
+        """,
+        autor="au1", artigo="a1", ordem=1, database_=BANCO,
+    )
+
+    # consulta
+    registros, resumo, colunas = driver.execute_query(
+        """
+        MATCH (au:Autor)-[:ESCREVEU]->(a:Artigo)
+        RETURN au.nome AS autor, count(a) AS artigos
+        ORDER BY artigos DESC, autor
+        """,
+        database_=BANCO,
+    )
+    for r in registros:
+        print(r["autor"], r["artigos"])   # ou r.data() para um dict
+\end{pycode}
+
+Em \texttt{execute\_query}, o \texttt{summary} traz contadores
+(\texttt{resumo.counters.nodes\_created}), úteis para conferir quantos nós uma
+carga criou. Cada chamada é uma transação separada. Para vários comandos que
+precisam valer juntos ou nenhum, use sessão com função de transação:
+
+\origem{autoral, API de sessão do driver Python (conferir no manual). Não executado.}
+\begin{pycode}
+def titulos_do_autor(tx, nome):
+    resultado = tx.run(
+        "MATCH (:Autor {nome: $nome})-[:ESCREVEU]->(a:Artigo) RETURN a.titulo AS t",
+        nome=nome,
+    )
+    return [r["t"] for r in resultado]
+
+with GraphDatabase.driver(URI, auth=AUTH) as driver:
+    with driver.session(database=BANCO) as sessao:
+        print(sessao.execute_read(titulos_do_autor, "Ana Lima"))
+        # sessao.execute_write(funcao, ...) para escrever; sessao.run(...) roda direto
+\end{pycode}
+
+A função de transação pode ser repetida pelo driver em falha temporária, então
+ela não deve ter efeito fora do banco (como imprimir ou enviar e-mail antes do
+\texttt{return}). O endereço \texttt{bolt://} liga em um servidor só, que é o caso do
+Docker deste guia. O esquema \texttt{neo4j://} é para cluster.

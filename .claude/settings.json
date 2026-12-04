@@ -1,0 +1,18 @@
+{
+  "//": "context-template v1.0.0 | settings.json",
+  "permissions": {
+    "allow": [
+      "Read(./.context/**)",
+      "Edit(./.context/**)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Bash(git push:*)"
+    ]
+  }
+}

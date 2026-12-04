@@ -1,0 +1,56 @@
+\section{Referências}
+\small\sloppy
+
+\textbf{Aulas} (Larissa C. Shimomura, PDFs recebidos; fonte principal):
+
+\begin{itemize}
+  \item \emph{Lecture 1 of Part II, Graph databases: Property Graph Data Model and
+    Introduction to Neo4j}. Aula 1.
+  \item \emph{Data Management, Graph Queries (Pt. 1), Part 2, Lecture 2}. Aula 2.
+  \item \emph{Data Management, Graph Queries Pt. II}. Aula 3.
+  \item \emph{Lecture 4, Graph Algorithms}. Aula 4.
+\end{itemize}
+
+\textbf{Manual oficial.} Páginas lidas em 15/11/2026 por esta pesquisa (a data
+da leitura, não a de publicação). Confira se os endereços abrem antes de citar no trabalho.
+
+\begin{itemize}
+  \item Cypher Manual, \emph{Shortest paths}:
+    \url{neo4j.com/docs/cypher-manual/current/patterns/shortest-paths/}
+  \item Cypher Manual, \emph{Variable-length patterns}:
+    \url{neo4j.com/docs/cypher-manual/current/patterns/variable-length-patterns/}
+  \item Cypher Manual, \emph{Managing constraints}:
+    \url{neo4j.com/docs/cypher-manual/current/constraints/managing-constraints/}
+  \item Cypher Manual, \emph{EXISTS subqueries} e \emph{CALL subqueries}:
+    \url{neo4j.com/docs/cypher-manual/current/subqueries/existential/} e
+    \url{.../clauses/call-subquery/}
+  \item Cypher Manual, \emph{Select Cypher version}:
+    \url{neo4j.com/docs/cypher-manual/current/queries/select-version/}
+  \item Operations Manual, Docker:
+    \url{neo4j.com/docs/operations-manual/current/docker/introduction/} e
+    \url{.../docker/plugins/}
+  \item GDS Manual, compatibilidade de versões, instalação, \texttt{gds.graph.project},
+    PageRank, Louvain, WCC, grau, proximidade, Dijkstra e BFS, em
+    \url{neo4j.com/docs/graph-data-science/current/}
+  \item Python Driver Manual:
+    \url{neo4j.com/docs/python-manual/current/}
+\end{itemize}
+
+\textbf{Conferir dados} (itens que não consegui verificar):
+
+\begin{itemize}
+  \item Nenhum comando foi executado: Docker, Cypher, GDS e Python estão todos
+    não testados. As saídas ``esperadas'' foram calculadas à mão.
+  \item Existência da tag \texttt{neo4j:2026.10.2} no Docker Hub e da série 5.26
+    com a tag exata de patch.
+  \item Versão em que entrou a cláusula \texttt{CALL (n) \{ \}} (lembro de 5.23).
+  \item Se a unicidade é mesmo da Community (a página não diz por extenso).
+  \item Sintaxe de índices e de \texttt{valueType()}, de memória.
+  \item Mínimo de 8 caracteres na senha do \texttt{NEO4J\_AUTH}.
+  \item Se os trechos das aulas rodam no Cypher 25 sem o prefixo \texttt{CYPHER 5}.
+  \item A orientação de \texttt{gds.degree.stream} sobre uma projeção \texttt{NATURAL}.
+  \item Procedimentos \texttt{gds.betweenness}, \texttt{gds.scc}, \texttt{gds.kcore},
+    \texttt{gds.dfs} e \texttt{gds.knn}: só pelos slides da Aula 4.
+  \item O texto do PDF foi extraído com \texttt{pdftotext}. As figuras dos
+    slides (grafos desenhados) não foram vistas.
+\end{itemize}

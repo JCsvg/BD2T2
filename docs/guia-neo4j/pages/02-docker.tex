@@ -1,0 +1,112 @@
+\section{Subindo o Neo4j com Docker}
+
+\textbf{Nada desta seção foi executado.} Os comandos vêm do manual de
+operações do Neo4j (páginas de Docker e de plugins, lidas em 15/11/2026) e do
+meu conhecimento. O Docker não foi usado nesta máquina durante a escrita.
+
+\subsection{Qual versão usar}
+
+O que as aulas pedem de versão:
+
+\begin{itemize}
+  \item A palavra-chave \texttt{SHORTEST} (Aula 2) entrou no Neo4j 5.21,
+    lançado em 28/06/2024 (nota de lançamento).
+  \item A forma \texttt{CALL (n) \{ ... \}} da Aula 3 (cláusula de escopo de
+    variável) é de uma versão 5.x posterior à 5.21. Lembro de 5.23, sem
+    confirmar. O manual atual chama o \texttt{CALL} sem escopo de
+    \emph{deprecated}.
+  \item A GDS precisa ser a versão que combina com o Neo4j. O manual da GDS
+    lista a GDS 2.13 para o Neo4j 5.26 e a GDS 2026.10 para o Neo4j
+    2026.10.0.
+\end{itemize}
+
+O Neo4j mudou a numeração em 2025. Até o 5.26 (a última série 5.x, marcada como
+LTS no manual) a versão era 5.x. Depois vieram as versões por calendário
+(2025.01, \ldots, 2026.10). Em 15/11/2026 o manual marca a 2026.10 como atual e
+usa a tag \texttt{neo4j:2026.10.2} nos exemplos de Docker.
+
+Outra mudança: o Cypher agora tem duas versões de linguagem. O \emph{Cypher 25}
+chegou com o Neo4j 2025.06. Pelo manual, bancos novos a partir do 2026.02 já
+nascem com o Cypher 25 como padrão. O manual diz que o Cypher 5 não recebe
+recursos novos. Os trechos das aulas foram escritos para o Cypher 5. Se um
+comando de aula falhar na 2026.10, escreva \texttt{CYPHER 5} antes da consulta.
+Não conferi se todos os trechos das aulas rodam no Cypher 25.
+
+\textbf{Minha recomendação} (julgamento meu): fixar \texttt{neo4j:2026.10.2},
+a tag que o manual usa hoje e que o manual da GDS cobre. A alternativa é a
+série 5.26, que é a mais próxima das aulas e tem a GDS 2.13. A tag exata de
+patch da 5.26 eu não conferi no Docker Hub, então confira antes de usar.
+Nunca use \texttt{latest}: a versão muda sem você pedir, e a GDS precisa
+casar com ela.
+
+\subsection{O comando}
+
+\origem{manual de operações do Neo4j (Docker e plugins), adaptado. Não executado.}
+\begin{shcode}
+docker run -d --name neo4j-bd2 \
+  --publish=7474:7474 --publish=7687:7687 \
+  --volume=neo4j_bd2_data:/data \
+  --env NEO4J_AUTH=neo4j/troque-esta-senha \
+  --env NEO4J_PLUGINS='["graph-data-science"]' \
+  neo4j:2026.10.2
+\end{shcode}
+
+O que cada parte faz:
+
+\begin{itemize}
+  \item \texttt{7474} é o Neo4j Browser, a interface web. \texttt{7687} é a
+    porta Bolt, a que os drivers (Python) usam.
+  \item \verb|--volume=neo4j_bd2_data:/data| cria um volume nomeado do
+    Docker. Sem ele, os dados somem quando o contêiner é apagado. O manual usa
+    uma pasta do host (\texttt{/caminho/para/dados:/data}); nesse caso a pasta
+    precisa existir antes, senão há erro de permissão. O volume nomeado evita
+    esse problema.
+  \item \texttt{NEO4J\_AUTH=neo4j/senha}: o usuário é sempre \texttt{neo4j}. A senha
+    vale só na primeira subida com \texttt{/data} vazio. Se o volume já tem
+    banco, a variável é ignorada (manual). O Neo4j exige senha de pelo menos 8
+    caracteres (conhecimento meu, conferir).
+  \item \texttt{NEO4J\_PLUGINS} baixa e instala os plugins listados. Os nomes
+    aceitos incluem \texttt{apoc} e \texttt{graph-data-science}. Para as duas:
+    \verb|'["apoc","graph-data-science"]'|. O manual diz que esse
+    mecanismo não é recomendado em produção, o que não pesa num trabalho de
+    disciplina.
+\end{itemize}
+
+A imagem sem sufixo é a Community. A Enterprise tem o sufixo
+\texttt{-enterprise} e exige aceitar a licença
+(\texttt{NEO4J\_ACCEPT\_LICENSE\_AGREEMENT=yes}). Este guia usa só a
+Community.
+
+\subsection{Usar e conferir}
+
+\origem{autoral, com base no manual. Não executado.}
+\begin{shcode}
+docker logs -f neo4j-bd2          # espere a linha "Started."
+docker stop neo4j-bd2             # parar
+docker start neo4j-bd2            # voltar, com os dados
+docker exec -it neo4j-bd2 cypher-shell -u neo4j -p troque-esta-senha
+docker rm -f neo4j-bd2            # apaga o contêiner (o volume fica)
+docker volume rm neo4j_bd2_data   # apaga os dados de vez
+\end{shcode}
+
+Abra \texttt{http://localhost:7474}, escolha o protocolo \texttt{bolt://} e
+entre com \texttt{neo4j} e a senha. Para conferir a versão do banco e da GDS:
+
+\origem{autoral. Não executado.}
+\begin{cyphercode}
+CALL dbms.components() YIELD name, versions RETURN name, versions;
+RETURN gds.version();
+\end{cyphercode}
+
+Se a GDS não carregar (erro de procedimento não encontrado ou não permitido),
+o manual de instalação da GDS pede, em instalação manual, a linha
+\texttt{dbms.security.procedures.unrestricted=gds.*}. No Docker, a variável
+equivalente seria
+\verb|--env NEO4J_dbms_security_procedures_unrestricted=gds.*|. Essa
+tradução de nome eu não confirmei, e a página do Docker não menciona a
+necessidade.
+
+Limites da Community que importam aqui: o banco aceita um só banco de dados de
+usuário (o \texttt{neo4j}, mais o \texttt{system}), e a GDS Community usa no
+máximo 4 núcleos de CPU (manual da GDS). Para 30 a 50 nós nenhum dos dois
+atrapalha.

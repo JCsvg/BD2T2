@@ -1,0 +1,30 @@
+\section{Recomendação de filmes}\label{sec:recomendacao}
+Com o usuário João Carlos e suas avaliações da Seção~\ref{sec:insercao}, foram testadas três formas de recomendar filmes que ele ainda não avaliou. Em todas, só contam as notas de 4,0 ou mais, que foram tratadas como ``gostou''.
+
+\subsection{Usuários parecidos, em Cypher}
+A consulta tem duas etapas. Na primeira, acha os 30 usuários que mais gostaram dos mesmos filmes que ele. Na segunda, olha os filmes que esses usuários também curtiram e que o João Carlos não avaliou, e ordena pelo número de vizinhos que gostaram (Figura~\ref{fig:e01-colaborativa}). O primeiro da lista é o Fight Club, justamente o filme cuja avaliação foi apagada na Seção~\ref{sec:insercao}: 22 vizinhos deram nota alta, com média de 4,66.
+
+\print{e01-colaborativa}{Recomendação por usuários parecidos.}
+
+\subsection{Elenco e direção, em Cypher}
+A segunda consulta ignora as avaliações dos outros usuários e usa o grafo de pessoas. Parte dos filmes de que o João Carlos gostou, passa pelos atores e diretores deles e chega a outros filmes dessas mesmas pessoas (Figura~\ref{fig:e02-elenco}). Os primeiros são \emph{The Dark Knight Rises}, com Christian Bale, Christopher Nolan e Tom Hardy, e \emph{Matrix Reloaded}, que divide pessoas com o Matrix. Isso combina com as notas dele para Inception, Dark Knight e Matrix. Aparece de novo o nome com espaço no início, \texttt{" Lilly Wachowski"}, que vem dos dados originais.
+
+\print{e02-elenco}{Recomendação por elenco e direção em comum.}
+
+\subsection{Similaridade com GDS}
+Para usar a biblioteca GDS, o grafo é projetado na memória só com as avaliações de 4,0 ou mais. A projeção \texttt{curtidas} tem 6842 nós e 51574 relações (Figura~\ref{fig:e03-projecao}).
+
+\print{e03-projecao}{Projeção do grafo de ``curtidas'' no GDS.}
+
+O algoritmo \textbf{Node Similarity} compara os usuários pelos filmes que curtiram e calcula a similaridade de cada par (por padrão, o índice de Jaccard: filmes em comum divididos pelos filmes de qualquer um dos dois). Filtrado para o João Carlos, ele devolve os oito usuários mais parecidos (Figura~\ref{fig:e04-similaridade}). A maior similaridade é 0,222.
+
+\print{e04-similaridade}{Usuários mais parecidos com o João Carlos.}
+
+Com essa lista, a recomendação soma a similaridade dos vizinhos que curtiram cada filme ainda não avaliado (Figura~\ref{fig:e05-recomenda-gds}). O topo, \emph{The Shawshank Redemption}, difere da primeira consulta porque aqui os vizinhos mais parecidos pesam mais.
+
+\print{e05-recomenda-gds}{Recomendação somando a similaridade dos vizinhos.}
+
+\subsection{PageRank e limpeza}
+O \textbf{PageRank} roda na mesma projeção e dá a cada filme uma pontuação que cresce com o número de usuários que gostaram dele (Figura~\ref{fig:e06-pagerank}). O resultado não é personalizado: é um ranking geral dos filmes mais curtidos, que serve de comparação com as listas individuais. Por fim, a projeção foi descartada com \texttt{CALL gds.graph.drop('curtidas')}, porque ocupa memória.
+
+\print{e06-pagerank}{PageRank dos filmes na projeção de ``curtidas''.}

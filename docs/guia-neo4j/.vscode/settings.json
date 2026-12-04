@@ -1,0 +1,23 @@
+{
+  "latex-workshop.latex.recipes": [
+    { "name": "build.sh", "tools": ["build"] }
+  ],
+  "latex-workshop.latex.tools": [
+    { "name": "build", "command": "make", "args": ["-C", "%WORKSPACE_FOLDER%"] }
+  ],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.view.pdf.viewer": "tab",
+  
+  "material-icon-theme.folders.associations": {
+    ".make": "scripts",
+  },
+  "files.exclude": {
+    ".claude/":true,
+    "CLAUDE.md":true,
+    ".context/":true,
+    "build/":true,
+    "main/":true,
+    ".make/":true,
+  }
+}

@@ -1,0 +1,13 @@
+# auxiliares do LaTeX
+latex/build/
+# dados baixados (refazer com src/rodar.sh) e conjunto antigo
+dados/movielens/
+dados/recommendations/*.dump
+# material de terceiros (trabalhos dos colegas, artigos e material da IC)
+docs/exemplos dos meus colegas/
+docs/grafos-artigos/
+docs/jc.zip
+# local
+.claude/settings.local.json
+node_modules/
+build/

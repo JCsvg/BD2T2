@@ -1,0 +1,38 @@
+\section{Inserção, atualização e remoção de dados}\label{sec:insercao}
+Para explorar o grafo na prática, foi criado um usuário novo, o próprio autor, que avalia sete filmes. As notas são de exemplo. O \texttt{MERGE} do usuário usa a propriedade \texttt{userId}, que tem constraint de unicidade, e o \texttt{SET} preenche o nome (Figura~\ref{fig:c01-usuario}).
+
+\print{c01-usuario}{Criação do usuário.}
+
+As avaliações entram em uma só consulta. O \texttt{UNWIND} percorre a lista de pares título e nota, o \texttt{MATCH} acha cada filme e o \texttt{MERGE} cria a relação \texttt{RATED}, cuja nota e momento vão como propriedades da relação (Figura~\ref{fig:c02-avaliacoes}). O resultado também pode ser visto como grafo (Figura~\ref{fig:c03-avaliacoes-grafo}).
+
+\print{c02-avaliacoes}{Sete avaliações criadas de uma vez.}
+\printw{0.72}{c03-avaliacoes-grafo}{O usuário e os sete filmes avaliados.}
+
+\subsection{Atualizar e remover}
+A nota do Fight Club foi alterada com \texttt{SET}, e uma propriedade extra, \texttt{revisto}, foi criada na mesma relação (Figura~\ref{fig:c04-atualiza}). Depois, o \texttt{REMOVE} tirou essa propriedade (Figura~\ref{fig:c05-remove}). Como o Neo4j não tem esquema fixo, a propriedade surgiu e sumiu sem alterar nada no resto do banco.
+
+\print{c04-atualiza}{\texttt{SET} em uma propriedade da relação.}
+\print{c05-remove}{\texttt{REMOVE} da propriedade criada.}
+
+Em seguida, a avaliação do Fight Club foi apagada com \texttt{DELETE} na relação. O usuário passa a ter seis avaliações (Figura~\ref{fig:c06-apaga-relacao}).
+
+\print{c06-apaga-relacao}{Remoção de uma relação.}
+
+\subsection{Um filme novo ligado ao que já existe}
+O dataset termina em 2016, então foi inserido um filme de 2024, \emph{Ainda Estou Aqui}. O título está em português porque \emph{I'm Still Here}, de 2010, já existe no dataset. O diretor Walter Salles e os atores Fernanda Torres, Fernanda Montenegro e Selton Mello já estavam no banco, por filmes anteriores. O \texttt{MATCH} acha cada um e o \texttt{MERGE} só cria as relações com o filme novo (Figura~\ref{fig:c07-filme-novo}). O grafo mostra o filme novo ligado a quem já existia (Figura~\ref{fig:c08-salles-grafo}).
+
+\print{c07-filme-novo}{Filme novo ligado a pessoas que já existiam.}
+\printw{0.72}{c08-salles-grafo}{Filmes do Walter Salles com os atores.}
+
+\subsection{Apagar um nó}
+Tentar apagar o filme novo com \texttt{DELETE} dá erro, porque o nó ainda tem relações (Figura~\ref{fig:c09-erro-delete}). Para apagar um nó junto com as relações existe o \texttt{DETACH DELETE}. Ele foi testado em um usuário temporário, criado só para isso, com uma avaliação do Matrix.
+
+\print{c09-erro-delete}{O \texttt{DELETE} recusa apagar um nó com relações.}
+
+\begin{lstlisting}
+MATCH (m:Movie {title: 'Matrix, The'})
+CREATE (:User {userId: 'teste', name: 'Teste'})-[:RATED {rating: 1.0}]->(m)
+
+MATCH (u:User {userId: 'teste'})
+DETACH DELETE u
+\end{lstlisting}
