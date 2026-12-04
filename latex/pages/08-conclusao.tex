@@ -1,13 +1,4 @@
 \section{Conclusão}
-O estudo mostrou que o Neo4j se encaixa bem quando as ligações entre os dados são o objeto principal da análise, como em atores, filmes e avaliações. Perguntas como ``quem trabalhou com quem'', ``qual o menor caminho entre duas pessoas'' e ``que filmes pessoas parecidas comigo viram'' foram escritas como um padrão de nós e relações, sem junções. As mesmas perguntas em SQL exigiriam várias junções e, no caso do menor caminho, uma consulta recursiva.
+O Neo4j se encaixou bem em dados em que as ligações são o principal: perguntas como ``quem trabalhou com quem'', ``qual o menor caminho entre duas pessoas'' e ``que filmes pessoas parecidas comigo viram'' viraram padrões de nós e relações, sem junções. Em SQL, exigiriam várias junções e, no menor caminho, uma consulta recursiva.
 
-Alguns pontos ficaram claros durante o uso:
-\begin{itemize}
-  \item o \texttt{MERGE} evita duplicar dados e o \texttt{CREATE} não, e a constraint de unicidade garante isso no banco, não só na consulta;
-  \item o banco não tem esquema fixo, então propriedades e relações novas foram criadas sobre o grafo já carregado sem alterar o resto;
-  \item os dados reais têm sujeira. Em alguns nomes há espaço no início, como em ``~Lilly Wachowski'', e em listas de países também, e isso aparece nos resultados;
-  \item a edição Community não aceita todas as constraints, e o dump oficial já trouxe os índices e as de unicidade;
-  \item as capturas de tela vieram do Neo4j Browser e as do terminal, do Neovim, com o código e o resultado reais de cada passo.
-\end{itemize}
-
-Em comparação com um banco relacional, o custo está em aprender outra forma de pensar: modelar pelas relações e escrever as consultas como padrões. Para dados em que o caminho importa, esse custo compensa.
+O \texttt{MERGE} evitou duplicar dados e o \texttt{CREATE} não, e a constraint de unicidade garantiu isso no banco. A falta de esquema fixo deixou criar propriedades e relações sobre o grafo já carregado, e os dados reais mostraram sujeira, como nomes com espaço no início. O custo está em aprender a modelar pelas relações e a escrever consultas como padrões, e para dados em que o caminho importa ele compensa.

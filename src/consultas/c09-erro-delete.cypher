@@ -1,3 +1,3 @@
 //: erro
-MATCH (m:Movie {movieId: 'jc-1'})
+MATCH (m:Movie {movieId: 'novo-1'})
 DELETE m;

@@ -1,22 +1,20 @@
 \section{Dataset e modelagem}\label{sec:dataset}
-Para ter volume de dados, foi usado o exemplo de recomendação de filmes (\emph{recommendations}) do repositório oficial de exemplos do Neo4j, que tem atores, diretores, gêneros e avaliações (Figura~\ref{fig:repositorio}). O repositório oferece o banco inteiro em um arquivo de \emph{dump}, e foi escolhida a versão para o Neo4j 5.26.
+Para ter volume de dados, foi usado o exemplo de recomendação de filmes do repositório oficial de exemplos do Neo4j (Figura~\ref{fig:repositorio}), com atores, diretores, gêneros e avaliações. Ele vem como um \emph{dump} do banco inteiro, carregado com o banco parado, e a carga substitui o banco \texttt{neo4j}, por isso o grafo pequeno da seção anterior deixou de existir (Código~\ref{cod:dump}).
 
-\print{repositorio}{Repositório do exemplo de recomendação de filmes.}
+\figura{repositorio}{Repositório do exemplo de recomendação de filmes.}{repositorio}
 
-O dump é carregado com o banco parado, e a carga substitui o banco \texttt{neo4j}, por isso o grafo pequeno da seção anterior deixou de existir (Figura~\ref{fig:n02-carregar-dump}).
+\cod[0.75]{dump}{Comandos que carregam o dump, abertos no Neovim.}{n02-carregar-dump}
 
-\printw{0.62}{n02-carregar-dump}{Comandos que carregam o dump no banco, abertos no Neovim.}
+São 28863 nós e 166261 relações (Código~\ref{cod:contagens}). Os totais de avaliações (100004), filmes (9125) e usuários (671) batem com os do MovieLens pequeno, de 2016, que parece ser a origem das avaliações.
 
-Com o banco no ar, a contagem por rótulo e por tipo de relação mostra o tamanho do grafo (Figuras~\ref{fig:b01-rotulos} e~\ref{fig:b02-relacoes}). São 28863 nós e 166261 relações. Os números de avaliações (100004), filmes (9125) e usuários (671) coincidem com os do conjunto MovieLens pequeno, de 2016, do grupo GroupLens, que parece ser a origem das avaliações.
+\codg{contagens}{Tamanho do grafo: (a) nós por rótulo, (b) relações por tipo.}{%
+  \p{a}{b01-rotulos}\p{b}{b02-relacoes}}
 
-\print{b01-rotulos}{Nós por rótulo.}
-\print{b02-relacoes}{Relações por tipo.}
+O modelo foi desenhado pelo próprio banco (Código~\ref{cod:modelo}). \texttt{Person}, que também pode ser \texttt{Actor} ou \texttt{Director}, liga a \texttt{Movie} por \texttt{ACTED\_IN} e \texttt{DIRECTED}. \texttt{Movie} liga a \texttt{Genre} por \texttt{IN\_GENRE}, e \texttt{User} liga a \texttt{Movie} por \texttt{RATED}, com a nota e o momento da avaliação.
 
-O Browser desenha o modelo a partir do próprio banco (Figura~\ref{fig:b03-modelo}). \texttt{Person} é um rótulo que quase todo ator e diretor também tem, junto de \texttt{Actor} ou \texttt{Director}. Os filmes se ligam a pessoas por \texttt{ACTED\_IN} e \texttt{DIRECTED}, a gêneros por \texttt{IN\_GENRE} e a usuários por \texttt{RATED}, que guarda a nota e o momento da avaliação.
+\cod[0.58]{modelo}{Modelo de dados do dataset.}{b03-modelo}
 
-\printw{0.72}{b03-modelo}{Modelo de dados do dataset.}
+Um filme tem propriedades como ano, nota no IMDb e duração, e o dump já traz constraints de unicidade e índices (Código~\ref{cod:filme}).
 
-Um filme tem várias propriedades, como ano, nota no IMDb, duração e data de lançamento (Figura~\ref{fig:b04-filme}). O dump já traz constraints de unicidade (Figura~\ref{fig:b05-constraints}) e índices comuns em propriedades como o título, o ano e o nome.
-
-\print{b04-filme}{Algumas propriedades do filme Matrix.}
-\print{b05-constraints}{Constraints que vieram no dump.}
+\codg{filme}{Propriedades do filme Matrix (a) e constraints que vieram no dump (b).}{%
+  \p{a}{b04-filme}\p{b}{b05-constraints}}

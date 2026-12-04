@@ -24,6 +24,6 @@ node src/prints/prints.mjs b c d e
 
 # 3) print do repositório no GitHub e prints do nvim (comandos fora do Neo4j)
 node src/prints/prints.mjs github
-src/prints/nvim.sh src/comandos/01-subir.sh latex/figuras/n01-subir.png 64
-src/prints/nvim.sh src/comandos/02-carregar-dump.sh latex/figuras/n02-carregar-dump.png 64
-src/prints/nvim.sh src/comandos/matrix.sql latex/figuras/n03-sql.png 64
+src/prints/nvim.sh src/comandos/01-subir.sh latex/figuras/n01-subir.png
+src/prints/nvim.sh src/comandos/02-carregar-dump.sh latex/figuras/n02-carregar-dump.png
+src/prints/nvim.sh src/comandos/matrix.sql latex/figuras/n03-sql.png

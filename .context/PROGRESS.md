@@ -16,6 +16,8 @@ Restrição de tempo do JC de 2026-11-16: no máximo 1 h por dia e 15 h no total
 
 ## Feito
 
+- [2026-12-04, 3] Ajustes do JC: introdução só com o parágrafo que ele ditou (colega Pietro Pelizon, IC com a professora Larissa); cada seção abre direto no assunto (sem "esta seção explica"); texto bem mais curto; trechos de código viram "Código N" (28 itens, prints agrupados com (a), (b), (c)) e só o print do GitHub é "Figura"; imagens do nvim maiores; usuário de exemplo trocado de João Carlos para Caio Rossate (e id do filme novo `novo-1`), com OCR de todos os prints sem nenhuma menção ao autor. `main.pdf` com 23 páginas, 0 avisos. Rodada completa de `src/rodar.sh` refeita.
+
 - [2026-12-04, 2] PDF no padrão do Marco: sem faixa verde nem círculo (número simples embaixo, capa só com logo, página 1 na Introdução). Prints do nvim refeitos como captura real da janela em tamanho real (`src/prints/nvim.sh` com Hyprland Lua). `main.pdf` com 25 páginas, 0 Overfull.
 
 - [2026-12-04] Ajustes pedidos pelo JC: faixa verde em todas as páginas e número da página em círculo branco sobre a faixa; todo código como imagem (Cypher em prints do Neo4j Browser, comandos e SQL em prints do nvim, `src/comandos/` e `src/prints/nvim.sh`); Figura 1 virou print do Neo4j (`b00`); texto sem menção a pastas e scripts. `main.pdf` com 25 páginas, 0 avisos de Overfull.

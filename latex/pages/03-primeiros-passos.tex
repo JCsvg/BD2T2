@@ -1,28 +1,19 @@
 \section{Primeiros passos}\label{sec:primeiros}
-Antes de usar um dataset pronto, foi feito um estudo pequeno, à mão, em um banco vazio. O Neo4j foi iniciado pelo Docker Compose, que também instala a biblioteca GDS na primeira subida (Figura~\ref{fig:n01-subir}).
+Antes de usar um dataset pronto, foi feito um estudo pequeno, à mão, em um banco vazio. O Neo4j sobe pelo Docker Compose, junto com a biblioteca GDS (versões 5.26.33, edição Community, e 2.13.15) (Código~\ref{cod:subir}).
 
-\printw{0.62}{n01-subir}{Comando que sobe o Neo4j, aberto no Neovim.}
+\cod[0.75]{subir}{Comando que sobe o Neo4j, aberto no Neovim.}{n01-subir}
 
-A primeira consulta confere as versões do banco e da biblioteca (Figura~\ref{fig:a01-versao}).
+O grafo tem três pessoas e um banco de dados: Caio Rossate, Pietro Pelizon, Larissa e o Neo4j. Os nós foram criados com \texttt{MERGE}, que só cria o que ainda não existe (Código~\ref{cod:grafo-pequeno}). Uma consulta de duas relações mostra com quem o colega do Caio faz iniciação científica (Código~\ref{cod:caminho}).
 
-\print{a01-versao}{Versões do Neo4j, da edição e do GDS.}
+\cod[0.58]{grafo-pequeno}{Primeiro grafo, criado com \texttt{MERGE}.}{a02-primeiro-grafo}
 
-O grafo montado tem três pessoas e um banco de dados: João Carlos, Pietro, Larissa e o Neo4j. Os nós foram criados com \texttt{MERGE}, que só cria o que ainda não existe, e o \texttt{RETURN *} devolve tudo o que foi criado para o Browser desenhar o grafo (Figura~\ref{fig:a02-primeiro-grafo}).
-
-\printw{0.72}{a02-primeiro-grafo}{Primeiro grafo, criado com \texttt{MERGE}.}
-
-Para saber com quem o Pietro faz iniciação científica a partir do João Carlos, a consulta percorre duas relações em um único \texttt{MATCH} (Figura~\ref{fig:a03-caminho}).
-
-\print{a03-caminho}{Caminho de duas relações a partir do João Carlos.}
+\cod{caminho}{Caminho de duas relações a partir do Caio.}{a03-caminho}
 
 \subsection{O \texttt{CREATE} duplica e a constraint impede}
-Para ver a diferença entre \texttt{CREATE} e \texttt{MERGE}, foi criado de propósito um segundo nó Pietro com \texttt{CREATE}, que não verifica se o nó já existe (Figura~\ref{fig:a04-create}). Ao contar as relações dos nós com esse nome, aparecem dois, e o novo não tem nenhuma ligação (Figura~\ref{fig:a05-duplicado}).
+O \texttt{CREATE}, ao contrário do \texttt{MERGE}, não verifica se o nó existe. Foi criado de propósito um segundo Pietro, e a contagem mostra dois nós com esse nome, o novo sem relações. O repetido foi apagado (Código~\ref{cod:duplicado}). Com uma constraint de unicidade em \texttt{Pessoa.nome}, criar o Pietro de novo falha com erro (Código~\ref{cod:constraint}).
 
-\print{a04-create}{\texttt{CREATE} não verifica se o nó já existe.}
-\print{a05-duplicado}{Dois nós Pietro, só um deles com relações.}
+\codg{duplicado}{\texttt{CREATE} duplica o nó: (a) criação, (b) dois Pietro, só um com relações, (c) remoção do repetido.}{%
+  \p{a}{a04-create}\p{b}{a05-duplicado}\p{c}{a06-apaga-duplicado}}
 
-O nó repetido foi apagado pelo filtro de quem não tem relação nenhuma (Figura~\ref{fig:a06-apaga-duplicado}). Para que isso não se repita, foi criada uma constraint de unicidade em \texttt{Pessoa.nome} (Figura~\ref{fig:a07-constraint}). Com ela, uma nova tentativa de criar o Pietro falha com erro (Figura~\ref{fig:a08-erro-unico}).
-
-\print{a06-apaga-duplicado}{Remoção do nó repetido.}
-\print{a07-constraint}{Constraint de unicidade em \texttt{Pessoa.nome}.}
-\print{a08-erro-unico}{O banco recusa o nome repetido.}
+\codg{constraint}{Constraint de unicidade: (a) criação, (b) o banco recusa o nome repetido.}{%
+  \p{a}{a07-constraint}\p{b}{a08-erro-unico}}

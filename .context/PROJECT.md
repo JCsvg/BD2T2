@@ -10,7 +10,7 @@
 - **Estrutura do PDF (JC, 2026-12-03):** formato do relatório do Marco, simples. Capa com logo da UEL e faixas verdes, sumário sem número, página 1 na Introdução, número da página em círculo. 8 seções: Introdução, Como o Neo4j funciona, Primeiros passos, Dataset e modelagem, Inserção/atualização/remoção, Consultas, Recomendação, Conclusão. Cada passo tem o print (código e resultado no tema escuro do Browser) e um parágrafo. Sem referências e sem apêndice.
 - **Entrega:** só o PDF, submetido no Classroom (professor, 2026-11-16). O código aparece nos prints, e os `.cypher` ficam em `src/consultas/`.
 - **Prazo:** 07/12/2026.
-- **Status (2026-12-03):** relatório completo gerado: `main.pdf` na raiz (24 páginas, capa, sumário, 8 seções, 38 figuras do Neo4j Browser em tema escuro). Dados: dump oficial `neo4j-graph-examples/recommendations` (filmes, atores, diretores, avaliações), que substituiu o MovieLens CSV (ver DECISIONS.md). Falta o JC ler e aprovar o texto (escrito direto no PDF como rascunho) e entregar.
+- **Status (2026-12-03):** relatório completo gerado: `main.pdf` na raiz (23 páginas, capa, sumário, 8 seções, 28 itens "Código" e 1 figura, com prints do Neo4j Browser em tema escuro e do nvim). Dados: dump oficial `neo4j-graph-examples/recommendations` (filmes, atores, diretores, avaliações), que substituiu o MovieLens CSV (ver DECISIONS.md). Falta o JC ler e aprovar o texto (escrito direto no PDF como rascunho) e entregar.
 
 ## Stack
 

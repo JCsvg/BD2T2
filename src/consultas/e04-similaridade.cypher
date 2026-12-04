@@ -1,5 +1,5 @@
 //: tabela
-MATCH (eu:User {userId: 'jc'})
+MATCH (eu:User {userId: 'caio'})
 CALL gds.nodeSimilarity.filtered.stream('curtidas',
        {sourceNodeFilter: eu, topK: 8})
 YIELD node2, similarity

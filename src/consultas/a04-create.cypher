@@ -1,2 +1,2 @@
 //: tabela
-CREATE (:Pessoa {nome: 'Pietro'});
+CREATE (:Pessoa {nome: 'Pietro Pelizon'});

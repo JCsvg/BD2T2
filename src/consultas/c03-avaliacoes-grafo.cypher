@@ -1,3 +1,3 @@
 //: grafo
-MATCH p = (:User {userId: 'jc'})-[:RATED]->()
+MATCH p = (:User {userId: 'caio'})-[:RATED]->()
 RETURN p;
