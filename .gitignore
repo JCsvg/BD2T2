@@ -11,3 +11,7 @@ docs/jc.zip
 .claude/settings.local.json
 node_modules/
 build/
+
+.venv/
+__pycache__/
+web/app.js
