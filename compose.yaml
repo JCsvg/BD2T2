@@ -1,0 +1,13 @@
+name: catalogo-neo4j
+services:
+  filmes:
+    image: neo4j:5.26.33
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-catalogo-local}
+    volumes:
+      - catalogo:/data
+      - ./dados/recommendations:/dump:ro
+    ports:
+      - "127.0.0.1:17687:7687"
+volumes:
+  catalogo:

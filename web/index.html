@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Cinegrafo</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+  <header><strong>Cinegrafo</strong><a href="/docs">API ↗</a></header>
+  <main>
+    <h1>Catálogo de filmes</h1>
+    <form>
+      <input
+        type="search"
+        placeholder="Buscar por título"
+        aria-label="Título"
+      /><select aria-label="Gênero">
+        <option value="">Todos os gêneros</option></select
+      ><input
+        type="number"
+        placeholder="Ano"
+        aria-label="Ano"
+        min="1902"
+        max="2016"
+      /><button>Buscar</button>
+    </form>
+    <nav>
+      <span role="status"></span><button id="prev">Anterior</button
+      ><button id="next">Próxima</button>
+    </nav>
+    <section></section>
+  </main>
+</html>
