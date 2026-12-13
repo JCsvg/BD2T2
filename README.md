@@ -1,4 +1,4 @@
-# Cinegrafo
+# Catálogo de Filmes com Neo4j
 
 Catálogo de 9.125 filmes. O painel em TypeScript consulta uma API FastAPI que lê os relacionamentos ACTED_IN, IN_GENRE e RATED do Neo4j. A página exibe até nove filmes por vez, ordenados pelo volume de votos no IMDb. As notas exibidas são médias das avaliações dos usuários do grafo, numa escala de cinco pontos.
 
