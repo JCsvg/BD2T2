@@ -1,6 +1,28 @@
 # Catálogo de Filmes com Neo4j
 
-Catálogo de 9.125 filmes. O painel em TypeScript consulta uma API FastAPI que lê os relacionamentos ACTED_IN, IN_GENRE e RATED do Neo4j. A página exibe até nove filmes por vez, ordenados pelo volume de votos no IMDb. As notas exibidas são médias das avaliações dos usuários do grafo, numa escala de cinco pontos.
+Projeto de Banco de Dados II da UEL. O catálogo permite filtrar 9.125 filmes por título, gênero e ano. Cada resultado mostra o elenco e a média das avaliações dos usuários do grafo.
+
+![Resultados do catálogo com elenco e avaliações](imagens/readme/filmes-painel.webp)
+
+<details>
+<summary>Ver a relação entre Keanu Reeves e Matrix no Neo4j Browser</summary>
+
+![Ver a relação entre Keanu Reeves e Matrix no Neo4j Browser](latex/figuras/b00-exemplo-keanu.png)
+
+</details>
+
+## Ferramentas usadas
+
+| Ferramenta | Uso no projeto |
+| --- | --- |
+| Neo4j e Cypher | Consultas que conectam filmes, atores, gêneros e avaliações. |
+| Python, FastAPI e Uvicorn | API de gêneros e pesquisa paginada de filmes. |
+| TypeScript, HTML e CSS | Filtros e cartões com os resultados da busca. |
+| Docker Compose | Importação da base e execução do Neo4j. |
+
+## Como os filmes aparecem na busca
+
+Cada página mostra até nove filmes, ordenados pelo volume de votos no IMDb. A nota de cada filme usa as avaliações do grafo em uma escala de cinco pontos.
 
 ## Execução local
 
@@ -29,30 +51,10 @@ O serviço usa a porta local 17687 e a senha de desenvolvimento configurada no C
 - GET /api/generos lista os gêneros disponíveis.
 - GET /api/filmes?titulo=Matrix&ano=1999&genero=Action&pagina=1 retorna o total e os filmes que atendem a todos os filtros.
 
-# BD2T2, Trabalho 2 de Banco de Dados 2
+## Estudo de caso
 
-Estudo de caso com um banco não relacional: o Neo4j (grafo de propriedades, Cypher, biblioteca GDS), com o exemplo oficial de recomendação de filmes (`neo4j-graph-examples/recommendations`: filmes, atores, diretores, gêneros e avaliações).
+[Relatório em PDF](Neo4j-Grafos-JC.pdf) · [Consultas Cypher](src/consultas/) · [Passo a passo](PASSO-A-PASSO.md) · [Fonte em LaTeX](latex/)
 
-- **Entrega:** só o PDF, `Neo4J-Grafos-JC.pdf` na raiz (enunciado em [docs/trabalho.md](docs/trabalho.md)). Prazo: 07/12/2026 (Classroom).
-- **Aluno:** João Carlos dos Santos Correia, UEL. Disciplina: Banco de Dados II (prof. Daniel dos Santos Kaster).
+João Carlos dos Santos Correia, Banco de Dados II, UEL. Professor Daniel dos Santos Kaster.
 
-## Como usar
-
-```bash
-src/rodar.sh   # refaz tudo: banco vazio, carga do dump, consultas e prints
-make           # compila o PDF e deixa ./Neo4J-Grafos-JC.pdf na raiz
-```
-
-O passo a passo (o que cada fase faz) está em [PASSO-A-PASSO.md](PASSO-A-PASSO.md).
-
-## Onde está cada coisa
-
-| O quê | Onde |
-|---|---|
-| PDF final | `Neo4J-Grafos-JC.pdf` (gerado por `make`) |
-| Fonte LaTeX (capa, 8 seções) | [latex/](latex/) |
-| Prints do Neo4j Browser (tema escuro) | `latex/figuras/` |
-| Consultas `.cypher` de cada passo | [src/consultas/](src/consultas/) |
-| Compose do Neo4j, script e robô dos prints | [src/](src/) |
-| Memória do projeto | [.context/](.context/) |
-| Planos antigos (MovieLens, superados) | [TASK.md](TASK.md), [ROADMAP.md](ROADMAP.md) |
+Para reproduzir o estudo em um banco separado, consulte o passo a passo antes de executar `src/rodar.sh`. O script recria a base e gera as capturas. Use `make` para compilar o relatório.
