@@ -50,20 +50,21 @@ function draw(vertices) {
   ]);
   const lines = coords
     .slice(1)
-    .map(() => svg("line", { stroke: "#9684d6", "stroke-width": 2 }));
+    .map(() =>
+      svg("path", { stroke: "#a9151b", "stroke-width": 3, fill: "none" }),
+    );
   graph.append(...lines);
   const groups = vertices.map(({ name, film, open }, i) => {
     const g = svg("g", { tabindex: 0, role: "button", "aria-label": name });
+    // ator em polaroide, filme em ficha pautada, os dois presos por tachinha
+    const card = { x: -77, y: -38, width: 154, height: 76 };
     g.append(
-      svg("rect", {
-        x: -77,
-        y: -36,
-        rx: film ? 7 : 34,
-        width: 154,
-        height: 72,
-        fill: film ? "#353053" : "#c8f59a",
-        stroke: film ? "#ad98ef" : "#c8f59a",
-      }),
+      svg("rect", { ...card, x: -73, y: -33, fill: "#3c2210", opacity: 0.3 }),
+      svg("rect", { ...card, fill: film ? "#fdfbf3" : "#fff" }),
+      film
+        ? svg("path", { d: "M-77-24H77", stroke: "#a9c1e0", "stroke-width": 3 })
+        : svg("rect", { x: -71, y: -28, width: 142, height: 60, fill: "#1d2233" }),
+      svg("circle", { cy: -36, r: 7, fill: "#a9151b", stroke: "#5c060a" }),
     );
     const parts = name.match(/.{1,20}(?:\s|$)|.{1,20}/g).slice(0, 3);
     parts.forEach((s, j) =>
@@ -72,8 +73,8 @@ function draw(vertices) {
           "text",
           {
             x: 0,
-            y: 5 + (j - (parts.length - 1) / 2) * 16,
-            fill: film ? "white" : "#17251c",
+            y: 8 + (j - (parts.length - 1) / 2) * 16,
+            fill: film ? "#1d2233" : "#fff",
             "text-anchor": "middle",
           },
           s,
@@ -97,7 +98,7 @@ function draw(vertices) {
       if (moving) {
         coords[i] = [
           Math.max(78, Math.min(bounds.width - 78, e.clientX - bounds.left)),
-          Math.max(36, Math.min(214, e.clientY - bounds.top)),
+          Math.max(44, Math.min(208, e.clientY - bounds.top)),
         ];
         update();
       }
@@ -118,9 +119,13 @@ function draw(vertices) {
     groups.forEach((g, i) =>
       g.setAttribute("transform", "translate(" + coords[i] + ")"),
     );
+    // barbante com folga entre as tachinhas
     lines.forEach((l, i) => {
-      for (const [j, key] of ["x1", "y1", "x2", "y2"].entries())
-        l.setAttribute(key, coords[i + Math.floor(j / 2)][j % 2]);
+      const [[x1, y1], [x2, y2]] = [coords[i], coords[i + 1]];
+      l.setAttribute(
+        "d",
+        `M${x1} ${y1 - 36}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 - 8} ${x2} ${y2 - 36}`,
+      );
     });
   }
   update();
