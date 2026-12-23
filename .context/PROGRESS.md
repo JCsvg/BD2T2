@@ -16,6 +16,7 @@ Restrição de tempo do JC de 2026-11-16: no máximo 1 h por dia e 15 h no total
 
 ## Feito
 
+- [2026-12-23] Visual próprio no CineNexo (`jogo/`): mural de investigação em cortiça, atores em polaroide, filmes em ficha pautada, ligações em barbante vermelho, fontes Permanent Marker e Courier Prime em `jogo/fontes/` com as licenças. `grafo.mjs` e os dados não mudaram. 3 testes e os 3 fluxos conferidos em 1280, 390 e 320 px. `imagens/readme/nexo.png` atualizada.
 - [2026-12-04, 10] A pedido do JC, commit de tudo desde `13236e5` (as entradas 4 a 9, que dizem "Sem commit", entram nele). Ele recusou os dois ajustes extras propostos (explicar o 9126 e comentar mais a recomendação).
 
 - [2026-12-04, 9] Correção do JC: só os 3 prints do nvim são "Código N"; os prints do Neo4j Browser e do GitHub são "Figura N" (26). Macros em `latex/main/main.tex`: `\cod` (nvim), `\tela` e `\telas` (Browser), `\figura` (GitHub). `Neo4J-Grafos-JC.pdf` com 25 páginas, 0 avisos. Sem commit. A entrada 3, que fala em 28 itens "Código", está [SUPERADO].
