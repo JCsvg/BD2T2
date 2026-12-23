@@ -1,4 +1,5 @@
 import { indexar, caminho, desafio, afinidade } from "./grafo.mjs";
+import { cinedle } from "./jogar.mjs";
 const $ = (id) => document.getElementById(id);
 const filmes = await fetch("./filmes.json").then((r) => r.json());
 const todos = indexar(filmes),
@@ -21,7 +22,12 @@ function svg(tag, attrs, txt = "") {
   return el;
 }
 for (const n of atores) $("atores").append(new Option(n, n));
-function page(id) {
+const paginas = ["cinedle", "explorar", "jogo", "perfil"];
+function page() {
+  const id = paginas.includes(location.hash.slice(1))
+    ? location.hash.slice(1)
+    : "cinedle";
+  document.body.dataset.pagina = id;
   for (const el of document.querySelectorAll("section"))
     el.hidden = el.id !== id;
   for (const b of document.querySelectorAll("nav button"))
@@ -31,15 +37,17 @@ for (const b of document.querySelectorAll("nav button"))
   b.onclick = () => {
     location.hash = b.dataset.page;
   };
-window.onhashchange = () => page(location.hash.slice(1) || "explorar");
-page(
-  ["#perfil", "#jogo"].includes(location.hash)
-    ? location.hash.slice(1)
-    : "explorar",
-);
+window.onhashchange = page;
+page();
+$("tema").onclick = () => {
+  const raiz = document.documentElement;
+  raiz.dataset.theme = raiz.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("cinedle:tema", raiz.dataset.theme);
+};
+cinedle(filmes);
 function draw(vertices) {
   const graph = $("graph"),
-    width = Math.max(880, vertices.length * 164);
+    width = Math.max(800, vertices.length * 164);
   graph.replaceChildren();
   graph.setAttribute("width", "100%");
   graph.style.minWidth = width + "px";
@@ -48,23 +56,17 @@ function draw(vertices) {
     (width * (i + 0.5)) / vertices.length,
     i % 2 === 0 ? 73 : 176,
   ]);
-  const lines = coords
-    .slice(1)
-    .map(() =>
-      svg("path", { stroke: "#a9151b", "stroke-width": 3, fill: "none" }),
-    );
+  const lines = coords.slice(1).map(() => svg("path", { class: "aresta" }));
   graph.append(...lines);
   const groups = vertices.map(({ name, film, open }, i) => {
-    const g = svg("g", { tabindex: 0, role: "button", "aria-label": name });
-    // ator em polaroide, filme em ficha pautada, os dois presos por tachinha
-    const card = { x: -77, y: -38, width: 154, height: 76 };
+    const g = svg("g", {
+      tabindex: 0,
+      role: "button",
+      "aria-label": name,
+      class: film ? "no filme" : "no",
+    });
     g.append(
-      svg("rect", { ...card, x: -73, y: -33, fill: "#3c2210", opacity: 0.3 }),
-      svg("rect", { ...card, fill: film ? "#fdfbf3" : "#fff" }),
-      film
-        ? svg("path", { d: "M-77-24H77", stroke: "#a9c1e0", "stroke-width": 3 })
-        : svg("rect", { x: -71, y: -28, width: 142, height: 60, fill: "#1d2233" }),
-      svg("circle", { cy: -36, r: 7, fill: "#a9151b", stroke: "#5c060a" }),
+      svg("rect", { x: -77, y: -38, width: 154, height: 76, rx: 8 }),
     );
     const parts = name.match(/.{1,20}(?:\s|$)|.{1,20}/g).slice(0, 3);
     parts.forEach((s, j) =>
@@ -73,8 +75,7 @@ function draw(vertices) {
           "text",
           {
             x: 0,
-            y: 8 + (j - (parts.length - 1) / 2) * 16,
-            fill: film ? "#1d2233" : "#fff",
+            y: 5 + (j - (parts.length - 1) / 2) * 16,
             "text-anchor": "middle",
           },
           s,
@@ -119,13 +120,9 @@ function draw(vertices) {
     groups.forEach((g, i) =>
       g.setAttribute("transform", "translate(" + coords[i] + ")"),
     );
-    // barbante com folga entre as tachinhas
     lines.forEach((l, i) => {
       const [[x1, y1], [x2, y2]] = [coords[i], coords[i + 1]];
-      l.setAttribute(
-        "d",
-        `M${x1} ${y1 - 36}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 - 8} ${x2} ${y2 - 36}`,
-      );
+      l.setAttribute("d", `M${x1} ${y1}L${x2} ${y2}`);
     });
   }
   update();
