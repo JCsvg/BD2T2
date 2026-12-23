@@ -1,22 +1,63 @@
 <!doctype html>
 <html lang="pt-BR">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>CineNexo | Neo4j</title
-  ><link rel="icon" href="data:," /><link rel="stylesheet" href="style.css" />
-  <header>
-    <strong>Cine<span>Nexo</span></strong>
-    <nav>
-      <button data-page="explorar">Conexões</button
-      ><button data-page="jogo">Desafio diário</button
-      ><button data-page="perfil">Para você</button>
-    </nav>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cinedle: o filme do dia</title>
+  <link rel="icon" href="data:," />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:wght@400;600;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    document.documentElement.dataset.theme =
+      new URLSearchParams(location.search).get("t") ||
+      localStorage.getItem("cinedle:tema") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <header class="letreiro">
+    <div class="lamp"></div>
+    <button id="tema">Claro / escuro</button>
+    <h1>CINEDLE</h1>
+    <p>Um filme secreto por dia. Chute, leia as cores e chegue nele.</p>
+    <div class="lamp"></div>
   </header>
+  <nav>
+    <button data-page="cinedle">Filme do dia</button>
+    <button data-page="explorar">Conexões</button>
+    <button data-page="jogo">Desafio diário</button>
+    <button data-page="perfil">Para você</button>
+  </nav>
   <main>
-    
-    <section id="explorar">
-      <h1>Quem conecta esses atores?</h1>
+    <section id="cinedle">
+      <div class="icones">
+        <button id="bs">Estatísticas</button>
+        <button id="bh">Como jogar</button>
+        <button id="bd">Dica</button>
+      </div>
+      <div id="painel" aria-live="polite"></div>
+      <div class="busca">
+        <input
+          id="chute"
+          placeholder="Digite o nome de um filme (em inglês)"
+          autocomplete="off"
+          aria-label="Nome do filme"
+        />
+        <ul id="sug"></ul>
+      </div>
+      <p class="info" id="st"></p>
+      <div class="rolo"><div id="grade" class="grade"></div></div>
+      <div id="fim"></div>
+      <div class="legenda">
+        <span><i class="g"></i>igual</span>
+        <span><i class="a"></i>perto ou em parte</span>
+        <span><i class="v"></i>diferente</span>
+        <span>▲ o secreto é maior</span>
+        <span>▼ o secreto é menor</span>
+      </div>
+    </section>
+    <section id="explorar" hidden>
+      <h2 class="titulo">Quem conecta esses atores?</h2>
       <div class="row">
         <label>De<input id="a" list="atores" value="Keanu Reeves" /></label
         ><label>Até<input id="b" list="atores" value="Tom Hanks" /></label
@@ -54,7 +95,7 @@
       </details>
     </section>
     <section id="jogo" hidden>
-      <h1>Um elenco de distância</h1>
+      <h2 class="titulo">Um elenco de distância</h2>
       <p>
         Ligue os atores usando o menor número de filmes possível. A dupla muda
         diariamente à meia-noite UTC.
@@ -73,7 +114,7 @@
       </article>
     </section>
     <section id="perfil" hidden>
-      <h1>Sua próxima sessão</h1>
+      <h2 class="titulo">Sua próxima sessão</h2>
       <p>
         Avalie cinco filmes. As sugestões usam os gêneros e atores que aparecem
         nos seus favoritos.

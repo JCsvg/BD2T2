@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/grafo.mjs
+      - run: node --test tests/grafo.mjs tests/cinedle.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: jogo
