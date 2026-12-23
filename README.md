@@ -1,5 +1,11 @@
 # Catálogo de Filmes com Neo4j
 
+[**Jogar o desafio diário**](https://jcsvg.github.io/BD2T2/#jogo) · [Explorar conexões](https://jcsvg.github.io/BD2T2/)
+
+[![Conexão entre dois atores](imagens/readme/nexo.png)](https://jcsvg.github.io/BD2T2/)
+
+A versão estática usa 650 filmes do [Neo4j Recommendations](https://github.com/neo4j-graph-examples/recommendations). O script `python src/exportar_jogo.py` lê o banco local. Para testar o grafo, use `node --test tests/grafo.mjs` e `python -m http.server 4185 --directory jogo`.
+
 Projeto de Banco de Dados II da UEL. O catálogo permite filtrar 9.125 filmes por título, gênero e ano. Cada resultado mostra o elenco e a média das avaliações dos usuários do grafo.
 
 ![Resultados do catálogo com elenco e avaliações](imagens/readme/filmes-painel.webp)

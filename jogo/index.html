@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CineNexo | Neo4j</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong>Cine<span>Nexo</span></strong>
+    <nav>
+      <button data-page="explorar">Conexões</button
+      ><button data-page="jogo">Desafio diário</button
+      ><button data-page="perfil">Para você</button>
+    </nav>
+  </header>
+  <main>
+    <small>NEO4J &nbsp;/&nbsp; 650 FILMES &nbsp;/&nbsp; 1939 A 2016</small>
+    <section id="explorar">
+      <h1>Quem conecta esses atores?</h1>
+      <div class="row">
+        <label>De<input id="a" list="atores" value="Keanu Reeves" /></label
+        ><label>Até<input id="b" list="atores" value="Tom Hanks" /></label
+        ><datalist id="atores"></datalist
+        ><button class="cta" id="go">Encontrar caminho</button
+        ><button id="random">Sortear dupla</button>
+      </div>
+      <div class="row">
+        <label
+          >Filmes até <output id="year">2016</output
+          ><input id="timeline" type="range" min="1939" max="2016" value="2016"
+        /></label>
+        <div id="excluded"></div>
+      </div>
+      <article>
+        <h2 id="result" aria-live="polite"></h2>
+        <p>
+          Arraste os nós para reorganizar. Selecione um nome para ver as
+          conexões ou excluir um elemento da busca.
+        </p>
+        <div class="viewport">
+          <svg id="graph" aria-label="Caminho entre os atores"></svg>
+        </div>
+        <div id="detail"></div>
+      </article>
+      <div class="pair" id="comparison"></div>
+      <p id="common"></p>
+      <details>
+        <summary>Ver a consulta Cypher equivalente</summary>
+        <p>
+          No Pages, a busca em largura usa uma amostra exportada do Neo4j. No
+          banco completo, a rota pode mudar.
+        </p>
+        <pre id="cypher"></pre>
+      </details>
+    </section>
+    <section id="jogo" hidden>
+      <h1>Um elenco de distância</h1>
+      <p>
+        Ligue os atores usando o menor número de filmes possível. A dupla muda
+        diariamente à meia-noite UTC.
+      </p>
+      <article>
+        <h2 id="goal"></h2>
+        <div id="trail"></div>
+        <p id="win" role="status"></p>
+        <div id="moves"></div>
+        <hr />
+        <div class="row">
+          <button id="undo">Voltar</button><button id="hint">Pedir dica</button
+          ><button id="restart">Recomeçar</button>
+        </div>
+        <p id="tip"></p>
+      </article>
+    </section>
+    <section id="perfil" hidden>
+      <h1>Sua próxima sessão</h1>
+      <p>
+        Avalie cinco filmes. As sugestões usam os gêneros e atores que aparecem
+        nos seus favoritos.
+      </p>
+      <input
+        id="search"
+        type="search"
+        placeholder="Pesquisar nos 650 títulos"
+      />
+      <div id="ratings"></div>
+      <article>
+        <h2 id="progress"></h2>
+        <div id="suggestions"></div>
+      </article>
+    </section>
+    <footer>
+      Dados do
+      <a href="https://github.com/neo4j-graph-examples/recommendations"
+        >Neo4j Recommendations</a
+      >
+      · <a href="https://github.com/JCsvg/BD2T2">Projeto e consultas</a>
+    </footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>

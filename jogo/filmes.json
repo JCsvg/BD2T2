@@ -1,0 +1,10436 @@
+[
+ {
+  "title": "Shawshank Redemption, The",
+  "year": 1994,
+  "actors": [
+   "Tim Robbins",
+   "William Sadler",
+   "Bob Gunton",
+   "Morgan Freeman"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.49
+ },
+ {
+  "title": "Dark Knight, The",
+  "year": 2008,
+  "actors": [
+   "Michael Caine",
+   "Aaron Eckhart",
+   "Heath Ledger",
+   "Christian Bale"
+  ],
+  "genres": [
+   "IMAX",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 4.24
+ },
+ {
+  "title": "Inception",
+  "year": 2010,
+  "actors": [
+   "Leonardo DiCaprio",
+   "Tom Hardy",
+   "Ellen Page",
+   "Joseph Gordon-Levitt"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 4.05
+ },
+ {
+  "title": "Fight Club",
+  "year": 1999,
+  "actors": [
+   "Helena Bonham Carter",
+   "Meat Loaf",
+   "Brad Pitt",
+   "Edward Norton"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 4.18
+ },
+ {
+  "title": "Pulp Fiction",
+  "year": 1994,
+  "actors": [
+   "John Travolta",
+   "Tim Roth",
+   "Samuel L. Jackson",
+   "Laura Lovelace"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 4.26
+ },
+ {
+  "title": "Lord of the Rings: The Fellowship of the Ring, The",
+  "year": 2001,
+  "actors": [
+   "Sean Astin",
+   "Sala Baker",
+   "Noel Appleby",
+   "Alan Howard"
+  ],
+  "genres": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 4.18
+ },
+ {
+  "title": "Forrest Gump",
+  "year": 1994,
+  "actors": [
+   "Robin Wright",
+   "Michael Conner Humphreys",
+   "Sally Field",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "War",
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 4.05
+ },
+ {
+  "title": "Matrix, The",
+  "year": 1999,
+  "actors": [
+   "Keanu Reeves",
+   "Laurence Fishburne",
+   "Hugo Weaving",
+   "Carrie-Anne Moss"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 4.18
+ },
+ {
+  "title": "Lord of the Rings: The Return of the King, The",
+  "year": 2003,
+  "actors": [
+   "Sean Astin",
+   "Noel Appleby",
+   "David Aston",
+   "Ali Astin"
+  ],
+  "genres": [
+   "Fantasy",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.13
+ },
+ {
+  "title": "Godfather, The",
+  "year": 1972,
+  "actors": [
+   "Richard S. Castellano",
+   "James Caan",
+   "Al Pacino",
+   "Marlon Brando"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.49
+ },
+ {
+  "title": "Dark Knight Rises, The",
+  "year": 2012,
+  "actors": [
+   "Gary Oldman",
+   "Joseph Gordon-Levitt",
+   "Tom Hardy",
+   "Christian Bale"
+  ],
+  "genres": [
+   "IMAX",
+   "Crime",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.69
+ },
+ {
+  "title": "Lord of the Rings: The Two Towers, The",
+  "year": 2002,
+  "actors": [
+   "Sean Astin",
+   "Sala Baker",
+   "John Bach",
+   "Bruce Allpress"
+  ],
+  "genres": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 4.06
+ },
+ {
+  "title": "Seven (a.k.a. Se7en)",
+  "year": 1995,
+  "actors": [
+   "Morgan Freeman",
+   "Brad Pitt",
+   "Daniel Zacapa",
+   "Andrew Kevin Walker"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "Avengers, The",
+  "year": 2012,
+  "actors": [
+   "Robert Downey Jr.",
+   "Chris Hemsworth",
+   "Mark Ruffalo",
+   "Chris Evans"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.01
+ },
+ {
+  "title": "Gladiator",
+  "year": 2000,
+  "actors": [
+   "Russell Crowe",
+   "Oliver Reed",
+   "Connie Nielsen",
+   "Joaquin Phoenix"
+  ],
+  "genres": [
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.97
+ },
+ {
+  "title": "Batman Begins",
+  "year": 2005,
+  "actors": [
+   "Michael Caine",
+   "Katie Holmes",
+   "Liam Neeson",
+   "Christian Bale"
+  ],
+  "genres": [
+   "IMAX",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.86
+ },
+ {
+  "title": "Django Unchained",
+  "year": 2012,
+  "actors": [
+   "Jamie Foxx",
+   "Kerry Washington",
+   "Leonardo DiCaprio",
+   "Christoph Waltz"
+  ],
+  "genres": [
+   "Western",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.98
+ },
+ {
+  "title": "Star Wars: Episode IV - A New Hope",
+  "year": 1977,
+  "actors": [
+   "Peter Cushing",
+   "Carrie Fisher",
+   "Harrison Ford",
+   "Mark Hamill"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.22
+ },
+ {
+  "title": "Interstellar",
+  "year": 2014,
+  "actors": [
+   "Ellen Burstyn",
+   "John Lithgow",
+   "Mackenzie Foy",
+   "Matthew McConaughey"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi"
+  ],
+  "rating": 4.15
+ },
+ {
+  "title": "Avatar",
+  "year": 2009,
+  "actors": [
+   "Sam Worthington",
+   "Stephen Lang",
+   "Sigourney Weaver",
+   "Zoe Saldana"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.64
+ },
+ {
+  "title": "Silence of the Lambs, The",
+  "year": 1991,
+  "actors": [
+   "Jodie Foster",
+   "Lawrence T. Wrentz",
+   "Kasi Lemmons",
+   "Lawrence A. Bonney"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Crime"
+  ],
+  "rating": 4.14
+ },
+ {
+  "title": "Inglourious Basterds",
+  "year": 2009,
+  "actors": [
+   "Brad Pitt",
+   "Eli Roth",
+   "Christoph Waltz",
+   "Mélanie Laurent"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 4.14
+ },
+ {
+  "title": "Saving Private Ryan",
+  "year": 1998,
+  "actors": [
+   "Barry Pepper",
+   "Edward Burns",
+   "Tom Sizemore",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Departed, The",
+  "year": 2006,
+  "actors": [
+   "Mark Wahlberg",
+   "Leonardo DiCaprio",
+   "Jack Nicholson",
+   "Matt Damon"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.2
+ },
+ {
+  "title": "Schindler's List",
+  "year": 1993,
+  "actors": [
+   "Ben Kingsley",
+   "Liam Neeson",
+   "Caroline Goodall",
+   "Ralph Fiennes"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 4.3
+ },
+ {
+  "title": "Memento",
+  "year": 2000,
+  "actors": [
+   "Guy Pearce",
+   "Mark Boone Junior",
+   "Joe Pantoliano",
+   "Carrie-Anne Moss"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery"
+  ],
+  "rating": 4.23
+ },
+ {
+  "title": "Prestige, The",
+  "year": 2006,
+  "actors": [
+   "Michael Caine",
+   "Christian Bale",
+   "Piper Perabo",
+   "Hugh Jackman"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 4.13
+ },
+ {
+  "title": "Star Wars: Episode V - The Empire Strikes Back",
+  "year": 1980,
+  "actors": [
+   "Billy Dee Williams",
+   "Carrie Fisher",
+   "Harrison Ford",
+   "Mark Hamill"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.23
+ },
+ {
+  "title": "American Beauty",
+  "year": 1999,
+  "actors": [
+   "Kevin Spacey",
+   "Wes Bentley",
+   "Thora Birch",
+   "Annette Bening"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 4.24
+ },
+ {
+  "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+  "year": 2003,
+  "actors": [
+   "Geoffrey Rush",
+   "Keira Knightley",
+   "Orlando Bloom",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.85
+ },
+ {
+  "title": "Titanic",
+  "year": 1997,
+  "actors": [
+   "Leonardo DiCaprio",
+   "Kathy Bates",
+   "Billy Zane",
+   "Kate Winslet"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.33
+ },
+ {
+  "title": "V for Vendetta",
+  "year": 2005,
+  "actors": [
+   "Hugo Weaving",
+   "Natalie Portman",
+   "Stephen Fry",
+   "Stephen Rea"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 4.01
+ },
+ {
+  "title": "Godfather: Part II, The",
+  "year": 1974,
+  "actors": [
+   "Robert Duvall",
+   "Al Pacino",
+   "Robert De Niro",
+   "Diane Keaton"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.39
+ },
+ {
+  "title": "American History X",
+  "year": 1998,
+  "actors": [
+   "Jennifer Lien",
+   "Beverly D'Angelo",
+   "Edward Furlong",
+   "Edward Norton"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.02
+ },
+ {
+  "title": "Green Mile, The",
+  "year": 1999,
+  "actors": [
+   "Bonnie Hunt",
+   "Michael Clarke Duncan",
+   "David Morse",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "Shutter Island",
+  "year": 2010,
+  "actors": [
+   "Ben Kingsley",
+   "Max von Sydow",
+   "Mark Ruffalo",
+   "Leonardo DiCaprio"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "Wolf of Wall Street, The",
+  "year": 2013,
+  "actors": [
+   "Margot Robbie",
+   "Leonardo DiCaprio",
+   "Matthew McConaughey",
+   "Jonah Hill"
+  ],
+  "genres": [
+   "Drama",
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 4.12
+ },
+ {
+  "title": "Terminator 2: Judgment Day",
+  "year": 1991,
+  "actors": [
+   "Arnold Schwarzenegger",
+   "Robert Patrick",
+   "Edward Furlong",
+   "Linda Hamilton"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 4.01
+ },
+ {
+  "title": "Usual Suspects, The",
+  "year": 1995,
+  "actors": [
+   "Stephen Baldwin",
+   "Gabriel Byrne",
+   "Kevin Pollak",
+   "Benicio Del Toro"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Crime"
+  ],
+  "rating": 4.37
+ },
+ {
+  "title": "Braveheart",
+  "year": 1995,
+  "actors": [
+   "James Cosmo",
+   "Sandy Nelson",
+   "Sean Lawlor",
+   "James Robinson"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Kill Bill: Vol. 1",
+  "year": 2003,
+  "actors": [
+   "Uma Thurman",
+   "Daryl Hannah",
+   "Vivica A. Fox",
+   "Lucy Liu"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.82
+ },
+ {
+  "title": "Back to the Future",
+  "year": 1985,
+  "actors": [
+   "Crispin Glover",
+   "Lea Thompson",
+   "Christopher Lloyd",
+   "Michael J. Fox"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 4.02
+ },
+ {
+  "title": "Goodfellas",
+  "year": 1990,
+  "actors": [
+   "Ray Liotta",
+   "Lorraine Bracco",
+   "Joe Pesci",
+   "Robert De Niro"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.2
+ },
+ {
+  "title": "Léon: The Professional (a.k.a. The Professional) (Léon)",
+  "year": 1994,
+  "actors": [
+   "Jean Reno",
+   "Gary Oldman",
+   "Danny Aiello",
+   "Natalie Portman"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 4.07
+ },
+ {
+  "title": "WALL·E",
+  "year": 2008,
+  "actors": [
+   "Fred Willard",
+   "Jeff Garlin",
+   "Elissa Knight",
+   "Ben Burtt"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Romance",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.7
+ },
+ {
+  "title": "The Hunger Games",
+  "year": 2012,
+  "actors": [
+   "Willow Shields",
+   "Jennifer Lawrence",
+   "Wes Bentley",
+   "Stanley Tucci"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.38
+ },
+ {
+  "title": "Sixth Sense, The",
+  "year": 1999,
+  "actors": [
+   "Bruce Willis",
+   "Olivia Williams",
+   "Toni Collette",
+   "Haley Joel Osment"
+  ],
+  "genres": [
+   "Mystery",
+   "Horror",
+   "Drama"
+  ],
+  "rating": 4.02
+ },
+ {
+  "title": "Iron Man",
+  "year": 2008,
+  "actors": [
+   "Robert Downey Jr.",
+   "Gwyneth Paltrow",
+   "Jeff Bridges",
+   "Terrence Howard"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "Finding Nemo",
+  "year": 2003,
+  "actors": [
+   "Albert Brooks",
+   "Ellen DeGeneres",
+   "Willem Dafoe",
+   "Alexander Gould"
+  ],
+  "genres": [
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.8
+ },
+ {
+  "title": "One Flew Over the Cuckoo's Nest",
+  "year": 1975,
+  "actors": [
+   "Alonzo Brown",
+   "Dean R. Brooks",
+   "Peter Brocco",
+   "Michael Berryman"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 4.26
+ },
+ {
+  "title": "Star Wars: Episode VI - Return of the Jedi",
+  "year": 1983,
+  "actors": [
+   "Billy Dee Williams",
+   "Carrie Fisher",
+   "Harrison Ford",
+   "Mark Hamill"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.06
+ },
+ {
+  "title": "Truman Show, The",
+  "year": 1998,
+  "actors": [
+   "Jim Carrey",
+   "Natascha McElhone",
+   "Noah Emmerich",
+   "Laura Linney"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.89
+ },
+ {
+  "title": "Eternal Sunshine of the Spotless Mind",
+  "year": 2004,
+  "actors": [
+   "Jim Carrey",
+   "Elijah Wood",
+   "Gerry Robert Byrne",
+   "Kate Winslet"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Romance",
+   "Drama"
+  ],
+  "rating": 4.12
+ },
+ {
+  "title": "Reservoir Dogs",
+  "year": 1992,
+  "actors": [
+   "Harvey Keitel",
+   "Chris Penn",
+   "Michael Madsen",
+   "Tim Roth"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Crime"
+  ],
+  "rating": 4.16
+ },
+ {
+  "title": "Sin City",
+  "year": 2005,
+  "actors": [
+   "Jessica Alba",
+   "Alexis Bledel",
+   "Powers Boothe",
+   "Devon Aoki"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Film-Noir",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+  "year": 1981,
+  "actors": [
+   "Harrison Ford",
+   "Ronald Lacey",
+   "Paul Freeman",
+   "Karen Allen"
+  ],
+  "genres": [
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.19
+ },
+ {
+  "title": "Up",
+  "year": 2009,
+  "actors": [
+   "Ed Asner",
+   "Jordan Nagai",
+   "Christopher Plummer",
+   "Bob Peterson"
+  ],
+  "genres": [
+   "Drama",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.94
+ },
+ {
+  "title": "Guardians of the Galaxy",
+  "year": 2014,
+  "actors": [
+   "Vin Diesel",
+   "Dave Bautista",
+   "Zoe Saldana",
+   "Chris Pratt"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.99
+ },
+ {
+  "title": "Slumdog Millionaire",
+  "year": 2008,
+  "actors": [
+   "Dev Patel",
+   "Rajendranath Zutshi",
+   "Anil Kapoor",
+   "Saurabh Shukla"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.76
+ },
+ {
+  "title": "Hobbit: An Unexpected Journey, The",
+  "year": 2012,
+  "actors": [
+   "Ian McKellen",
+   "Ken Stott",
+   "Richard Armitage",
+   "Martin Freeman"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 3.52
+ },
+ {
+  "title": "Lion King, The",
+  "year": 1994,
+  "actors": [
+   "Matthew Broderick",
+   "Jim Cummings",
+   "James Earl Jones",
+   "Jonathan Taylor Thomas"
+  ],
+  "genres": [
+   "IMAX",
+   "Musical",
+   "Drama",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.78
+ },
+ {
+  "title": "Toy Story",
+  "year": 1995,
+  "actors": [
+   "Tim Allen",
+   "Jim Varney",
+   "Don Rickles",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.87
+ },
+ {
+  "title": "No Country for Old Men",
+  "year": 2007,
+  "actors": [
+   "Tommy Lee Jones",
+   "Javier Bardem",
+   "Woody Harrelson",
+   "Josh Brolin"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.01
+ },
+ {
+  "title": "300",
+  "year": 2006,
+  "actors": [
+   "David Wenham",
+   "Dominic West",
+   "Lena Headey",
+   "Gerard Butler"
+  ],
+  "genres": [
+   "IMAX",
+   "War",
+   "Fantasy",
+   "Action"
+  ],
+  "rating": 3.56
+ },
+ {
+  "title": "Shining, The",
+  "year": 1980,
+  "actors": [
+   "Shelley Duvall",
+   "Jack Nicholson",
+   "Scatman Crothers",
+   "Danny Lloyd"
+  ],
+  "genres": [
+   "Horror"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "Beautiful Mind, A",
+  "year": 2001,
+  "actors": [
+   "Ed Harris",
+   "Jennifer Connelly",
+   "Russell Crowe",
+   "Christopher Plummer"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Snatch",
+  "year": 2000,
+  "actors": [
+   "Benicio Del Toro",
+   "Brad Pitt",
+   "Vinnie Jones",
+   "Dennis Farina"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 4.04
+ },
+ {
+  "title": "Jurassic Park",
+  "year": 1993,
+  "actors": [
+   "Richard Attenborough",
+   "Jeff Goldblum",
+   "Laura Dern",
+   "Sam Neill"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.71
+ },
+ {
+  "title": "Good Will Hunting",
+  "year": 1997,
+  "actors": [
+   "Robin Williams",
+   "Matt Damon",
+   "Stellan Skarsgård",
+   "Ben Affleck"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 4.14
+ },
+ {
+  "title": "Terminator, The",
+  "year": 1984,
+  "actors": [
+   "Arnold Schwarzenegger",
+   "Paul Winfield",
+   "Linda Hamilton",
+   "Michael Biehn"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.96
+ },
+ {
+  "title": "Die Hard",
+  "year": 1988,
+  "actors": [
+   "Bruce Willis",
+   "Paul Gleason",
+   "Reginald VelJohnson",
+   "Bonnie Bedelia"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.86
+ },
+ {
+  "title": "Hangover, The",
+  "year": 2009,
+  "actors": [
+   "Bradley Cooper",
+   "Justin Bartha",
+   "Zach Galifianakis",
+   "Ed Helms"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 3.61
+ },
+ {
+  "title": "Donnie Darko",
+  "year": 2001,
+  "actors": [
+   "Daveigh Chase",
+   "Maggie Gyllenhaal",
+   "Holmes Osborne",
+   "Jake Gyllenhaal"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "Gravity",
+  "year": 2013,
+  "actors": [
+   "Sandra Bullock",
+   "Ed Harris",
+   "Orto Ignatiussen",
+   "George Clooney"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.74
+ },
+ {
+  "title": "Monsters, Inc.",
+  "year": 2001,
+  "actors": [
+   "John Goodman",
+   "Steve Buscemi",
+   "Mary Gibbs",
+   "Billy Crystal"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Requiem for a Dream",
+  "year": 2000,
+  "actors": [
+   "Jared Leto",
+   "Ellen Burstyn",
+   "Jennifer Connelly",
+   "Marlon Wayans"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.87
+ },
+ {
+  "title": "Gran Torino",
+  "year": 2008,
+  "actors": [
+   "Ahney Her",
+   "Bee Vang",
+   "Christopher Carley",
+   "Clint Eastwood"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.83
+ },
+ {
+  "title": "Alien",
+  "year": 1979,
+  "actors": [
+   "Tom Skerritt",
+   "Harry Dean Stanton",
+   "Veronica Cartwright",
+   "Sigourney Weaver"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Horror"
+  ],
+  "rating": 3.99
+ },
+ {
+  "title": "Black Swan",
+  "year": 2010,
+  "actors": [
+   "Barbara Hershey",
+   "Natalie Portman",
+   "Vincent Cassel",
+   "Mila Kunis"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 3.78
+ },
+ {
+  "title": "Clockwork Orange, A",
+  "year": 1971,
+  "actors": [
+   "Warren Clarke",
+   "Michael Bates",
+   "Patrick Magee",
+   "Malcolm McDowell"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.0
+ },
+ {
+  "title": "Gone Girl",
+  "year": 2014,
+  "actors": [
+   "Tyler Perry",
+   "Ben Affleck",
+   "Neil Patrick Harris",
+   "Rosamund Pike"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 3.72
+ },
+ {
+  "title": "Iron Man 3",
+  "year": 2013,
+  "actors": [
+   "Robert Downey Jr.",
+   "Guy Pearce",
+   "Don Cheadle",
+   "Gwyneth Paltrow"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "Spider-Man",
+  "year": 2002,
+  "actors": [
+   "Tobey Maguire",
+   "James Franco",
+   "Kirsten Dunst",
+   "Willem Dafoe"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.52
+ },
+ {
+  "title": "District 9",
+  "year": 2009,
+  "actors": [
+   "Sylvaine Strike",
+   "Nathalie Boltt",
+   "Jason Cope",
+   "Sharlto Copley"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery"
+  ],
+  "rating": 4.01
+ },
+ {
+  "title": "Scarface",
+  "year": 1983,
+  "actors": [
+   "Al Pacino",
+   "Mary Elizabeth Mastrantonio",
+   "Michelle Pfeiffer",
+   "Steven Bauer"
+  ],
+  "genres": [
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.7
+ },
+ {
+  "title": "Silver Linings Playbook",
+  "year": 2012,
+  "actors": [
+   "Bradley Cooper",
+   "Jacki Weaver",
+   "Jennifer Lawrence",
+   "Robert De Niro"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.68
+ },
+ {
+  "title": "Amelie (Fabuleux destin d'Amélie Poulain, Le)",
+  "year": 2001,
+  "actors": [
+   "Lorella Cravotta",
+   "Rufus",
+   "Mathieu Kassovitz",
+   "Audrey Tautou"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 4.1
+ },
+ {
+  "title": "Toy Story 3",
+  "year": 2010,
+  "actors": [
+   "Tim Allen",
+   "Ned Beatty",
+   "Joan Cusack",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 4.07
+ },
+ {
+  "title": "Star Wars: Episode I - The Phantom Menace",
+  "year": 1999,
+  "actors": [
+   "Liam Neeson",
+   "Jake Lloyd",
+   "Natalie Portman",
+   "Ewan McGregor"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.2
+ },
+ {
+  "title": "City of God (Cidade de Deus)",
+  "year": 2002,
+  "actors": [
+   "Douglas Silva",
+   "Phellipe Haagensen",
+   "Leandro Firmino",
+   "Alexandre Rodrigues"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.3
+ },
+ {
+  "title": "Harry Potter and the Deathly Hallows: Part 2",
+  "year": 2011,
+  "actors": [
+   "Ralph Fiennes",
+   "Daniel Radcliffe",
+   "Alan Rickman",
+   "Michael Gambon"
+  ],
+  "genres": [
+   "IMAX",
+   "Mystery",
+   "Fantasy",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.22
+ },
+ {
+  "title": "Big Lebowski, The",
+  "year": 1998,
+  "actors": [
+   "Jeff Bridges",
+   "Steve Buscemi",
+   "Julianne Moore",
+   "John Goodman"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 4.0
+ },
+ {
+  "title": "Thor",
+  "year": 2011,
+  "actors": [
+   "Anthony Hopkins",
+   "Tom Hiddleston",
+   "Natalie Portman",
+   "Chris Hemsworth"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.36
+ },
+ {
+  "title": "I Am Legend",
+  "year": 2007,
+  "actors": [
+   "Will Smith",
+   "Salli Richardson-Whitfield",
+   "Charlie Tahan",
+   "Alice Braga"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Horror",
+   "Action"
+  ],
+  "rating": 3.19
+ },
+ {
+  "title": "Man of Steel",
+  "year": 2013,
+  "actors": [
+   "Diane Lane",
+   "Michael Shannon",
+   "Amy Adams",
+   "Henry Cavill"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.95
+ },
+ {
+  "title": "Pirates of the Caribbean: Dead Man's Chest",
+  "year": 2006,
+  "actors": [
+   "Jack Davenport",
+   "Keira Knightley",
+   "Orlando Bloom",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.42
+ },
+ {
+  "title": "Skyfall",
+  "year": 2012,
+  "actors": [
+   "Javier Bardem",
+   "Ralph Fiennes",
+   "Judi Dench",
+   "Daniel Craig"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.94
+ },
+ {
+  "title": "Star Wars: Episode III - Revenge of the Sith",
+  "year": 2005,
+  "actors": [
+   "Ewan McGregor",
+   "Ian McDiarmid",
+   "Hayden Christensen",
+   "Natalie Portman"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Transformers",
+  "year": 2007,
+  "actors": [
+   "Tyrese Gibson",
+   "Shia LaBeouf",
+   "Josh Duhamel",
+   "Megan Fox"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.23
+ },
+ {
+  "title": "Kill Bill: Vol. 2",
+  "year": 2004,
+  "actors": [
+   "Vivica A. Fox",
+   "Michael Parks",
+   "Ambrosia Kelley",
+   "Uma Thurman"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.67
+ },
+ {
+  "title": "Iron Man 2",
+  "year": 2010,
+  "actors": [
+   "Robert Downey Jr.",
+   "Scarlett Johansson",
+   "Don Cheadle",
+   "Gwyneth Paltrow"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.47
+ },
+ {
+  "title": "Indiana Jones and the Last Crusade",
+  "year": 1989,
+  "actors": [
+   "Harrison Ford",
+   "Alison Doody",
+   "Denholm Elliott",
+   "Sean Connery"
+  ],
+  "genres": [
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.02
+ },
+ {
+  "title": "X-Men: First Class",
+  "year": 2011,
+  "actors": [
+   "Bill Milner",
+   "Michael Fassbender",
+   "Laurence Belcher",
+   "James McAvoy"
+  ],
+  "genres": [
+   "War",
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.98
+ },
+ {
+  "title": "Star Trek",
+  "year": 2009,
+  "actors": [
+   "Eric Bana",
+   "Chris Pine",
+   "Leonard Nimoy",
+   "Zachary Quinto"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.83
+ },
+ {
+  "title": "Catch Me If You Can",
+  "year": 2002,
+  "actors": [
+   "Tom Hanks",
+   "Leonardo DiCaprio",
+   "Martin Sheen",
+   "Christopher Walken"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.97
+ },
+ {
+  "title": "Taxi Driver",
+  "year": 1976,
+  "actors": [
+   "Gino Ardito",
+   "Victor Argo",
+   "Frank Adu",
+   "Diahnne Abbott"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.22
+ },
+ {
+  "title": "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il)",
+  "year": 1966,
+  "actors": [
+   "Clint Eastwood",
+   "Eli Wallach",
+   "Aldo Giuffrè",
+   "Lee Van Cleef"
+  ],
+  "genres": [
+   "Western",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.94
+ },
+ {
+  "title": "Mad Max: Fury Road",
+  "year": 2015,
+  "actors": [
+   "Hugh Keays-Byrne",
+   "Nicholas Hoult",
+   "Charlize Theron",
+   "Tom Hardy"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "The Hunger Games: Catching Fire",
+  "year": 2013,
+  "actors": [
+   "Jennifer Lawrence",
+   "Taylor St. Clair",
+   "Jack Quaid",
+   "Liam Hemsworth"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.29
+ },
+ {
+  "title": "King's Speech, The",
+  "year": 2010,
+  "actors": [
+   "Derek Jacobi",
+   "Helena Bonham Carter",
+   "Robert Portal",
+   "Colin Firth"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.93
+ },
+ {
+  "title": "Pianist, The",
+  "year": 2002,
+  "actors": [
+   "Adrien Brody",
+   "Ed Stoppard",
+   "Michal Zebrowski",
+   "Emilia Fox"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 4.13
+ },
+ {
+  "title": "X-Men: Days of Future Past",
+  "year": 2014,
+  "actors": [
+   "James McAvoy",
+   "Hugh Jackman",
+   "Jennifer Lawrence",
+   "Michael Fassbender"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "Intouchables",
+  "year": 2011,
+  "actors": [
+   "Audrey Fleurot",
+   "Anne Le Ny",
+   "Omar Sy",
+   "François Cluzet"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 4.17
+ },
+ {
+  "title": "Taken",
+  "year": 2008,
+  "actors": [
+   "Liam Neeson",
+   "Jon Gries",
+   "Leland Orser",
+   "Maggie Grace"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.47
+ },
+ {
+  "title": "Captain America: The First Avenger",
+  "year": 2011,
+  "actors": [
+   "Chris Evans",
+   "Tommy Lee Jones",
+   "Sebastian Stan",
+   "Hayley Atwell"
+  ],
+  "genres": [
+   "War",
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.66
+ },
+ {
+  "title": "Aliens",
+  "year": 1986,
+  "actors": [
+   "Sigourney Weaver",
+   "Paul Reiser",
+   "Michael Biehn",
+   "Carrie Henn"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Horror",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "Bourne Ultimatum, The",
+  "year": 2007,
+  "actors": [
+   "Matt Damon",
+   "Scott Glenn",
+   "David Strathairn",
+   "Julia Stiles"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.96
+ },
+ {
+  "title": "Hobbit: The Desolation of Smaug, The",
+  "year": 2013,
+  "actors": [
+   "Ken Stott",
+   "Richard Armitage",
+   "Martin Freeman",
+   "Ian McKellen"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 3.91
+ },
+ {
+  "title": "Full Metal Jacket",
+  "year": 1987,
+  "actors": [
+   "Matthew Modine",
+   "R. Lee Ermey",
+   "Vincent D'Onofrio",
+   "Adam Baldwin"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "Million Dollar Baby",
+  "year": 2004,
+  "actors": [
+   "Jay Baruchel",
+   "Morgan Freeman",
+   "Hilary Swank",
+   "Clint Eastwood"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.7
+ },
+ {
+  "title": "How to Train Your Dragon",
+  "year": 2010,
+  "actors": [
+   "Gerard Butler",
+   "Craig Ferguson",
+   "America Ferrera",
+   "Jay Baruchel"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 4.15
+ },
+ {
+  "title": "Social Network, The",
+  "year": 2010,
+  "actors": [
+   "Jesse Eisenberg",
+   "Dustin Fitzsimons",
+   "Bryan Barter",
+   "Rooney Mara"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.98
+ },
+ {
+  "title": "Sherlock Holmes",
+  "year": 2009,
+  "actors": [
+   "Robert Downey Jr.",
+   "Mark Strong",
+   "Rachel McAdams",
+   "Jude Law"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Incredibles, The",
+  "year": 2004,
+  "actors": [
+   "Jason Lee",
+   "Samuel L. Jackson",
+   "Holly Hunter",
+   "Craig T. Nelson"
+  ],
+  "genres": [
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.86
+ },
+ {
+  "title": "Star Wars: Episode VII - The Force Awakens",
+  "year": 2015,
+  "actors": [
+   "Mark Hamill",
+   "Adam Driver",
+   "Carrie Fisher",
+   "Harrison Ford"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.52
+ },
+ {
+  "title": "Ted",
+  "year": 2012,
+  "actors": [
+   "Joel McHale",
+   "Mila Kunis",
+   "Mark Wahlberg",
+   "Seth MacFarlane"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy"
+  ],
+  "rating": 2.95
+ },
+ {
+  "title": "Pirates of the Caribbean: At World's End",
+  "year": 2007,
+  "actors": [
+   "Geoffrey Rush",
+   "Keira Knightley",
+   "Orlando Bloom",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.27
+ },
+ {
+  "title": "Ratatouille",
+  "year": 2007,
+  "actors": [
+   "Brian Dennehy",
+   "Lou Romano",
+   "Ian Holm",
+   "Patton Oswalt"
+  ],
+  "genres": [
+   "Drama",
+   "Children",
+   "Animation"
+  ],
+  "rating": 3.98
+ },
+ {
+  "title": "Casino Royale",
+  "year": 2006,
+  "actors": [
+   "Judi Dench",
+   "Mads Mikkelsen",
+   "Eva Green",
+   "Daniel Craig"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Trainspotting",
+  "year": 1996,
+  "actors": [
+   "Ewan McGregor",
+   "Jonny Lee Miller",
+   "Kevin McKidd",
+   "Ewen Bremner"
+  ],
+  "genres": [
+   "Drama",
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 4.14
+ },
+ {
+  "title": "Pan's Labyrinth (Laberinto del fauno, El)",
+  "year": 2006,
+  "actors": [
+   "Doug Jones",
+   "Maribel Verdú",
+   "Sergi López",
+   "Ivana Baquero"
+  ],
+  "genres": [
+   "Thriller",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 3.67
+ },
+ {
+  "title": "Shrek",
+  "year": 2001,
+  "actors": [
+   "Cameron Diaz",
+   "John Lithgow",
+   "Eddie Murphy",
+   "Mike Myers"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.85
+ },
+ {
+  "title": "Twelve Monkeys (a.k.a. 12 Monkeys)",
+  "year": 1995,
+  "actors": [
+   "Michael Chance",
+   "Jon Seda",
+   "Bruce Willis",
+   "Joseph Melito"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "World War Z",
+  "year": 2013,
+  "actors": [
+   "Brad Pitt",
+   "James Badge Dale",
+   "Daniella Kertesz",
+   "Mireille Enos"
+  ],
+  "genres": [
+   "IMAX",
+   "Horror",
+   "Drama",
+   "Action"
+  ],
+  "rating": 2.69
+ },
+ {
+  "title": "Curious Case of Benjamin Button, The",
+  "year": 2008,
+  "actors": [
+   "Julia Ormond",
+   "Cate Blanchett",
+   "Faune Chambers Watkins",
+   "Brad Pitt"
+  ],
+  "genres": [
+   "Romance",
+   "Mystery",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Blade Runner",
+  "year": 1982,
+  "actors": [
+   "Rutger Hauer",
+   "Harrison Ford",
+   "Edward James Olmos",
+   "Sean Young"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 4.04
+ },
+ {
+  "title": "Captain America: The Winter Soldier",
+  "year": 2014,
+  "actors": [
+   "Robert Redford",
+   "Chris Evans",
+   "Scarlett Johansson",
+   "Samuel L. Jackson"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.12
+ },
+ {
+  "title": "Star Wars: Episode II - Attack of the Clones",
+  "year": 2002,
+  "actors": [
+   "Ewan McGregor",
+   "Christopher Lee",
+   "Hayden Christensen",
+   "Natalie Portman"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.1
+ },
+ {
+  "title": "Grand Budapest Hotel, The",
+  "year": 2014,
+  "actors": [
+   "Ralph Fiennes",
+   "F. Murray Abraham",
+   "Mathieu Amalric",
+   "Adrien Brody"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "Prometheus",
+  "year": 2012,
+  "actors": [
+   "Idris Elba",
+   "Charlize Theron",
+   "Michael Fassbender",
+   "Noomi Rapace"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Horror",
+   "Action"
+  ],
+  "rating": 3.13
+ },
+ {
+  "title": "Argo",
+  "year": 2012,
+  "actors": [
+   "Ben Affleck",
+   "John Goodman",
+   "Alan Arkin",
+   "Bryan Cranston"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Fargo",
+  "year": 1996,
+  "actors": [
+   "William H. Macy",
+   "Kristin Rudrüd",
+   "Peter Stormare",
+   "Steve Buscemi"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 4.26
+ },
+ {
+  "title": "Apocalypse Now",
+  "year": 1979,
+  "actors": [
+   "Robert Duvall",
+   "Martin Sheen",
+   "Frederic Forrest",
+   "Marlon Brando"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 4.14
+ },
+ {
+  "title": "Amazing Spider-Man, The",
+  "year": 2012,
+  "actors": [
+   "Denis Leary",
+   "Rhys Ifans",
+   "Emma Stone",
+   "Andrew Garfield"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.32
+ },
+ {
+  "title": "X-Men",
+  "year": 2000,
+  "actors": [
+   "Patrick Stewart",
+   "Hugh Jackman",
+   "Famke Janssen",
+   "Ian McKellen"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.56
+ },
+ {
+  "title": "Harry Potter and the Sorcerer's Stone (a.k.a. Harry Potter and the Philosopher's Stone)",
+  "year": 2001,
+  "actors": [
+   "Richard Harris",
+   "Maggie Smith",
+   "Saunders Triplets",
+   "Robbie Coltrane"
+  ],
+  "genres": [
+   "Fantasy",
+   "Children",
+   "Adventure"
+  ],
+  "rating": 3.66
+ },
+ {
+  "title": "12 Angry Men",
+  "year": 1957,
+  "actors": [
+   "E.G. Marshall",
+   "Lee J. Cobb",
+   "John Fiedler",
+   "Martin Balsam"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 4.3
+ },
+ {
+  "title": "The Imitation Game",
+  "year": 2014,
+  "actors": [
+   "Benedict Cumberbatch",
+   "Rory Kinnear",
+   "Matthew Goode",
+   "Keira Knightley"
+  ],
+  "genres": [
+   "War",
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 4.11
+ },
+ {
+  "title": "Life of Pi",
+  "year": 2012,
+  "actors": [
+   "Gautam Belur",
+   "Ayush Tandon",
+   "Irrfan Khan",
+   "Suraj Sharma"
+  ],
+  "genres": [
+   "IMAX",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 3.77
+ },
+ {
+  "title": "Kick-Ass",
+  "year": 2010,
+  "actors": [
+   "Aaron Taylor-Johnson",
+   "Deborah Twiss",
+   "Evan Peters",
+   "Garrett M. Brown"
+  ],
+  "genres": [
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.67
+ },
+ {
+  "title": "Groundhog Day",
+  "year": 1993,
+  "actors": [
+   "Stephen Tobolowsky",
+   "Chris Elliott",
+   "Andie MacDowell",
+   "Bill Murray"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Comedy"
+  ],
+  "rating": 3.84
+ },
+ {
+  "title": "Drive",
+  "year": 2011,
+  "actors": [
+   "Albert Brooks",
+   "Bryan Cranston",
+   "Carey Mulligan",
+   "Ryan Gosling"
+  ],
+  "genres": [
+   "Thriller",
+   "Film-Noir",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.9
+ },
+ {
+  "title": "Heat",
+  "year": 1995,
+  "actors": [
+   "Val Kilmer",
+   "Al Pacino",
+   "Robert De Niro",
+   "Jon Voight"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Looper",
+  "year": 2012,
+  "actors": [
+   "Paul Dano",
+   "Joseph Gordon-Levitt",
+   "Emily Blunt",
+   "Bruce Willis"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "Now You See Me",
+  "year": 2013,
+  "actors": [
+   "Jesse Eisenberg",
+   "Isla Fisher",
+   "Woody Harrelson",
+   "Mark Ruffalo"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Crime"
+  ],
+  "rating": 3.1
+ },
+ {
+  "title": "Superbad",
+  "year": 2007,
+  "actors": [
+   "Jonah Hill",
+   "Michael Cera",
+   "Bill Hader",
+   "Christopher Mintz-Plasse"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.74
+ },
+ {
+  "title": "12 Years a Slave",
+  "year": 2013,
+  "actors": [
+   "Bryan Batt",
+   "Dickie Gravois",
+   "Dwight Henry",
+   "Chiwetel Ejiofor"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.96
+ },
+ {
+  "title": "Edge of Tomorrow",
+  "year": 2014,
+  "actors": [
+   "Bill Paxton",
+   "Brendan Gleeson",
+   "Emily Blunt",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.94
+ },
+ {
+  "title": "Matrix Reloaded, The",
+  "year": 2003,
+  "actors": [
+   "Carrie-Anne Moss",
+   "Keanu Reeves",
+   "Andy Arness",
+   "Christine Anu"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.27
+ },
+ {
+  "title": "Independence Day (a.k.a. ID4)",
+  "year": 1996,
+  "actors": [
+   "Will Smith",
+   "Mary McDonnell",
+   "Jeff Goldblum",
+   "Bill Pullman"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.48
+ },
+ {
+  "title": "2001: A Space Odyssey",
+  "year": 1968,
+  "actors": [
+   "Daniel Richter",
+   "William Sylvester",
+   "Gary Lockwood",
+   "Keir Dullea"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 3.89
+ },
+ {
+  "title": "Into the Wild",
+  "year": 2007,
+  "actors": [
+   "Jena Malone",
+   "William Hurt",
+   "Marcia Gay Harden",
+   "Emile Hirsch"
+  ],
+  "genres": [
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Psycho",
+  "year": 1960,
+  "actors": [
+   "Anthony Perkins",
+   "Janet Leigh",
+   "John Gavin",
+   "Vera Miles"
+  ],
+  "genres": [
+   "Horror",
+   "Crime"
+  ],
+  "rating": 4.25
+ },
+ {
+  "title": "Limitless",
+  "year": 2011,
+  "actors": [
+   "Bradley Cooper",
+   "Andrew Howard",
+   "Robert De Niro",
+   "Abbie Cornish"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi"
+  ],
+  "rating": 3.82
+ },
+ {
+  "title": "Juno",
+  "year": 2007,
+  "actors": [
+   "Ellen Page",
+   "Jason Bateman",
+   "Jennifer Garner",
+   "Michael Cera"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.85
+ },
+ {
+  "title": "Frozen",
+  "year": 2013,
+  "actors": [
+   "Josh Gad",
+   "Jonathan Groff",
+   "Idina Menzel",
+   "Kristen Bell"
+  ],
+  "genres": [
+   "Romance",
+   "Musical",
+   "Fantasy",
+   "Comedy",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 4.04
+ },
+ {
+  "title": "Lock, Stock & Two Smoking Barrels",
+  "year": 1998,
+  "actors": [
+   "Jason Statham",
+   "Nick Moran",
+   "Dexter Fletcher",
+   "Jason Flemyng"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 4.13
+ },
+ {
+  "title": "Avengers: Age of Ultron",
+  "year": 2015,
+  "actors": [
+   "Robert Downey Jr.",
+   "Chris Hemsworth",
+   "Chris Evans",
+   "Mark Ruffalo"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "L.A. Confidential",
+  "year": 1997,
+  "actors": [
+   "Kevin Spacey",
+   "James Cromwell",
+   "Guy Pearce",
+   "Russell Crowe"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Film-Noir",
+   "Crime"
+  ],
+  "rating": 4.12
+ },
+ {
+  "title": "Life Is Beautiful (La Vita è bella)",
+  "year": 1997,
+  "actors": [
+   "Roberto Benigni",
+   "Giustino Durano",
+   "Giorgio Cantarini",
+   "Nicoletta Braschi"
+  ],
+  "genres": [
+   "War",
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "Spirited Away (Sen to Chihiro no kamikakushi)",
+  "year": 2001,
+  "actors": [
+   "Takashi Naitô",
+   "Mari Natsuki",
+   "Miyu Irino",
+   "Rumi Hiiragi"
+  ],
+  "genres": [
+   "Fantasy",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 4.13
+ },
+ {
+  "title": "Jaws",
+  "year": 1975,
+  "actors": [
+   "Roy Scheider",
+   "Richard Dreyfuss",
+   "Lorraine Gary",
+   "Robert Shaw"
+  ],
+  "genres": [
+   "Horror",
+   "Action"
+  ],
+  "rating": 3.78
+ },
+ {
+  "title": "21 Jump Street",
+  "year": 2012,
+  "actors": [
+   "Jonah Hill",
+   "Dave Franco",
+   "Brie Larson",
+   "Channing Tatum"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 4.0
+ },
+ {
+  "title": "Spider-Man 2",
+  "year": 2004,
+  "actors": [
+   "Tobey Maguire",
+   "Alfred Molina",
+   "James Franco",
+   "Kirsten Dunst"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Rise of the Planet of the Apes",
+  "year": 2011,
+  "actors": [
+   "Andy Serkis",
+   "Richard Ridings",
+   "Terry Notary",
+   "Karin Konoval"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "Thor: The Dark World",
+  "year": 2013,
+  "actors": [
+   "Anthony Hopkins",
+   "Tom Hiddleston",
+   "Natalie Portman",
+   "Chris Hemsworth"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.18
+ },
+ {
+  "title": "Ocean's Eleven",
+  "year": 2001,
+  "actors": [
+   "George Clooney",
+   "Carol Florence",
+   "Paul L. Nolan",
+   "Cecelia Ann Birt"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Bourne Identity, The",
+  "year": 2002,
+  "actors": [
+   "Chris Cooper",
+   "Franka Potente",
+   "Matt Damon",
+   "Clive Owen"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Action"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Minority Report",
+  "year": 2002,
+  "actors": [
+   "Neal McDonough",
+   "Steve Harris",
+   "Max von Sydow",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.69
+ },
+ {
+  "title": "X2: X-Men United",
+  "year": 2003,
+  "actors": [
+   "Halle Berry",
+   "Ian McKellen",
+   "Hugh Jackman",
+   "Patrick Stewart"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.62
+ },
+ {
+  "title": "Blood Diamond",
+  "year": 2006,
+  "actors": [
+   "Leonardo DiCaprio",
+   "Jennifer Connelly",
+   "Kagiso Kuypers",
+   "Djimon Hounsou"
+  ],
+  "genres": [
+   "War",
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.04
+ },
+ {
+  "title": "Men in Black (a.k.a. MIB)",
+  "year": 1997,
+  "actors": [
+   "Tommy Lee Jones",
+   "Vincent D'Onofrio",
+   "Linda Fiorentino",
+   "Will Smith"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.66
+ },
+ {
+  "title": "Shaun of the Dead",
+  "year": 2004,
+  "actors": [
+   "Lucy Davis",
+   "Nick Frost",
+   "Kate Ashfield",
+   "Simon Pegg"
+  ],
+  "genres": [
+   "Horror",
+   "Comedy"
+  ],
+  "rating": 3.87
+ },
+ {
+  "title": "The Martian",
+  "year": 2015,
+  "actors": [
+   "Matt Damon",
+   "Jeff Daniels",
+   "Kristen Wiig",
+   "Jessica Chastain"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 4.1
+ },
+ {
+  "title": "Notebook, The",
+  "year": 2004,
+  "actors": [
+   "James Garner",
+   "Starletta DuPois",
+   "Gena Rowlands",
+   "Rachel McAdams"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.39
+ },
+ {
+  "title": "Star Trek Into Darkness",
+  "year": 2013,
+  "actors": [
+   "Chris Pine",
+   "Zoe Saldana",
+   "Zachary Quinto",
+   "Karl Urban"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.78
+ },
+ {
+  "title": "Jurassic World",
+  "year": 2015,
+  "actors": [
+   "Bryce Dallas Howard",
+   "Vincent D'Onofrio",
+   "Irrfan Khan",
+   "Chris Pratt"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.44
+ },
+ {
+  "title": "Cast Away",
+  "year": 2000,
+  "actors": [
+   "David Allen Brooks",
+   "Leonid Citer",
+   "Lari White",
+   "Paul Sanchez"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.47
+ },
+ {
+  "title": "Rain Man",
+  "year": 1988,
+  "actors": [
+   "Tom Cruise",
+   "Dustin Hoffman",
+   "Gerald R. Molen",
+   "Valeria Golino"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.97
+ },
+ {
+  "title": "Casablanca",
+  "year": 1942,
+  "actors": [
+   "Humphrey Bogart",
+   "Claude Rains",
+   "Paul Henreid",
+   "Ingrid Bergman"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 4.24
+ },
+ {
+  "title": "Oblivion",
+  "year": 2013,
+  "actors": [
+   "Andrea Riseborough",
+   "Olga Kurylenko",
+   "Morgan Freeman",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.2
+ },
+ {
+  "title": "Zombieland",
+  "year": 2009,
+  "actors": [
+   "Jesse Eisenberg",
+   "Abigail Breslin",
+   "Emma Stone",
+   "Woody Harrelson"
+  ],
+  "genres": [
+   "Horror",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.64
+ },
+ {
+  "title": "I, Robot",
+  "year": 2004,
+  "actors": [
+   "Will Smith",
+   "James Cromwell",
+   "Alan Tudyk",
+   "Bridget Moynahan"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.34
+ },
+ {
+  "title": "Harry Potter and the Goblet of Fire",
+  "year": 2005,
+  "actors": [
+   "Timothy Spall",
+   "Daniel Radcliffe",
+   "David Tennant",
+   "Eric Sykes"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Harry Potter and the Chamber of Secrets",
+  "year": 2002,
+  "actors": [
+   "Richard Griffiths",
+   "Emma Watson",
+   "Rupert Grint",
+   "Daniel Radcliffe"
+  ],
+  "genres": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 3.66
+ },
+ {
+  "title": "Watchmen",
+  "year": 2009,
+  "actors": [
+   "Malin Akerman",
+   "Jackie Earle Haley",
+   "Matthew Goode",
+   "Billy Crudup"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.65
+ },
+ {
+  "title": "Toy Story 2",
+  "year": 1999,
+  "actors": [
+   "Tim Allen",
+   "Kelsey Grammer",
+   "Joan Cusack",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.84
+ },
+ {
+  "title": "Birdman: Or (The Unexpected Virtue of Ignorance)",
+  "year": 2014,
+  "actors": [
+   "Jamahl Garrison-Lowe",
+   "Kenny Chin",
+   "Emma Stone",
+   "Michael Keaton"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.8
+ },
+ {
+  "title": "Troy",
+  "year": 2004,
+  "actors": [
+   "Julian Glover",
+   "Adoni Maropis",
+   "Nathan Jones",
+   "Brian Cox"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.19
+ },
+ {
+  "title": "Monty Python and the Holy Grail",
+  "year": 1975,
+  "actors": [
+   "Terry Gilliam",
+   "Eric Idle",
+   "John Cleese",
+   "Graham Chapman"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 4.22
+ },
+ {
+  "title": "Despicable Me",
+  "year": 2010,
+  "actors": [
+   "Steve Carell",
+   "Julie Andrews",
+   "Russell Brand",
+   "Jason Segel"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy",
+   "Children",
+   "Animation"
+  ],
+  "rating": 3.72
+ },
+ {
+  "title": "Pacific Rim",
+  "year": 2013,
+  "actors": [
+   "Rinko Kikuchi",
+   "Idris Elba",
+   "Diego Klattenhoff",
+   "Charlie Hunnam"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.13
+ },
+ {
+  "title": "Spider-Man 3",
+  "year": 2007,
+  "actors": [
+   "Tobey Maguire",
+   "Thomas Haden Church",
+   "James Franco",
+   "Kirsten Dunst"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.72
+ },
+ {
+  "title": "Harry Potter and the Prisoner of Azkaban",
+  "year": 2004,
+  "actors": [
+   "Fiona Shaw",
+   "Pam Ferris",
+   "Richard Griffiths",
+   "Daniel Radcliffe"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 3.76
+ },
+ {
+  "title": "X-Men: The Last Stand",
+  "year": 2006,
+  "actors": [
+   "Patrick Stewart",
+   "Ian McKellen",
+   "Halle Berry",
+   "Hugh Jackman"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.32
+ },
+ {
+  "title": "Crazy, Stupid, Love.",
+  "year": 2011,
+  "actors": [
+   "Ryan Gosling",
+   "Steve Carell",
+   "Emma Stone",
+   "Julianne Moore"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.68
+ },
+ {
+  "title": "Source Code",
+  "year": 2011,
+  "actors": [
+   "Jeffrey Wright",
+   "Vera Farmiga",
+   "Michelle Monaghan",
+   "Jake Gyllenhaal"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Drama",
+   "Action"
+  ],
+  "rating": 4.02
+ },
+ {
+  "title": "Hangover Part II, The",
+  "year": 2011,
+  "actors": [
+   "Bradley Cooper",
+   "Justin Bartha",
+   "Zach Galifianakis",
+   "Ed Helms"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 2.5
+ },
+ {
+  "title": "(500) Days of Summer",
+  "year": 2009,
+  "actors": [
+   "Chloë Grace Moretz",
+   "Geoffrey Arend",
+   "Zooey Deschanel",
+   "Joseph Gordon-Levitt"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.76
+ },
+ {
+  "title": "Kingsman: The Secret Service",
+  "year": 2014,
+  "actors": [
+   "Jonno Davies",
+   "Mark Strong",
+   "Adrian Quinton",
+   "Colin Firth"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.65
+ },
+ {
+  "title": "Whiplash",
+  "year": 2014,
+  "actors": [
+   "Melissa Benoist",
+   "Paul Reiser",
+   "J.K. Simmons",
+   "Miles Teller"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.87
+ },
+ {
+  "title": "There Will Be Blood",
+  "year": 2007,
+  "actors": [
+   "Dillon Freasier",
+   "Paul Dano",
+   "Martin Stringer",
+   "Daniel Day-Lewis"
+  ],
+  "genres": [
+   "Western",
+   "Drama"
+  ],
+  "rating": 4.15
+ },
+ {
+  "title": "Prisoners",
+  "year": 2013,
+  "actors": [
+   "Maria Bello",
+   "Viola Davis",
+   "Jake Gyllenhaal",
+   "Hugh Jackman"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 3.4
+ },
+ {
+  "title": "Pirates of the Caribbean: On Stranger Tides",
+  "year": 2011,
+  "actors": [
+   "Geoffrey Rush",
+   "Penélope Cruz",
+   "Ian McShane",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.65
+ },
+ {
+  "title": "Rocky",
+  "year": 1976,
+  "actors": [
+   "Sylvester Stallone",
+   "Carl Weathers",
+   "Burt Young",
+   "Talia Shire"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "Crash",
+  "year": 2004,
+  "actors": [
+   "Don Cheadle",
+   "Sandra Bullock",
+   "Dato Bakhtadze",
+   "Karina Arroyave"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.0
+ },
+ {
+  "title": "Matrix Revolutions, The",
+  "year": 2003,
+  "actors": [
+   "Mary Alice",
+   "Keanu Reeves",
+   "Kate Beahan",
+   "Helmut Bakaitis"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.04
+ },
+ {
+  "title": "Mission: Impossible - Ghost Protocol",
+  "year": 2011,
+  "actors": [
+   "Simon Pegg",
+   "Jeremy Renner",
+   "Paula Patton",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.72
+ },
+ {
+  "title": "Children of Men",
+  "year": 2006,
+  "actors": [
+   "Clive Owen",
+   "Michael Caine",
+   "Mishal Husain",
+   "Juan Gabriel Yacuzzi"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Great Gatsby, The",
+  "year": 2013,
+  "actors": [
+   "Leonardo DiCaprio",
+   "Steve Bisley",
+   "Amitabh Bachchan",
+   "Lisa Adam"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 2.88
+ },
+ {
+  "title": "American Hustle",
+  "year": 2013,
+  "actors": [
+   "Jeremy Renner",
+   "Amy Adams",
+   "Bradley Cooper",
+   "Christian Bale"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.38
+ },
+ {
+  "title": "Edward Scissorhands",
+  "year": 1990,
+  "actors": [
+   "Winona Ryder",
+   "Anthony Michael Hall",
+   "Dianne Wiest",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 3.85
+ },
+ {
+  "title": "Little Miss Sunshine",
+  "year": 2006,
+  "actors": [
+   "Abigail Breslin",
+   "Paul Dano",
+   "Alan Arkin",
+   "Greg Kinnear"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 3.91
+ },
+ {
+  "title": "The Butterfly Effect",
+  "year": 2004,
+  "actors": [
+   "Elden Henson",
+   "Amy Smart",
+   "Melora Walters",
+   "Ashton Kutcher"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama"
+  ],
+  "rating": 3.47
+ },
+ {
+  "title": "Big Fish",
+  "year": 2003,
+  "actors": [
+   "Albert Finney",
+   "Ewan McGregor",
+   "Jessica Lange",
+   "Billy Crudup"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 3.83
+ },
+ {
+  "title": "American Psycho",
+  "year": 2000,
+  "actors": [
+   "Bill Sage",
+   "Josh Lucas",
+   "Justin Theroux",
+   "Christian Bale"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Horror",
+   "Crime"
+  ],
+  "rating": 3.25
+ },
+ {
+  "title": "Horrible Bosses",
+  "year": 2011,
+  "actors": [
+   "Jason Bateman",
+   "Steve Wiebe",
+   "Charlie Day",
+   "Kevin Spacey"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 2.91
+ },
+ {
+  "title": "Harry Potter and the Order of the Phoenix",
+  "year": 2007,
+  "actors": [
+   "Richard Macklin",
+   "Jason Boyd",
+   "Harry Melling",
+   "Daniel Radcliffe"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 3.75
+ },
+ {
+  "title": "Old Boy",
+  "year": 2003,
+  "actors": [
+   "Min-sik Choi",
+   "Kim Byung-ok",
+   "Kang Hye-jung",
+   "Yoo Ji-tae"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "Hot Fuzz",
+  "year": 2007,
+  "actors": [
+   "Robert Popper",
+   "Bill Nighy",
+   "Martin Freeman",
+   "Simon Pegg"
+  ],
+  "genres": [
+   "Mystery",
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.76
+ },
+ {
+  "title": "X-Men Origins: Wolverine",
+  "year": 2009,
+  "actors": [
+   "Hugh Jackman",
+   "Will.i.am",
+   "Danny Huston",
+   "Liev Schreiber"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 2.91
+ },
+ {
+  "title": "Twilight",
+  "year": 2008,
+  "actors": [
+   "Kristen Stewart",
+   "Billy Burke",
+   "Matt Bushell",
+   "Sarah Clarke"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 2.54
+ },
+ {
+  "title": "Mr. & Mrs. Smith",
+  "year": 2005,
+  "actors": [
+   "Brad Pitt",
+   "Adam Brody",
+   "Vince Vaughn",
+   "Angelina Jolie"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.1
+ },
+ {
+  "title": "Perks of Being a Wallflower, The",
+  "year": 2012,
+  "actors": [
+   "Patrick de Ledebur",
+   "Kate Walsh",
+   "Dylan McDermott",
+   "Logan Lerman"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.93
+ },
+ {
+  "title": "Her",
+  "year": 2013,
+  "actors": [
+   "Joaquin Phoenix",
+   "Gabe Gomez",
+   "Lisa Renee Pitts",
+   "Lynn Adrianna Freedman"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Romance",
+   "Drama"
+  ],
+  "rating": 4.08
+ },
+ {
+  "title": "Fifth Element, The",
+  "year": 1997,
+  "actors": [
+   "Milla Jovovich",
+   "Gary Oldman",
+   "Bruce Willis",
+   "Ian Holm"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.68
+ },
+ {
+  "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+  "year": 1964,
+  "actors": [
+   "Sterling Hayden",
+   "Peter Sellers",
+   "Keenan Wynn",
+   "George C. Scott"
+  ],
+  "genres": [
+   "War",
+   "Comedy"
+  ],
+  "rating": 4.21
+ },
+ {
+  "title": "The Hobbit: The Battle of the Five Armies",
+  "year": 2014,
+  "actors": [
+   "Ian McKellen",
+   "Ken Stott",
+   "Richard Armitage",
+   "Martin Freeman"
+  ],
+  "genres": [
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 3.1
+ },
+ {
+  "title": "Bourne Supremacy, The",
+  "year": 2004,
+  "actors": [
+   "Franka Potente",
+   "Matt Damon",
+   "Julia Stiles",
+   "Brian Cox"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "Live Free or Die Hard",
+  "year": 2007,
+  "actors": [
+   "Bruce Willis",
+   "Maggie Q",
+   "Justin Long",
+   "Timothy Olyphant"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "Mystic River",
+  "year": 2003,
+  "actors": [
+   "Laurence Fishburne",
+   "Sean Penn",
+   "Kevin Bacon",
+   "Tim Robbins"
+  ],
+  "genres": [
+   "Mystery",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.62
+ },
+ {
+  "title": "Hancock",
+  "year": 2008,
+  "actors": [
+   "Will Smith",
+   "Jae Head",
+   "Jason Bateman",
+   "Charlize Theron"
+  ],
+  "genres": [
+   "Fantasy",
+   "Crime",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.89
+ },
+ {
+  "title": "Sherlock Holmes: A Game of Shadows",
+  "year": 2011,
+  "actors": [
+   "Robert Downey Jr.",
+   "Rachel McAdams",
+   "Noomi Rapace",
+   "Jude Law"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Crime",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.77
+ },
+ {
+  "title": "Pursuit of Happyness, The",
+  "year": 2006,
+  "actors": [
+   "Will Smith",
+   "Brian Howe",
+   "Thandie Newton",
+   "Jaden Smith"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "Back to the Future Part II",
+  "year": 1989,
+  "actors": [
+   "Thomas F. Wilson",
+   "Lea Thompson",
+   "Christopher Lloyd",
+   "Michael J. Fox"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 3.48
+ },
+ {
+  "title": "War of the Worlds",
+  "year": 2005,
+  "actors": [
+   "Justin Chatwin",
+   "Miranda Otto",
+   "Dakota Fanning",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.85
+ },
+ {
+  "title": "Indiana Jones and the Kingdom of the Crystal Skull",
+  "year": 2008,
+  "actors": [
+   "Shia LaBeouf",
+   "Karen Allen",
+   "Cate Blanchett",
+   "Harrison Ford"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.56
+ },
+ {
+  "title": "Elysium",
+  "year": 2013,
+  "actors": [
+   "Sharlto Copley",
+   "Alice Braga",
+   "Jodie Foster",
+   "Matt Damon"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Drama",
+   "Action"
+  ],
+  "rating": 2.89
+ },
+ {
+  "title": "Day After Tomorrow, The",
+  "year": 2004,
+  "actors": [
+   "Dennis Quaid",
+   "Jake Gyllenhaal",
+   "Dash Mihok",
+   "Emmy Rossum"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.06
+ },
+ {
+  "title": "Divergent",
+  "year": 2014,
+  "actors": [
+   "Ashley Judd",
+   "Shailene Woodley",
+   "Jai Courtney",
+   "Theo James"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Romance",
+   "Adventure"
+  ],
+  "rating": 2.73
+ },
+ {
+  "title": "Casino",
+  "year": 1995,
+  "actors": [
+   "James Woods",
+   "Joe Pesci",
+   "Sharon Stone",
+   "Robert De Niro"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Girl with the Dragon Tattoo, The",
+  "year": 2011,
+  "actors": [
+   "Stellan Skarsgård",
+   "Christopher Plummer",
+   "Rooney Mara",
+   "Daniel Craig"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 3.81
+ },
+ {
+  "title": "Hurt Locker, The",
+  "year": 2008,
+  "actors": [
+   "Jeremy Renner",
+   "Guy Pearce",
+   "Brian Geraghty",
+   "Anthony Mackie"
+  ],
+  "genres": [
+   "War",
+   "Thriller",
+   "Drama",
+   "Action"
+  ],
+  "rating": 4.13
+ },
+ {
+  "title": "Quantum of Solace",
+  "year": 2008,
+  "actors": [
+   "Mathieu Amalric",
+   "Daniel Craig",
+   "Judi Dench",
+   "Olga Kurylenko"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.15
+ },
+ {
+  "title": "American Gangster",
+  "year": 2007,
+  "actors": [
+   "Chiwetel Ejiofor",
+   "Denzel Washington",
+   "Josh Brolin",
+   "Russell Crowe"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.45
+ },
+ {
+  "title": "Warrior",
+  "year": 2011,
+  "actors": [
+   "Nick Nolte",
+   "Joel Edgerton",
+   "Jennifer Morrison",
+   "Tom Hardy"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.9
+ },
+ {
+  "title": "Indiana Jones and the Temple of Doom",
+  "year": 1984,
+  "actors": [
+   "Harrison Ford",
+   "Amrish Puri",
+   "Jonathan Ke Quan",
+   "Kate Capshaw"
+  ],
+  "genres": [
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.77
+ },
+ {
+  "title": "Transformers: Dark of the Moon",
+  "year": 2011,
+  "actors": [
+   "Shia LaBeouf",
+   "John Turturro",
+   "Josh Duhamel",
+   "Rosie Huntington-Whiteley"
+  ],
+  "genres": [
+   "IMAX",
+   "War",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.72
+ },
+ {
+  "title": "Ice Age",
+  "year": 2002,
+  "actors": [
+   "Goran Visnjic",
+   "Denis Leary",
+   "John Leguizamo",
+   "Ray Romano"
+  ],
+  "genres": [
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.4
+ },
+ {
+  "title": "Harry Potter and the Deathly Hallows: Part 1",
+  "year": 2010,
+  "actors": [
+   "Harry Melling",
+   "Richard Griffiths",
+   "Emma Watson",
+   "Bill Nighy"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "Transformers: Revenge of the Fallen",
+  "year": 2009,
+  "actors": [
+   "Tyrese Gibson",
+   "Josh Duhamel",
+   "Megan Fox",
+   "Shia LaBeouf"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.63
+ },
+ {
+  "title": "Incredible Hulk, The",
+  "year": 2008,
+  "actors": [
+   "William Hurt",
+   "Tim Roth",
+   "Liv Tyler",
+   "Edward Norton"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.18
+ },
+ {
+  "title": "Lucy",
+  "year": 2014,
+  "actors": [
+   "Scarlett Johansson",
+   "Amr Waked",
+   "Min-sik Choi",
+   "Morgan Freeman"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 2.29
+ },
+ {
+  "title": "Armageddon",
+  "year": 1998,
+  "actors": [
+   "Bruce Willis",
+   "Liv Tyler",
+   "Ben Affleck",
+   "Billy Bob Thornton"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Romance",
+   "Action"
+  ],
+  "rating": 3.04
+ },
+ {
+  "title": "Lost in Translation",
+  "year": 2003,
+  "actors": [
+   "Bill Murray",
+   "Scarlett Johansson",
+   "Kazuyoshi Minamimagoe",
+   "Akiko Takeshita"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.82
+ },
+ {
+  "title": "Dallas Buyers Club",
+  "year": 2013,
+  "actors": [
+   "Jared Leto",
+   "Matthew McConaughey",
+   "Denis O'Hare",
+   "Jennifer Garner"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Captain Phillips",
+  "year": 2013,
+  "actors": [
+   "Barkhad Abdirahman",
+   "Barkhad Abdi",
+   "Catherine Keener",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 4.2
+ },
+ {
+  "title": "Love Actually",
+  "year": 2003,
+  "actors": [
+   "Colin Firth",
+   "Bill Nighy",
+   "Rory MacGregor",
+   "Gregor Fisher"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.58
+ },
+ {
+  "title": "Wolverine, The",
+  "year": 2013,
+  "actors": [
+   "Hiroyuki Sanada",
+   "Rila Fukushima",
+   "Tao Okamoto",
+   "Hugh Jackman"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.0
+ },
+ {
+  "title": "Mummy, The",
+  "year": 1999,
+  "actors": [
+   "Brendan Fraser",
+   "Arnold Vosloo",
+   "John Hannah",
+   "Rachel Weisz"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Fantasy",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.28
+ },
+ {
+  "title": "Last Samurai, The",
+  "year": 2003,
+  "actors": [
+   "Tom Cruise",
+   "Ken Watanabe",
+   "Chad Lindberg",
+   "William Atherton"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.64
+ },
+ {
+  "title": "American Pie",
+  "year": 1999,
+  "actors": [
+   "Thomas Ian Nicholas",
+   "Alyson Hannigan",
+   "Chris Klein",
+   "Jason Biggs"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.3
+ },
+ {
+  "title": "King Kong",
+  "year": 2005,
+  "actors": [
+   "Naomi Watts",
+   "Thomas Kretschmann",
+   "Adrien Brody",
+   "Jack Black"
+  ],
+  "genres": [
+   "Thriller",
+   "Fantasy",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.28
+ },
+ {
+  "title": "Harry Potter and the Half-Blood Prince",
+  "year": 2009,
+  "actors": [
+   "Elarica Johnson",
+   "Dave Legeno",
+   "Michael Gambon",
+   "Daniel Radcliffe"
+  ],
+  "genres": [
+   "IMAX",
+   "Romance",
+   "Mystery",
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 4.07
+ },
+ {
+  "title": "Charlie and the Chocolate Factory",
+  "year": 2005,
+  "actors": [
+   "Helena Bonham Carter",
+   "David Kelly",
+   "Freddie Highmore",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Adventure"
+  ],
+  "rating": 3.18
+ },
+ {
+  "title": "American Sniper",
+  "year": 2014,
+  "actors": [
+   "Bradley Cooper",
+   "Ben Reed",
+   "Cole Konis",
+   "Kyle Gallner"
+  ],
+  "genres": [
+   "War",
+   "Action"
+  ],
+  "rating": 2.78
+ },
+ {
+  "title": "Help, The",
+  "year": 2011,
+  "actors": [
+   "Emma Stone",
+   "Bryce Dallas Howard",
+   "Octavia Spencer",
+   "Viola Davis"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 4.0
+ },
+ {
+  "title": "The Amazing Spider-Man 2",
+  "year": 2014,
+  "actors": [
+   "Dane DeHaan",
+   "Jamie Foxx",
+   "Emma Stone",
+   "Andrew Garfield"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 2.5
+ },
+ {
+  "title": "40-Year-Old Virgin, The",
+  "year": 2005,
+  "actors": [
+   "Steve Carell",
+   "Romany Malco",
+   "Paul Rudd",
+   "Catherine Keener"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.65
+ },
+ {
+  "title": "Da Vinci Code, The",
+  "year": 2006,
+  "actors": [
+   "Audrey Tautou",
+   "Jean Reno",
+   "Ian McKellen",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 2.99
+ },
+ {
+  "title": "Gangs of New York",
+  "year": 2002,
+  "actors": [
+   "Daniel Day-Lewis",
+   "Leonardo DiCaprio",
+   "Cameron Diaz",
+   "Jim Broadbent"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.67
+ },
+ {
+  "title": "We're the Millers",
+  "year": 2013,
+  "actors": [
+   "Emma Roberts",
+   "Jennifer Aniston",
+   "Will Poulter",
+   "Jason Sudeikis"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 3.0
+ },
+ {
+  "title": "Rear Window",
+  "year": 1954,
+  "actors": [
+   "James Stewart",
+   "Thelma Ritter",
+   "Wendell Corey",
+   "Grace Kelly"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery"
+  ],
+  "rating": 4.32
+ },
+ {
+  "title": "Dawn of the Planet of the Apes",
+  "year": 2014,
+  "actors": [
+   "Andy Serkis",
+   "Gary Oldman",
+   "Keri Russell",
+   "Jason Clarke"
+  ],
+  "genres": [
+   "Sci-Fi"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "Shrek 2",
+  "year": 2004,
+  "actors": [
+   "Cameron Diaz",
+   "Julie Andrews",
+   "Eddie Murphy",
+   "Mike Myers"
+  ],
+  "genres": [
+   "Romance",
+   "Musical",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.57
+ },
+ {
+  "title": "Home Alone",
+  "year": 1990,
+  "actors": [
+   "Macaulay Culkin",
+   "John Heard",
+   "Daniel Stern",
+   "Joe Pesci"
+  ],
+  "genres": [
+   "Comedy",
+   "Children"
+  ],
+  "rating": 3.11
+ },
+ {
+  "title": "Tropic Thunder",
+  "year": 2008,
+  "actors": [
+   "Jack Black",
+   "Anthony Ruivivar",
+   "Robert Downey Jr.",
+   "Jeff Kahn"
+  ],
+  "genres": [
+   "War",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.42
+ },
+ {
+  "title": "This Is the End",
+  "year": 2013,
+  "actors": [
+   "Seth Rogen",
+   "James Franco",
+   "Jay Baruchel",
+   "Jonah Hill"
+  ],
+  "genres": [
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "In Bruges",
+  "year": 2008,
+  "actors": [
+   "Mark Donovan",
+   "Olivier Bonjour",
+   "Rudy Blomme",
+   "Elizabeth Berrington"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Training Day",
+  "year": 2001,
+  "actors": [
+   "Tom Berenger",
+   "Denzel Washington",
+   "Ethan Hawke",
+   "Scott Glenn"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.31
+ },
+ {
+  "title": "Terminator 3: Rise of the Machines",
+  "year": 2003,
+  "actors": [
+   "Arnold Schwarzenegger",
+   "Kristanna Loken",
+   "Claire Danes",
+   "Nick Stahl"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.0
+ },
+ {
+  "title": "Rush",
+  "year": 2013,
+  "actors": [
+   "Daniel Brühl",
+   "Alexandra Maria Lara",
+   "Olivia Wilde",
+   "Chris Hemsworth"
+  ],
+  "genres": [
+   "Drama",
+   "Action"
+  ],
+  "rating": 4.36
+ },
+ {
+  "title": "Beauty and the Beast",
+  "year": 1991,
+  "actors": [
+   "Angela Lansbury",
+   "Rex Everhart",
+   "Jesse Corti",
+   "Robby Benson"
+  ],
+  "genres": [
+   "IMAX",
+   "Romance",
+   "Musical",
+   "Fantasy",
+   "Children",
+   "Animation"
+  ],
+  "rating": 3.75
+ },
+ {
+  "title": "Terminal, The",
+  "year": 2004,
+  "actors": [
+   "Chi McBride",
+   "Stanley Tucci",
+   "Catherine Zeta-Jones",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.36
+ },
+ {
+  "title": "Maze Runner, The",
+  "year": 2014,
+  "actors": [
+   "Dylan O'Brien",
+   "Blake Cooper",
+   "Ki Hong Lee",
+   "Aml Ameen"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Mystery",
+   "Action"
+  ],
+  "rating": 2.86
+ },
+ {
+  "title": "In Time",
+  "year": 2011,
+  "actors": [
+   "Johnny Galecki",
+   "Shyloh Oostwald",
+   "Olivia Wilde",
+   "Justin Timberlake"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Crime"
+  ],
+  "rating": 3.39
+ },
+ {
+  "title": "Alice in Wonderland",
+  "year": 2010,
+  "actors": [
+   "Helena Bonham Carter",
+   "Anne Hathaway",
+   "Mia Wasikowska",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Adventure"
+  ],
+  "rating": 3.12
+ },
+ {
+  "title": "Wanted",
+  "year": 2008,
+  "actors": [
+   "Angelina Jolie",
+   "Morgan Freeman",
+   "James McAvoy",
+   "Terence Stamp"
+  ],
+  "genres": [
+   "Thriller",
+   "Action"
+  ],
+  "rating": 2.72
+ },
+ {
+  "title": "Knocked Up",
+  "year": 2007,
+  "actors": [
+   "Leslie Mann",
+   "Paul Rudd",
+   "Katherine Heigl",
+   "Seth Rogen"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.4
+ },
+ {
+  "title": "Godzilla",
+  "year": 2014,
+  "actors": [
+   "Aaron Taylor-Johnson",
+   "Bryan Cranston",
+   "Ken Watanabe",
+   "CJ Adams"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.93
+ },
+ {
+  "title": "Die Hard: With a Vengeance",
+  "year": 1995,
+  "actors": [
+   "Bruce Willis",
+   "Graham Greene",
+   "Samuel L. Jackson",
+   "Jeremy Irons"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.44
+ },
+ {
+  "title": "Mission: Impossible",
+  "year": 1996,
+  "actors": [
+   "Henry Czerny",
+   "Emmanuelle Béart",
+   "Jon Voight",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.53
+ },
+ {
+  "title": "Fast & Furious 6 (Fast and the Furious 6, The)",
+  "year": 2013,
+  "actors": [
+   "Vin Diesel",
+   "Jordana Brewster",
+   "Dwayne Johnson",
+   "Paul Walker"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.25
+ },
+ {
+  "title": "Kung Fu Panda",
+  "year": 2008,
+  "actors": [
+   "Jack Black",
+   "Ian McShane",
+   "Angelina Jolie",
+   "Dustin Hoffman"
+  ],
+  "genres": [
+   "IMAX",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Action"
+  ],
+  "rating": 3.8
+ },
+ {
+  "title": "Midnight in Paris",
+  "year": 2011,
+  "actors": [
+   "Owen Wilson",
+   "Mimi Kennedy",
+   "Kurt Fuller",
+   "Rachel McAdams"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Comedy"
+  ],
+  "rating": 3.93
+ },
+ {
+  "title": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
+  "year": 2006,
+  "actors": [
+   "Pamela Anderson",
+   "Luenell",
+   "Ken Davitian",
+   "Sacha Baron Cohen"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.27
+ },
+ {
+  "title": "Saw",
+  "year": 2004,
+  "actors": [
+   "Cary Elwes",
+   "Leigh Whannell",
+   "Danny Glover",
+   "Ken Leung"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Horror"
+  ],
+  "rating": 3.27
+ },
+ {
+  "title": "Collateral",
+  "year": 2004,
+  "actors": [
+   "Mark Ruffalo",
+   "Jada Pinkett Smith",
+   "Jamie Foxx",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.71
+ },
+ {
+  "title": "28 Days Later",
+  "year": 2002,
+  "actors": [
+   "David Schneider",
+   "Jukka Hiltunen",
+   "Bindu De Stoppani",
+   "Alex Palmer"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Horror",
+   "Action"
+  ],
+  "rating": 3.81
+ },
+ {
+  "title": "Zodiac",
+  "year": 2007,
+  "actors": [
+   "Robert Downey Jr.",
+   "Anthony Edwards",
+   "Mark Ruffalo",
+   "Jake Gyllenhaal"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.93
+ },
+ {
+  "title": "Inside Out",
+  "year": 2015,
+  "actors": [
+   "Amy Poehler",
+   "Bill Hader",
+   "Richard Kind",
+   "Phyllis Smith"
+  ],
+  "genres": [
+   "Fantasy",
+   "Drama",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 4.04
+ },
+ {
+  "title": "Citizen Kane",
+  "year": 1941,
+  "actors": [
+   "Ruth Warrick",
+   "Agnes Moorehead",
+   "Dorothy Comingore",
+   "Joseph Cotten"
+  ],
+  "genres": [
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 4.2
+ },
+ {
+  "title": "Bruce Almighty",
+  "year": 2003,
+  "actors": [
+   "Philip Baker Hall",
+   "Jim Carrey",
+   "Jennifer Aniston",
+   "Morgan Freeman"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.1
+ },
+ {
+  "title": "Fury",
+  "year": 2014,
+  "actors": [
+   "Brad Pitt",
+   "Michael Peña",
+   "Logan Lerman",
+   "Shia LaBeouf"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.75
+ },
+ {
+  "title": "The Revenant",
+  "year": 2015,
+  "actors": [
+   "Domhnall Gleeson",
+   "Will Poulter",
+   "Tom Hardy",
+   "Leonardo DiCaprio"
+  ],
+  "genres": [
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Illusionist, The",
+  "year": 2006,
+  "actors": [
+   "Rufus Sewell",
+   "Jessica Biel",
+   "Paul Giamatti",
+   "Edward Norton"
+  ],
+  "genres": [
+   "Romance",
+   "Mystery",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 3.73
+ },
+ {
+  "title": "Princess Bride, The",
+  "year": 1987,
+  "actors": [
+   "Cary Elwes",
+   "Chris Sarandon",
+   "Christopher Guest",
+   "Mandy Patinkin"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.21
+ },
+ {
+  "title": "Black Hawk Down",
+  "year": 2001,
+  "actors": [
+   "Josh Hartnett",
+   "Eric Bana",
+   "Tom Sizemore",
+   "Ewan McGregor"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.72
+ },
+ {
+  "title": "Platoon",
+  "year": 1986,
+  "actors": [
+   "Forest Whitaker",
+   "Willem Dafoe",
+   "Keith David",
+   "Tom Berenger"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 3.93
+ },
+ {
+  "title": "Dumb & Dumber (Dumb and Dumber)",
+  "year": 1994,
+  "actors": [
+   "Mike Starr",
+   "Jim Carrey",
+   "Lauren Holly",
+   "Jeff Daniels"
+  ],
+  "genres": [
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 3.11
+ },
+ {
+  "title": "Predator",
+  "year": 1987,
+  "actors": [
+   "Arnold Schwarzenegger",
+   "Bill Duke",
+   "Elpidia Carrillo",
+   "Carl Weathers"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.57
+ },
+ {
+  "title": "The Hunger Games: Mockingjay - Part 1",
+  "year": 2014,
+  "actors": [
+   "Jennifer Lawrence",
+   "Woody Harrelson",
+   "Liam Hemsworth",
+   "Josh Hutcherson"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure"
+  ],
+  "rating": 2.9
+ },
+ {
+  "title": "Wizard of Oz, The",
+  "year": 1939,
+  "actors": [
+   "Bert Lahr",
+   "Ray Bolger",
+   "Frank Morgan",
+   "Judy Garland"
+  ],
+  "genres": [
+   "Musical",
+   "Fantasy",
+   "Children",
+   "Adventure"
+  ],
+  "rating": 3.96
+ },
+ {
+  "title": "Tangled",
+  "year": 2010,
+  "actors": [
+   "Mandy Moore",
+   "Ron Perlman",
+   "Donna Murphy",
+   "Zachary Levi"
+  ],
+  "genres": [
+   "IMAX",
+   "Romance",
+   "Musical",
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Animation"
+  ],
+  "rating": 3.67
+ },
+ {
+  "title": "Super 8",
+  "year": 2011,
+  "actors": [
+   "Ryan Lee",
+   "Joel McKinnon Miller",
+   "Jessica Tuck",
+   "Joel Courtney"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Mystery"
+  ],
+  "rating": 3.38
+ },
+ {
+  "title": "Italian Job, The",
+  "year": 2003,
+  "actors": [
+   "Donald Sutherland",
+   "Jason Statham",
+   "Charlize Theron",
+   "Mark Wahlberg"
+  ],
+  "genres": [
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.53
+ },
+ {
+  "title": "Terminator Salvation",
+  "year": 2009,
+  "actors": [
+   "Helena Bonham Carter",
+   "Moon Bloodgood",
+   "Sam Worthington",
+   "Christian Bale"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.38
+ },
+ {
+  "title": "Cloverfield",
+  "year": 2008,
+  "actors": [
+   "Michael Stahl-David",
+   "T.J. Miller",
+   "Jessica Lucas",
+   "Lizzy Caplan"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Action"
+  ],
+  "rating": 3.21
+ },
+ {
+  "title": "Cloud Atlas",
+  "year": 2012,
+  "actors": [
+   "Hugo Weaving",
+   "Jim Broadbent",
+   "Halle Berry",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Drama"
+  ],
+  "rating": 3.43
+ },
+ {
+  "title": "Face/Off",
+  "year": 1997,
+  "actors": [
+   "Nicolas Cage",
+   "Alessandro Nivola",
+   "Joan Allen",
+   "John Travolta"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.45
+ },
+ {
+  "title": "Chronicles of Narnia: The Lion, the Witch and the Wardrobe, The",
+  "year": 2005,
+  "actors": [
+   "Anna Popplewell",
+   "William Moseley",
+   "Skandar Keynes",
+   "Georgie Henley"
+  ],
+  "genres": [
+   "Fantasy",
+   "Children",
+   "Adventure"
+  ],
+  "rating": 3.46
+ },
+ {
+  "title": "Ocean's Twelve",
+  "year": 2004,
+  "actors": [
+   "Brad Pitt",
+   "Ed Kross",
+   "George Clooney",
+   "Catherine Zeta-Jones"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 2.91
+ },
+ {
+  "title": "Exorcist, The",
+  "year": 1973,
+  "actors": [
+   "Ellen Burstyn",
+   "Kitty Winn",
+   "Lee J. Cobb",
+   "Max von Sydow"
+  ],
+  "genres": [
+   "Mystery",
+   "Horror"
+  ],
+  "rating": 3.73
+ },
+ {
+  "title": "Moneyball",
+  "year": 2011,
+  "actors": [
+   "Brad Pitt",
+   "Robin Wright",
+   "Philip Seymour Hoffman",
+   "Jonah Hill"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.78
+ },
+ {
+  "title": "Fast Five (Fast and the Furious 5, The)",
+  "year": 2011,
+  "actors": [
+   "Vin Diesel",
+   "Paul Walker",
+   "Jordana Brewster",
+   "Tyrese Gibson"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 2.5
+ },
+ {
+  "title": "Devil Wears Prada, The",
+  "year": 2006,
+  "actors": [
+   "Meryl Streep",
+   "Stanley Tucci",
+   "Emily Blunt",
+   "Anne Hathaway"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.14
+ },
+ {
+  "title": "Despicable Me 2",
+  "year": 2013,
+  "actors": [
+   "Steve Carell",
+   "Miranda Cosgrove",
+   "Benjamin Bratt",
+   "Kristen Wiig"
+  ],
+  "genres": [
+   "IMAX",
+   "Comedy",
+   "Children",
+   "Animation"
+  ],
+  "rating": 3.38
+ },
+ {
+  "title": "Conjuring, The",
+  "year": 2013,
+  "actors": [
+   "Vera Farmiga",
+   "Ron Livingston",
+   "Lili Taylor",
+   "Patrick Wilson"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror"
+  ],
+  "rating": 2.88
+ },
+ {
+  "title": "Sweeney Todd: The Demon Barber of Fleet Street",
+  "year": 2007,
+  "actors": [
+   "Timothy Spall",
+   "Helena Bonham Carter",
+   "Alan Rickman",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Thriller",
+   "Musical",
+   "Horror",
+   "Drama"
+  ],
+  "rating": 3.32
+ },
+ {
+  "title": "Wedding Crashers",
+  "year": 2005,
+  "actors": [
+   "Owen Wilson",
+   "Rachel McAdams",
+   "Christopher Walken",
+   "Vince Vaughn"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.55
+ },
+ {
+  "title": "2012",
+  "year": 2009,
+  "actors": [
+   "Chiwetel Ejiofor",
+   "Thandie Newton",
+   "Amanda Peet",
+   "John Cusack"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Action"
+  ],
+  "rating": 2.41
+ },
+ {
+  "title": "Nightcrawler",
+  "year": 2014,
+  "actors": [
+   "Bill Paxton",
+   "Marco Rodríguez",
+   "Michael Papajohn",
+   "Jake Gyllenhaal"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.96
+ },
+ {
+  "title": "The Machinist",
+  "year": 2004,
+  "actors": [
+   "John Sharian",
+   "Aitana Sánchez-Gijón",
+   "Jennifer Jason Leigh",
+   "Christian Bale"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 3.68
+ },
+ {
+  "title": "Town, The",
+  "year": 2010,
+  "actors": [
+   "Rebecca Hall",
+   "Ben Affleck",
+   "Jeremy Renner",
+   "Jon Hamm"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.76
+ },
+ {
+  "title": "E.T. the Extra-Terrestrial",
+  "year": 1982,
+  "actors": [
+   "Robert MacNaughton",
+   "Peter Coyote",
+   "Henry Thomas",
+   "Dee Wallace"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Drama",
+   "Children"
+  ],
+  "rating": 3.77
+ },
+ {
+  "title": "127 Hours",
+  "year": 2010,
+  "actors": [
+   "Amber Tamblyn",
+   "Sean Bott",
+   "Kate Mara",
+   "James Franco"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Back to the Future Part III",
+  "year": 1990,
+  "actors": [
+   "Thomas F. Wilson",
+   "Mary Steenburgen",
+   "Christopher Lloyd",
+   "Michael J. Fox"
+  ],
+  "genres": [
+   "Western",
+   "Sci-Fi",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 3.27
+ },
+ {
+  "title": "Unforgiven",
+  "year": 1992,
+  "actors": [
+   "Richard Harris",
+   "Morgan Freeman",
+   "Gene Hackman",
+   "Clint Eastwood"
+  ],
+  "genres": [
+   "Western",
+   "Drama"
+  ],
+  "rating": 3.89
+ },
+ {
+  "title": "Dead Poets Society",
+  "year": 1989,
+  "actors": [
+   "Ethan Hawke",
+   "Josh Charles",
+   "Robert Sean Leonard",
+   "Robin Williams"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.78
+ },
+ {
+  "title": "Fighter, The",
+  "year": 2010,
+  "actors": [
+   "Christian Bale",
+   "Melissa Leo",
+   "Amy Adams",
+   "Mark Wahlberg"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 4.14
+ },
+ {
+  "title": "Due Date",
+  "year": 2010,
+  "actors": [
+   "Robert Downey Jr.",
+   "Jamie Foxx",
+   "Michelle Monaghan",
+   "Zach Galifianakis"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 2.8
+ },
+ {
+  "title": "Cabin in the Woods, The",
+  "year": 2012,
+  "actors": [
+   "Chris Hemsworth",
+   "Fran Kranz",
+   "Anna Hutchison",
+   "Kristen Connolly"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Horror",
+   "Comedy"
+  ],
+  "rating": 3.65
+ },
+ {
+  "title": "It's a Wonderful Life",
+  "year": 1946,
+  "actors": [
+   "Thomas Mitchell",
+   "James Stewart",
+   "Lionel Barrymore",
+   "Donna Reed"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Drama",
+   "Children"
+  ],
+  "rating": 4.15
+ },
+ {
+  "title": "Easy A",
+  "year": 2010,
+  "actors": [
+   "Emma Stone",
+   "Dan Byrd",
+   "Amanda Bynes",
+   "Penn Badgley"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.68
+ },
+ {
+  "title": "Inside Man",
+  "year": 2006,
+  "actors": [
+   "Denzel Washington",
+   "Christopher Plummer",
+   "Jodie Foster",
+   "Clive Owen"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.87
+ },
+ {
+  "title": "Lost World: Jurassic Park, The",
+  "year": 1997,
+  "actors": [
+   "Jeff Goldblum",
+   "Pete Postlethwaite",
+   "Arliss Howard",
+   "Julianne Moore"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.89
+ },
+ {
+  "title": "Yes Man",
+  "year": 2008,
+  "actors": [
+   "John Michael Higgins",
+   "Bradley Cooper",
+   "Zooey Deschanel",
+   "Jim Carrey"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.15
+ },
+ {
+  "title": "Up in the Air",
+  "year": 2009,
+  "actors": [
+   "George Clooney",
+   "Jason Bateman",
+   "Anna Kendrick",
+   "Vera Farmiga"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.48
+ },
+ {
+  "title": "Signs",
+  "year": 2002,
+  "actors": [
+   "Abigail Breslin",
+   "Rory Culkin",
+   "Joaquin Phoenix",
+   "Mel Gibson"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Horror"
+  ],
+  "rating": 3.17
+ },
+ {
+  "title": "50/50",
+  "year": 2011,
+  "actors": [
+   "Seth Rogen",
+   "Bryce Dallas Howard",
+   "Joseph Gordon-Levitt",
+   "Anna Kendrick"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.69
+ },
+ {
+  "title": "Scott Pilgrim vs. the World",
+  "year": 2010,
+  "actors": [
+   "Johnny Simmons",
+   "Mark Webber",
+   "Alison Pill",
+   "Michael Cera"
+  ],
+  "genres": [
+   "Romance",
+   "Musical",
+   "Fantasy",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.96
+ },
+ {
+  "title": "Fast and the Furious, The",
+  "year": 2001,
+  "actors": [
+   "Jordana Brewster",
+   "Paul Walker",
+   "Michelle Rodriguez",
+   "Vin Diesel"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.29
+ },
+ {
+  "title": "Monty Python's Life of Brian",
+  "year": 1979,
+  "actors": [
+   "Eric Idle",
+   "Terry Gilliam",
+   "John Cleese",
+   "Graham Chapman"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.86
+ },
+ {
+  "title": "Expendables, The",
+  "year": 2010,
+  "actors": [
+   "Jet Li",
+   "Sylvester Stallone",
+   "Dolph Lundgren",
+   "Jason Statham"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.5
+ },
+ {
+  "title": "Die Hard 2",
+  "year": 1990,
+  "actors": [
+   "Bruce Willis",
+   "Reginald VelJohnson",
+   "William Atherton",
+   "Bonnie Bedelia"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.29
+ },
+ {
+  "title": "Stand by Me",
+  "year": 1986,
+  "actors": [
+   "Jerry O'Connell",
+   "Corey Feldman",
+   "River Phoenix",
+   "Wil Wheaton"
+  ],
+  "genres": [
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 4.09
+ },
+ {
+  "title": "Brave",
+  "year": 2012,
+  "actors": [
+   "Kelly Macdonald",
+   "Julie Walters",
+   "Emma Thompson",
+   "Billy Connolly"
+  ],
+  "genres": [
+   "Children",
+   "Animation",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.58
+ },
+ {
+  "title": "Others, The",
+  "year": 2001,
+  "actors": [
+   "Alakina Mann",
+   "Christopher Eccleston",
+   "Fionnula Flanagan",
+   "Nicole Kidman"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Horror",
+   "Drama"
+  ],
+  "rating": 3.49
+ },
+ {
+  "title": "Men in Black II (a.k.a. MIIB) (a.k.a. MIB 2)",
+  "year": 2002,
+  "actors": [
+   "Tommy Lee Jones",
+   "Lara Flynn Boyle",
+   "Rip Torn",
+   "Will Smith"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.07
+ },
+ {
+  "title": "Fantastic Four",
+  "year": 2005,
+  "actors": [
+   "Michael Chiklis",
+   "Chris Evans",
+   "Jessica Alba",
+   "Ioan Gruffudd"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.53
+ },
+ {
+  "title": "Amadeus",
+  "year": 1984,
+  "actors": [
+   "Tom Hulce",
+   "Elizabeth Berridge",
+   "Roy Dotrice",
+   "F. Murray Abraham"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 4.16
+ },
+ {
+  "title": "Furious 7",
+  "year": 2015,
+  "actors": [
+   "Vin Diesel",
+   "Jason Statham",
+   "Paul Walker",
+   "Michelle Rodriguez"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 2.25
+ },
+ {
+  "title": "Friends with Benefits",
+  "year": 2011,
+  "actors": [
+   "Jenna Elfman",
+   "Patricia Clarkson",
+   "Mila Kunis",
+   "Justin Timberlake"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.11
+ },
+ {
+  "title": "Anchorman: The Legend of Ron Burgundy",
+  "year": 2004,
+  "actors": [
+   "Christina Applegate",
+   "Steve Carell",
+   "Paul Rudd",
+   "Will Ferrell"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.51
+ },
+ {
+  "title": "Men in Black III (M.III.B.) (M.I.B.³)",
+  "year": 2012,
+  "actors": [
+   "Will Smith",
+   "Jemaine Clement",
+   "Josh Brolin",
+   "Tommy Lee Jones"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.19
+ },
+ {
+  "title": "Sleepy Hollow",
+  "year": 1999,
+  "actors": [
+   "Christina Ricci",
+   "Miranda Richardson",
+   "Michael Gambon",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Romance",
+   "Mystery",
+   "Horror",
+   "Fantasy"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Man on Fire",
+  "year": 2004,
+  "actors": [
+   "Denzel Washington",
+   "Christopher Walken",
+   "Radha Mitchell",
+   "Dakota Fanning"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.39
+ },
+ {
+  "title": "50 First Dates",
+  "year": 2004,
+  "actors": [
+   "Adam Sandler",
+   "Sean Astin",
+   "Rob Schneider",
+   "Drew Barrymore"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.28
+ },
+ {
+  "title": "Island, The",
+  "year": 2005,
+  "actors": [
+   "Ewan McGregor",
+   "Sean Bean",
+   "Djimon Hounsou",
+   "Scarlett Johansson"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.16
+ },
+ {
+  "title": "Batman",
+  "year": 1989,
+  "actors": [
+   "Michael Keaton",
+   "Robert Wuhl",
+   "Kim Basinger",
+   "Jack Nicholson"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.4
+ },
+ {
+  "title": "Deadpool",
+  "year": 2016,
+  "actors": [
+   "Ryan Reynolds",
+   "Michael Benyaer",
+   "Ed Skrein",
+   "Karan Soni"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.39
+ },
+ {
+  "title": "Tron: Legacy",
+  "year": 2010,
+  "actors": [
+   "Jeff Bridges",
+   "Bruce Boxleitner",
+   "Olivia Wilde",
+   "Garrett Hedlund"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.88
+ },
+ {
+  "title": "Flight",
+  "year": 2012,
+  "actors": [
+   "Adam C. Edwards",
+   "Carter Cabassa",
+   "Denzel Washington",
+   "Nadine Velazquez"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.33
+ },
+ {
+  "title": "Wreck-It Ralph",
+  "year": 2012,
+  "actors": [
+   "John C. Reilly",
+   "Jane Lynch",
+   "Jack McBrayer",
+   "Sarah Silverman"
+  ],
+  "genres": [
+   "Comedy",
+   "Animation"
+  ],
+  "rating": 3.53
+ },
+ {
+  "title": "Godfather: Part III, The",
+  "year": 1990,
+  "actors": [
+   "Al Pacino",
+   "Andy Garcia",
+   "Talia Shire",
+   "Diane Keaton"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.4
+ },
+ {
+  "title": "Mask, The",
+  "year": 1994,
+  "actors": [
+   "Jim Carrey",
+   "Amy Yasbeck",
+   "Peter Greene",
+   "Peter Riegert"
+  ],
+  "genres": [
+   "Fantasy",
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.07
+ },
+ {
+  "title": "Lucky Number Slevin",
+  "year": 2006,
+  "actors": [
+   "Josh Hartnett",
+   "Morgan Freeman",
+   "Lucy Liu",
+   "Bruce Willis"
+  ],
+  "genres": [
+   "Mystery",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.84
+ },
+ {
+  "title": "Aviator, The",
+  "year": 2004,
+  "actors": [
+   "Leonardo DiCaprio",
+   "John C. Reilly",
+   "Kate Beckinsale",
+   "Cate Blanchett"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.62
+ },
+ {
+  "title": "Hotel Rwanda",
+  "year": 2004,
+  "actors": [
+   "Hakeem Kae-Kazim",
+   "Desmond Dube",
+   "Don Cheadle",
+   "Xolani Mali"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 3.98
+ },
+ {
+  "title": "Madagascar",
+  "year": 2005,
+  "actors": [
+   "David Schwimmer",
+   "Jada Pinkett Smith",
+   "Chris Rock",
+   "Ben Stiller"
+  ],
+  "genres": [
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.29
+ },
+ {
+  "title": "Equilibrium",
+  "year": 2002,
+  "actors": [
+   "Christian Kahrmann",
+   "Sean Bean",
+   "Dominic Purcell",
+   "Christian Bale"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.73
+ },
+ {
+  "title": "Meet the Parents",
+  "year": 2000,
+  "actors": [
+   "Ben Stiller",
+   "Blythe Danner",
+   "Teri Polo",
+   "Robert De Niro"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.44
+ },
+ {
+  "title": "Boyhood",
+  "year": 2014,
+  "actors": [
+   "Lorelei Linklater",
+   "Elijah Smith",
+   "Patricia Arquette",
+   "Ellar Coltrane"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.36
+ },
+ {
+  "title": "Big Hero 6",
+  "year": 2014,
+  "actors": [
+   "T.J. Miller",
+   "Daniel Henney",
+   "Ryan Potter",
+   "Scott Adsit"
+  ],
+  "genres": [
+   "Comedy",
+   "Animation",
+   "Action"
+  ],
+  "rating": 4.1
+ },
+ {
+  "title": "Speed",
+  "year": 1994,
+  "actors": [
+   "Joe Morton",
+   "Keanu Reeves",
+   "Sandra Bullock",
+   "Dennis Hopper"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Action"
+  ],
+  "rating": 3.57
+ },
+ {
+  "title": "Brokeback Mountain",
+  "year": 2005,
+  "actors": [
+   "Jake Gyllenhaal",
+   "Valerie Planche",
+   "Randy Quaid",
+   "Heath Ledger"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.62
+ },
+ {
+  "title": "Rock, The",
+  "year": 1996,
+  "actors": [
+   "Ed Harris",
+   "Nicolas Cage",
+   "Sean Connery",
+   "John Spencer"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.74
+ },
+ {
+  "title": "Ghostbusters (a.k.a. Ghost Busters)",
+  "year": 1984,
+  "actors": [
+   "Dan Aykroyd",
+   "Harold Ramis",
+   "Sigourney Weaver",
+   "Bill Murray"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.76
+ },
+ {
+  "title": "Game, The",
+  "year": 1997,
+  "actors": [
+   "Michael Douglas",
+   "James Rebhorn",
+   "Deborah Kara Unger",
+   "Sean Penn"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "The Devil's Advocate",
+  "year": 1997,
+  "actors": [
+   "Keanu Reeves",
+   "Jeffrey Jones",
+   "Charlize Theron",
+   "Al Pacino"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 3.46
+ },
+ {
+  "title": "Ant-Man",
+  "year": 2015,
+  "actors": [
+   "Paul Rudd",
+   "Corey Stoll",
+   "Evangeline Lilly",
+   "Michael Douglas"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "Simpsons Movie, The",
+  "year": 2007,
+  "actors": [
+   "Dan Castellaneta",
+   "Yeardley Smith",
+   "Nancy Cartwright",
+   "Julie Kavner"
+  ],
+  "genres": [
+   "Comedy",
+   "Animation"
+  ],
+  "rating": 3.34
+ },
+ {
+  "title": "Cars",
+  "year": 2006,
+  "actors": [
+   "Owen Wilson",
+   "Larry the Cable Guy",
+   "Bonnie Hunt",
+   "Paul Newman"
+  ],
+  "genres": [
+   "Comedy",
+   "Children",
+   "Animation"
+  ],
+  "rating": 3.16
+ },
+ {
+  "title": "Moon",
+  "year": 2009,
+  "actors": [
+   "Sam Rockwell",
+   "Rosie Shaw",
+   "Dominique McElligott",
+   "Kevin Spacey"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 4.12
+ },
+ {
+  "title": "Aladdin",
+  "year": 1992,
+  "actors": [
+   "Robin Williams",
+   "Jonathan Freeman",
+   "Linda Larkin",
+   "Scott Weinger"
+  ],
+  "genres": [
+   "Musical",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.67
+ },
+ {
+  "title": "Lives of Others, The (Das leben der Anderen)",
+  "year": 2006,
+  "actors": [
+   "Ulrich Tukur",
+   "Sebastian Koch",
+   "Ulrich Mühe",
+   "Martina Gedeck"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.93
+ },
+ {
+  "title": "Ocean's Thirteen",
+  "year": 2007,
+  "actors": [
+   "George Clooney",
+   "Michael Mantell",
+   "Matt Damon",
+   "Brad Pitt"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime"
+  ],
+  "rating": 3.24
+ },
+ {
+  "title": "National Treasure",
+  "year": 2004,
+  "actors": [
+   "Sean Bean",
+   "Justin Bartha",
+   "Diane Kruger",
+   "Nicolas Cage"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.41
+ },
+ {
+  "title": "Shooter",
+  "year": 2007,
+  "actors": [
+   "Danny Glover",
+   "Kate Mara",
+   "Michael Peña",
+   "Mark Wahlberg"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Action"
+  ],
+  "rating": 4.21
+ },
+ {
+  "title": "Being John Malkovich",
+  "year": 1999,
+  "actors": [
+   "Cameron Diaz",
+   "Eric Weinstein",
+   "Ned Bellamy",
+   "John Cusack"
+  ],
+  "genres": [
+   "Fantasy",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.96
+ },
+ {
+  "title": "Ex Machina",
+  "year": 2015,
+  "actors": [
+   "Alicia Vikander",
+   "Oscar Isaac",
+   "Corey Johnson",
+   "Domhnall Gleeson"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama"
+  ],
+  "rating": 3.94
+ },
+ {
+  "title": "Real Steel",
+  "year": 2011,
+  "actors": [
+   "Hugh Jackman",
+   "Anthony Mackie",
+   "Evangeline Lilly",
+   "Dakota Goyo"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.0
+ },
+ {
+  "title": "Wrestler, The",
+  "year": 2008,
+  "actors": [
+   "Mark Margolis",
+   "Evan Rachel Wood",
+   "Marisa Tomei",
+   "Mickey Rourke"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.97
+ },
+ {
+  "title": "Mission: Impossible III",
+  "year": 2006,
+  "actors": [
+   "Billy Crudup",
+   "Ving Rhames",
+   "Philip Seymour Hoffman",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.31
+ },
+ {
+  "title": "Pineapple Express",
+  "year": 2008,
+  "actors": [
+   "Kevin Corrigan",
+   "Danny McBride",
+   "James Franco",
+   "Seth Rogen"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.52
+ },
+ {
+  "title": "Pearl Harbor",
+  "year": 2001,
+  "actors": [
+   "Ben Affleck",
+   "William Lee Scott",
+   "Kate Beckinsale",
+   "Josh Hartnett"
+  ],
+  "genres": [
+   "War",
+   "Romance",
+   "Drama",
+   "Action"
+  ],
+  "rating": 2.87
+ },
+ {
+  "title": "Thing, The",
+  "year": 1982,
+  "actors": [
+   "David Clennon",
+   "T.K. Carter",
+   "Wilford Brimley",
+   "Kurt Russell"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Horror",
+   "Action"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "Breakfast Club, The",
+  "year": 1985,
+  "actors": [
+   "Emilio Estevez",
+   "John Kapelos",
+   "Anthony Michael Hall",
+   "Paul Gleason"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.98
+ },
+ {
+  "title": "The Theory of Everything",
+  "year": 2014,
+  "actors": [
+   "Eddie Redmayne",
+   "Sophie Perry",
+   "Tom Prior",
+   "Felicity Jones"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.67
+ },
+ {
+  "title": "22 Jump Street",
+  "year": 2014,
+  "actors": [
+   "Jonah Hill",
+   "Wyatt Russell",
+   "Peter Stormare",
+   "Channing Tatum"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Lord of War",
+  "year": 2005,
+  "actors": [
+   "Jared Leto",
+   "Shake Tukhmanyan",
+   "Bridget Moynahan",
+   "Nicolas Cage"
+  ],
+  "genres": [
+   "War",
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.68
+ },
+ {
+  "title": "There's Something About Mary",
+  "year": 1998,
+  "actors": [
+   "Ben Stiller",
+   "Lee Evans",
+   "Matt Dillon",
+   "Cameron Diaz"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.55
+ },
+ {
+  "title": "Burn After Reading",
+  "year": 2008,
+  "actors": [
+   "George Clooney",
+   "John Malkovich",
+   "Brad Pitt",
+   "Frances McDormand"
+  ],
+  "genres": [
+   "Drama",
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 3.78
+ },
+ {
+  "title": "Mummy Returns, The",
+  "year": 2001,
+  "actors": [
+   "Brendan Fraser",
+   "Arnold Vosloo",
+   "John Hannah",
+   "Rachel Weisz"
+  ],
+  "genres": [
+   "Thriller",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.73
+ },
+ {
+  "title": "Ring, The",
+  "year": 2002,
+  "actors": [
+   "Naomi Watts",
+   "Brian Cox",
+   "David Dorfman",
+   "Martin Henderson"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Horror"
+  ],
+  "rating": 3.43
+ },
+ {
+  "title": "Expendables 2, The",
+  "year": 2012,
+  "actors": [
+   "Jet Li",
+   "Sylvester Stallone",
+   "Dolph Lundgren",
+   "Jason Statham"
+  ],
+  "genres": [
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.0
+ },
+ {
+  "title": "Maleficent",
+  "year": 2014,
+  "actors": [
+   "Angelina Jolie",
+   "Sharlto Copley",
+   "Lesley Manville",
+   "Elle Fanning"
+  ],
+  "genres": [
+   "IMAX",
+   "Children",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.25
+ },
+ {
+  "title": "Unbreakable",
+  "year": 2000,
+  "actors": [
+   "Bruce Willis",
+   "Spencer Treat Clark",
+   "Robin Wright",
+   "Samuel L. Jackson"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Drama"
+  ],
+  "rating": 3.3
+ },
+ {
+  "title": "Downfall (Untergang, Der)",
+  "year": 2004,
+  "actors": [
+   "Bruno Ganz",
+   "Ulrich Matthes",
+   "Corinna Harfouch",
+   "Alexandra Maria Lara"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 3.97
+ },
+ {
+  "title": "Salt",
+  "year": 2010,
+  "actors": [
+   "Angelina Jolie",
+   "Chiwetel Ejiofor",
+   "Daniel Olbrychski",
+   "Liev Schreiber"
+  ],
+  "genres": [
+   "Thriller",
+   "Action"
+  ],
+  "rating": 2.71
+ },
+ {
+  "title": "Hitch",
+  "year": 2005,
+  "actors": [
+   "Will Smith",
+   "Amber Valletta",
+   "Kevin James",
+   "Eva Mendes"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.23
+ },
+ {
+  "title": "Click",
+  "year": 2006,
+  "actors": [
+   "Adam Sandler",
+   "David Hasselhoff",
+   "Christopher Walken",
+   "Kate Beckinsale"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Drama",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 2.55
+ },
+ {
+  "title": "Hugo",
+  "year": 2011,
+  "actors": [
+   "Sacha Baron Cohen",
+   "Asa Butterfield",
+   "Chloë Grace Moretz",
+   "Ben Kingsley"
+  ],
+  "genres": [
+   "Mystery",
+   "Drama",
+   "Children"
+  ],
+  "rating": 3.3
+ },
+ {
+  "title": "Vertigo",
+  "year": 1958,
+  "actors": [
+   "James Stewart",
+   "Tom Helmore",
+   "Barbara Bel Geddes",
+   "Kim Novak"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 4.22
+ },
+ {
+  "title": "Babel",
+  "year": 2006,
+  "actors": [
+   "Brad Pitt",
+   "Peter Wight",
+   "Mohamed Akhzam",
+   "Cate Blanchett"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 3.56
+ },
+ {
+  "title": "Hellboy",
+  "year": 2004,
+  "actors": [
+   "Ron Perlman",
+   "Rupert Evans",
+   "Selma Blair",
+   "John Hurt"
+  ],
+  "genres": [
+   "Horror",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.29
+ },
+ {
+  "title": "Jumper",
+  "year": 2008,
+  "actors": [
+   "Hayden Christensen",
+   "Diane Lane",
+   "Rachel Bilson",
+   "Jamie Bell"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.27
+ },
+ {
+  "title": "Misérables, Les",
+  "year": 2012,
+  "actors": [
+   "Anne Hathaway",
+   "Russell Crowe",
+   "Amanda Seyfried",
+   "Hugh Jackman"
+  ],
+  "genres": [
+   "IMAX",
+   "Romance",
+   "Musical",
+   "Drama"
+  ],
+  "rating": 3.33
+ },
+ {
+  "title": "The Interview",
+  "year": 2014,
+  "actors": [
+   "Seth Rogen",
+   "Randall Park",
+   "James Franco",
+   "Lizzy Caplan"
+  ],
+  "genres": [
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.0
+ },
+ {
+  "title": "The Lego Movie",
+  "year": 2014,
+  "actors": [
+   "Will Arnett",
+   "Alison Brie",
+   "Craig Berry",
+   "Elizabeth Banks"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.08
+ },
+ {
+  "title": "Magnolia",
+  "year": 1999,
+  "actors": [
+   "Julianne Moore",
+   "Neil Flynn",
+   "Genevieve Zweig",
+   "Pat Healy"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.69
+ },
+ {
+  "title": "Mean Girls",
+  "year": 2004,
+  "actors": [
+   "Tim Meadows",
+   "Tina Fey",
+   "Rachel McAdams",
+   "Lindsay Lohan"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.52
+ },
+ {
+  "title": "Déjà Vu (Deja Vu)",
+  "year": 2006,
+  "actors": [
+   "Val Kilmer",
+   "Denzel Washington",
+   "Jim Caviezel",
+   "Paula Patton"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.46
+ },
+ {
+  "title": "Serenity",
+  "year": 2005,
+  "actors": [
+   "Morena Baccarin",
+   "Alan Tudyk",
+   "Gina Torres",
+   "Nathan Fillion"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "The Fault in Our Stars",
+  "year": 2014,
+  "actors": [
+   "Shailene Woodley",
+   "Laura Dern",
+   "Nat Wolff",
+   "Ansel Elgort"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "Superman Returns",
+  "year": 2006,
+  "actors": [
+   "James Marsden",
+   "Kate Bosworth",
+   "Kevin Spacey",
+   "Brandon Routh"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.62
+ },
+ {
+  "title": "True Grit",
+  "year": 2010,
+  "actors": [
+   "Jeff Bridges",
+   "Josh Brolin",
+   "Matt Damon",
+   "Hailee Steinfeld"
+  ],
+  "genres": [
+   "Western"
+  ],
+  "rating": 3.84
+ },
+ {
+  "title": "Ferris Bueller's Day Off",
+  "year": 1986,
+  "actors": [
+   "Matthew Broderick",
+   "Jeffrey Jones",
+   "Mia Sara",
+   "Alan Ruck"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 4.01
+ },
+ {
+  "title": "Interview with the Vampire: The Vampire Chronicles",
+  "year": 1994,
+  "actors": [
+   "Brad Pitt",
+   "Tom Cruise",
+   "Virginia McCollam",
+   "Christian Slater"
+  ],
+  "genres": [
+   "Horror",
+   "Drama"
+  ],
+  "rating": 3.4
+ },
+ {
+  "title": "Mission: Impossible II",
+  "year": 2000,
+  "actors": [
+   "Ving Rhames",
+   "Thandie Newton",
+   "Dougray Scott",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.97
+ },
+ {
+  "title": "Total Recall",
+  "year": 1990,
+  "actors": [
+   "Arnold Schwarzenegger",
+   "Ronny Cox",
+   "Sharon Stone",
+   "Rachel Ticotin"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.56
+ },
+ {
+  "title": "A.I. Artificial Intelligence",
+  "year": 2001,
+  "actors": [
+   "Haley Joel Osment",
+   "Jake Thomas",
+   "Sam Robards",
+   "Frances O'Connor"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 2.93
+ },
+ {
+  "title": "3:10 to Yuma",
+  "year": 2007,
+  "actors": [
+   "Christian Bale",
+   "Dallas Roberts",
+   "Logan Lerman",
+   "Russell Crowe"
+  ],
+  "genres": [
+   "Western",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 4.0
+ },
+ {
+  "title": "Red",
+  "year": 2010,
+  "actors": [
+   "Bruce Willis",
+   "Karl Urban",
+   "Heidi von Palleske",
+   "Mary-Louise Parker"
+  ],
+  "genres": [
+   "Comedy",
+   "Action"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "Jackie Brown",
+  "year": 1997,
+  "actors": [
+   "Pam Grier",
+   "Robert Forster",
+   "Bridget Fonda",
+   "Samuel L. Jackson"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.69
+ },
+ {
+  "title": "Transformers: Age of Extinction",
+  "year": 2014,
+  "actors": [
+   "Kelsey Grammer",
+   "Nicola Peltz",
+   "Stanley Tucci",
+   "Mark Wahlberg"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.1
+ },
+ {
+  "title": "Taken 2",
+  "year": 2012,
+  "actors": [
+   "Leland Orser",
+   "Famke Janssen",
+   "Maggie Grace",
+   "Liam Neeson"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 2.38
+ },
+ {
+  "title": "John Wick",
+  "year": 2014,
+  "actors": [
+   "Keanu Reeves",
+   "Willem Dafoe",
+   "Alfie Allen",
+   "Michael Nyqvist"
+  ],
+  "genres": [
+   "Thriller",
+   "Action"
+  ],
+  "rating": 3.45
+ },
+ {
+  "title": "Transporter, The",
+  "year": 2002,
+  "actors": [
+   "Jason Statham",
+   "François Berléand",
+   "Matt Schulze",
+   "Shu Qi"
+  ],
+  "genres": [
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.09
+ },
+ {
+  "title": "Apocalypto",
+  "year": 2006,
+  "actors": [
+   "Morris Birdyellowhead",
+   "Jonathan Brewer",
+   "Dalia Hernández",
+   "Rudy Youngblood"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 4.0
+ },
+ {
+  "title": "Spectre",
+  "year": 2015,
+  "actors": [
+   "Léa Seydoux",
+   "Ralph Fiennes",
+   "Christoph Waltz",
+   "Daniel Craig"
+  ],
+  "genres": [
+   "Crime",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.88
+ },
+ {
+  "title": "Moonrise Kingdom",
+  "year": 2012,
+  "actors": [
+   "Edward Norton",
+   "Bill Murray",
+   "Bruce Willis",
+   "Frances McDormand"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.71
+ },
+ {
+  "title": "Constantine",
+  "year": 2005,
+  "actors": [
+   "Keanu Reeves",
+   "Djimon Hounsou",
+   "Shia LaBeouf",
+   "Rachel Weisz"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Fantasy",
+   "Action"
+  ],
+  "rating": 3.24
+ },
+ {
+  "title": "Mulholland Drive",
+  "year": 2001,
+  "actors": [
+   "Naomi Watts",
+   "Laura Harring",
+   "Dan Birnbaum",
+   "Jeanne Bates"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Film-Noir",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.71
+ },
+ {
+  "title": "Raging Bull",
+  "year": 1980,
+  "actors": [
+   "Frank Vincent",
+   "Joe Pesci",
+   "Cathy Moriarty",
+   "Robert De Niro"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 4.35
+ },
+ {
+  "title": "Secret Life of Walter Mitty, The",
+  "year": 2013,
+  "actors": [
+   "Kathryn Hahn",
+   "Jon Daly",
+   "Kristen Wiig",
+   "Ben Stiller"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 3.57
+ },
+ {
+  "title": "Seven Pounds",
+  "year": 2008,
+  "actors": [
+   "Will Smith",
+   "Michael Ealy",
+   "Woody Harrelson",
+   "Rosario Dawson"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 4.05
+ },
+ {
+  "title": "Public Enemies",
+  "year": 2009,
+  "actors": [
+   "Johnny Depp",
+   "Jason Clarke",
+   "Christian Stolte",
+   "David Wenham"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.64
+ },
+ {
+  "title": "Deer Hunter, The",
+  "year": 1978,
+  "actors": [
+   "Christopher Walken",
+   "John Savage",
+   "John Cazale",
+   "Robert De Niro"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 3.86
+ },
+ {
+  "title": "Night at the Museum",
+  "year": 2006,
+  "actors": [
+   "Mickey Rooney",
+   "Dick Van Dyke",
+   "Carla Gugino",
+   "Ben Stiller"
+  ],
+  "genres": [
+   "IMAX",
+   "Fantasy",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.06
+ },
+ {
+  "title": "Clash of the Titans",
+  "year": 2010,
+  "actors": [
+   "Sam Worthington",
+   "Jason Flemyng",
+   "Ralph Fiennes",
+   "Liam Neeson"
+  ],
+  "genres": [
+   "Fantasy",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 1.67
+ },
+ {
+  "title": "Monsters University",
+  "year": 2013,
+  "actors": [
+   "Helen Mirren",
+   "Steve Buscemi",
+   "John Goodman",
+   "Billy Crystal"
+  ],
+  "genres": [
+   "Comedy",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.57
+ },
+ {
+  "title": "Seven Samurai (Shichinin no samurai)",
+  "year": 1954,
+  "actors": [
+   "Toshirô Mifune",
+   "Takashi Shimura",
+   "Yukiko Shimazaki",
+   "Keiko Tsushima"
+  ],
+  "genres": [
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.28
+ },
+ {
+  "title": "Eyes Wide Shut",
+  "year": 1999,
+  "actors": [
+   "Nicole Kidman",
+   "Marie Richardson",
+   "Sydney Pollack",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Bourne Legacy, The",
+  "year": 2012,
+  "actors": [
+   "Stacy Keach",
+   "Edward Norton",
+   "Jeremy Renner",
+   "Scott Glenn"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.86
+ },
+ {
+  "title": "As Good as It Gets",
+  "year": 1997,
+  "actors": [
+   "Jack Nicholson",
+   "Cuba Gooding Jr.",
+   "Greg Kinnear",
+   "Helen Hunt"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.72
+ },
+ {
+  "title": "Donnie Brasco",
+  "year": 1997,
+  "actors": [
+   "Johnny Depp",
+   "Al Pacino",
+   "Bruno Kirby",
+   "Michael Madsen"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Moulin Rouge",
+  "year": 2001,
+  "actors": [
+   "Jim Broadbent",
+   "John Leguizamo",
+   "Ewan McGregor",
+   "Nicole Kidman"
+  ],
+  "genres": [
+   "Romance",
+   "Musical",
+   "Drama"
+  ],
+  "rating": 3.64
+ },
+ {
+  "title": "Con Air",
+  "year": 1997,
+  "actors": [
+   "Renoly Santiago",
+   "Nick Chinlund",
+   "Mykelti Williamson",
+   "Colm Meaney"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.26
+ },
+ {
+  "title": "Book of Eli, The",
+  "year": 2010,
+  "actors": [
+   "Denzel Washington",
+   "Ray Stevenson",
+   "Mila Kunis",
+   "Gary Oldman"
+  ],
+  "genres": [
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.59
+ },
+ {
+  "title": "Jack Reacher",
+  "year": 2012,
+  "actors": [
+   "David Oyelowo",
+   "Richard Jenkins",
+   "Rosamund Pike",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 2.94
+ },
+ {
+  "title": "O Brother, Where Art Thou?",
+  "year": 2000,
+  "actors": [
+   "George Clooney",
+   "John Goodman",
+   "Tim Blake Nelson",
+   "John Turturro"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Proposal, The",
+  "year": 2009,
+  "actors": [
+   "Sandra Bullock",
+   "Mary Steenburgen",
+   "Ryan Reynolds",
+   "Craig T. Nelson"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.0
+ },
+ {
+  "title": "Equalizer, The",
+  "year": 2014,
+  "actors": [
+   "Denzel Washington",
+   "David Harbour",
+   "Chloë Grace Moretz",
+   "Marton Csokas"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 2.6
+ },
+ {
+  "title": "Snow White and the Huntsman",
+  "year": 2012,
+  "actors": [
+   "Kristen Stewart",
+   "Chris Hemsworth",
+   "Sam Claflin",
+   "Charlize Theron"
+  ],
+  "genres": [
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.0
+ },
+ {
+  "title": "Green Lantern",
+  "year": 2011,
+  "actors": [
+   "Ryan Reynolds",
+   "Mark Strong",
+   "Peter Sarsgaard",
+   "Blake Lively"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.4
+ },
+ {
+  "title": "300: Rise of an Empire",
+  "year": 2014,
+  "actors": [
+   "Hans Matheson",
+   "Lena Headey",
+   "Eva Green",
+   "Sullivan Stapleton"
+  ],
+  "genres": [
+   "IMAX",
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 2.1
+ },
+ {
+  "title": "Starship Troopers",
+  "year": 1997,
+  "actors": [
+   "Jake Busey",
+   "Denise Richards",
+   "Dina Meyer",
+   "Casper Van Dien"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.1
+ },
+ {
+  "title": "Nightmare Before Christmas, The",
+  "year": 1993,
+  "actors": [
+   "Chris Sarandon",
+   "William Hickey",
+   "Catherine O'Hara",
+   "Danny Elfman"
+  ],
+  "genres": [
+   "Musical",
+   "Fantasy",
+   "Children",
+   "Animation"
+  ],
+  "rating": 3.65
+ },
+ {
+  "title": "Prince of Persia: The Sands of Time",
+  "year": 2010,
+  "actors": [
+   "Ben Kingsley",
+   "Alfred Molina",
+   "Gemma Arterton",
+   "Jake Gyllenhaal"
+  ],
+  "genres": [
+   "IMAX",
+   "Romance",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.75
+ },
+ {
+  "title": "Twilight Saga: New Moon, The",
+  "year": 2009,
+  "actors": [
+   "Kristen Stewart",
+   "Billy Burke",
+   "Robert Pattinson",
+   "Christina Jastrzembska"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Horror",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 2.0
+ },
+ {
+  "title": "Scream",
+  "year": 1996,
+  "actors": [
+   "Drew Barrymore",
+   "Neve Campbell",
+   "David Booth",
+   "Kevin Patrick Walls"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Horror",
+   "Comedy"
+  ],
+  "rating": 3.41
+ },
+ {
+  "title": "Blind Side, The",
+  "year": 2009,
+  "actors": [
+   "Sandra Bullock",
+   "Tim McGraw",
+   "Jae Head",
+   "Quinton Aaron"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.89
+ },
+ {
+  "title": "Hangover Part III, The",
+  "year": 2013,
+  "actors": [
+   "Bradley Cooper",
+   "Justin Bartha",
+   "Zach Galifianakis",
+   "Ed Helms"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 2.0
+ },
+ {
+  "title": "10 Things I Hate About You",
+  "year": 1999,
+  "actors": [
+   "Larisa Oleynik",
+   "Joseph Gordon-Levitt",
+   "Julia Stiles",
+   "Heath Ledger"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.47
+ },
+ {
+  "title": "Untouchables, The",
+  "year": 1987,
+  "actors": [
+   "Andy Garcia",
+   "Charles Martin Smith",
+   "Sean Connery",
+   "Kevin Costner"
+  ],
+  "genres": [
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.91
+ },
+ {
+  "title": "Mist, The",
+  "year": 2007,
+  "actors": [
+   "Thomas Jane",
+   "Andre Braugher",
+   "Laurie Holden",
+   "Marcia Gay Harden"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Horror"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Band of Brothers",
+  "year": 2001,
+  "actors": [
+   "Scott Grimes",
+   "Ron Livingston",
+   "Damian Lewis"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 4.39
+ },
+ {
+  "title": "Gone in 60 Seconds",
+  "year": 2000,
+  "actors": [
+   "T.J. Cross",
+   "Angelina Jolie",
+   "Giovanni Ribisi",
+   "Nicolas Cage"
+  ],
+  "genres": [
+   "Crime",
+   "Action"
+  ],
+  "rating": 2.78
+ },
+ {
+  "title": "Liar Liar",
+  "year": 1997,
+  "actors": [
+   "Jim Carrey",
+   "Cary Elwes",
+   "Justin Cooper",
+   "Maura Tierney"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.19
+ },
+ {
+  "title": "North by Northwest",
+  "year": 1959,
+  "actors": [
+   "James Mason",
+   "Cary Grant",
+   "Jessie Royce Landis",
+   "Eva Marie Saint"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Mystery",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.27
+ },
+ {
+  "title": "Insomnia",
+  "year": 2002,
+  "actors": [
+   "Al Pacino",
+   "Hilary Swank",
+   "Oliver 'Ole' Zemen",
+   "Martin Donovan"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.33
+ },
+ {
+  "title": "Once Upon a Time in America",
+  "year": 1984,
+  "actors": [
+   "Joe Pesci",
+   "Elizabeth McGovern",
+   "James Woods",
+   "Robert De Niro"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 4.18
+ },
+ {
+  "title": "Gattaca",
+  "year": 1997,
+  "actors": [
+   "Xander Berkeley",
+   "Gore Vidal",
+   "Uma Thurman",
+   "Ethan Hawke"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama"
+  ],
+  "rating": 3.68
+ },
+ {
+  "title": "Crouching Tiger, Hidden Dragon (Wo hu cang long)",
+  "year": 2000,
+  "actors": [
+   "Michelle Yeoh",
+   "Chang Chen",
+   "Chow Yun-Fat",
+   "Ziyi Zhang"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.86
+ },
+ {
+  "title": "From Dusk Till Dawn",
+  "year": 1996,
+  "actors": [
+   "George Clooney",
+   "Juliette Lewis",
+   "Harvey Keitel",
+   "Quentin Tarantino"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.02
+ },
+ {
+  "title": "Top Gun",
+  "year": 1986,
+  "actors": [
+   "Val Kilmer",
+   "Anthony Edwards",
+   "Kelly McGillis",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Romance",
+   "Action"
+  ],
+  "rating": 3.32
+ },
+ {
+  "title": "Forgetting Sarah Marshall",
+  "year": 2008,
+  "actors": [
+   "Jason Segel",
+   "Kristen Bell",
+   "Russell Brand",
+   "Mila Kunis"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.3
+ },
+ {
+  "title": "Bridesmaids",
+  "year": 2011,
+  "actors": [
+   "Kristen Wiig",
+   "Tom Yi",
+   "Maya Rudolph",
+   "Terry Crews"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.44
+ },
+ {
+  "title": "Princess Mononoke (Mononoke-hime)",
+  "year": 1997,
+  "actors": [
+   "Billy Crudup",
+   "John DiMaggio",
+   "Minnie Driver",
+   "Billy Bob Thornton"
+  ],
+  "genres": [
+   "Fantasy",
+   "Drama",
+   "Animation",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.13
+ },
+ {
+  "title": "Kingdom of Heaven",
+  "year": 2005,
+  "actors": [
+   "Eriq Ebouaney",
+   "Nathalie Cox",
+   "Michael Sheen",
+   "Martin Hancock"
+  ],
+  "genres": [
+   "War",
+   "Romance",
+   "Drama",
+   "Action"
+  ],
+  "rating": 2.95
+ },
+ {
+  "title": "Law Abiding Citizen",
+  "year": 2009,
+  "actors": [
+   "Gerard Butler",
+   "Jamie Foxx",
+   "Colm Meaney",
+   "Bruce McGill"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 3.58
+ },
+ {
+  "title": "Zero Dark Thirty",
+  "year": 2012,
+  "actors": [
+   "Jason Clarke",
+   "Kyle Chandler",
+   "Jessica Chastain",
+   "Reda Kateb"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.59
+ },
+ {
+  "title": "Jurassic Park III",
+  "year": 2001,
+  "actors": [
+   "Alessandro Nivola",
+   "Téa Leoni",
+   "William H. Macy",
+   "Sam Neill"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.48
+ },
+ {
+  "title": "Fifty Shades of Grey",
+  "year": 2015,
+  "actors": [
+   "Jennifer Ehle",
+   "Dakota Johnson",
+   "Eloise Mumford",
+   "Jamie Dornan"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 0.5
+ },
+ {
+  "title": "Ace Ventura: Pet Detective",
+  "year": 1994,
+  "actors": [
+   "Jim Carrey",
+   "Tone Loc",
+   "Sean Young",
+   "Courteney Cox"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 2.87
+ },
+ {
+  "title": "Once Upon a Time in the West (C'era una volta il West)",
+  "year": 1968,
+  "actors": [
+   "Claudia Cardinale",
+   "Charles Bronson",
+   "Jason Robards",
+   "Henry Fonda"
+  ],
+  "genres": [
+   "Western",
+   "Drama",
+   "Action"
+  ],
+  "rating": 4.22
+ },
+ {
+  "title": "Chinatown",
+  "year": 1974,
+  "actors": [
+   "Jack Nicholson",
+   "Perry Lopez",
+   "John Huston",
+   "Faye Dunaway"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Film-Noir",
+   "Crime"
+  ],
+  "rating": 4.34
+ },
+ {
+  "title": "How to Train Your Dragon 2",
+  "year": 2014,
+  "actors": [
+   "Gerard Butler",
+   "Cate Blanchett",
+   "Craig Ferguson",
+   "Jay Baruchel"
+  ],
+  "genres": [
+   "Animation",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 4.12
+ },
+ {
+  "title": "Fugitive, The",
+  "year": 1993,
+  "actors": [
+   "Harrison Ford",
+   "Julianne Moore",
+   "Sela Ward",
+   "Tommy Lee Jones"
+  ],
+  "genres": [
+   "Thriller"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Fear and Loathing in Las Vegas",
+  "year": 1998,
+  "actors": [
+   "Ellen Barkin",
+   "Tobey Maguire",
+   "Benicio Del Toro",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 3.62
+ },
+ {
+  "title": "Mission: Impossible - Rogue Nation",
+  "year": 2015,
+  "actors": [
+   "Simon Pegg",
+   "Rebecca Ferguson",
+   "Jeremy Renner",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.57
+ },
+ {
+  "title": "Stardust",
+  "year": 2007,
+  "actors": [
+   "David Kelly",
+   "Alastair MacIntosh",
+   "Bimbo Hart",
+   "Ian McKellen"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 3.87
+ },
+ {
+  "title": "Gone with the Wind",
+  "year": 1939,
+  "actors": [
+   "Evelyn Keyes",
+   "Vivien Leigh",
+   "Barbara O'Neil",
+   "Thomas Mitchell"
+  ],
+  "genres": [
+   "War",
+   "Romance",
+   "Drama"
+  ],
+  "rating": 4.04
+ },
+ {
+  "title": "John Carter",
+  "year": 2012,
+  "actors": [
+   "Willem Dafoe",
+   "Samantha Morton",
+   "Lynn Collins",
+   "Taylor Kitsch"
+  ],
+  "genres": [
+   "IMAX",
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.94
+ },
+ {
+  "title": "Batman Returns",
+  "year": 1992,
+  "actors": [
+   "Michael Keaton",
+   "Christopher Walken",
+   "Michelle Pfeiffer",
+   "Danny DeVito"
+  ],
+  "genres": [
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.09
+ },
+ {
+  "title": "Graduate, The",
+  "year": 1967,
+  "actors": [
+   "Anne Bancroft",
+   "William Daniels",
+   "Katharine Ross",
+   "Dustin Hoffman"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 4.12
+ },
+ {
+  "title": "Robin Hood",
+  "year": 2010,
+  "actors": [
+   "Russell Crowe",
+   "William Hurt",
+   "Max von Sydow",
+   "Cate Blanchett"
+  ],
+  "genres": [
+   "War",
+   "Romance",
+   "Drama",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.75
+ },
+ {
+  "title": "A-Team, The",
+  "year": 2010,
+  "actors": [
+   "Liam Neeson",
+   "Quinton 'Rampage' Jackson",
+   "Jessica Biel",
+   "Bradley Cooper"
+  ],
+  "genres": [
+   "Thriller",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 2.83
+ },
+ {
+  "title": "Step Brothers",
+  "year": 2008,
+  "actors": [
+   "Richard Jenkins",
+   "Mary Steenburgen",
+   "John C. Reilly",
+   "Will Ferrell"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "28 Weeks Later",
+  "year": 2007,
+  "actors": [
+   "Robert Carlyle",
+   "Harold Perrineau",
+   "Jeremy Renner",
+   "Rose Byrne"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Horror"
+  ],
+  "rating": 3.43
+ },
+ {
+  "title": "Fantastic Four: Rise of the Silver Surfer",
+  "year": 2007,
+  "actors": [
+   "Michael Chiklis",
+   "Chris Evans",
+   "Jessica Alba",
+   "Ioan Gruffudd"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 1.94
+ },
+ {
+  "title": "Meet the Fockers",
+  "year": 2004,
+  "actors": [
+   "Barbra Streisand",
+   "Dustin Hoffman",
+   "Robert De Niro",
+   "Ben Stiller"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.32
+ },
+ {
+  "title": "Dictator, The",
+  "year": 2012,
+  "actors": [
+   "Liam Campora",
+   "Sayed Badreya",
+   "Sacha Baron Cohen",
+   "Anna Faris"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "To Kill a Mockingbird",
+  "year": 1962,
+  "actors": [
+   "Gregory Peck",
+   "Rosemary Murphy",
+   "Frank Overton",
+   "John Megna"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 4.18
+ },
+ {
+  "title": "Unknown",
+  "year": 2011,
+  "actors": [
+   "Aidan Quinn",
+   "January Jones",
+   "Diane Kruger",
+   "Liam Neeson"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "Hulk",
+  "year": 2003,
+  "actors": [
+   "Josh Lucas",
+   "Sam Elliott",
+   "Eric Bana",
+   "Jennifer Connelly"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.38
+ },
+ {
+  "title": "Pretty Woman",
+  "year": 1990,
+  "actors": [
+   "Jason Alexander",
+   "Ralph Bellamy",
+   "Julia Roberts",
+   "Richard Gere"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.36
+ },
+ {
+  "title": "Pitch Perfect",
+  "year": 2012,
+  "actors": [
+   "Anna Kendrick",
+   "Brittany Snow",
+   "Ben Platt",
+   "Skylar Astin"
+  ],
+  "genres": [
+   "Musical",
+   "Comedy"
+  ],
+  "rating": 3.93
+ },
+ {
+  "title": "1408",
+  "year": 2007,
+  "actors": [
+   "Walter Lewis",
+   "Margot Leicester",
+   "Paul Birchard",
+   "John Cusack"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Drama"
+  ],
+  "rating": 3.57
+ },
+ {
+  "title": "Death Proof",
+  "year": 2007,
+  "actors": [
+   "Vanessa Ferlito",
+   "Rosario Dawson",
+   "Zoë Bell",
+   "Kurt Russell"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Crime",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.62
+ },
+ {
+  "title": "Bug's Life, A",
+  "year": 1998,
+  "actors": [
+   "Dave Foley",
+   "Hayden Panettiere",
+   "Julia Louis-Dreyfus",
+   "Kevin Spacey"
+  ],
+  "genres": [
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.61
+ },
+ {
+  "title": "School of Rock",
+  "year": 2003,
+  "actors": [
+   "Jack Black",
+   "Chris Stack",
+   "Lucas Papaelias",
+   "Adam Pascal"
+  ],
+  "genres": [
+   "Musical",
+   "Comedy"
+  ],
+  "rating": 3.53
+ },
+ {
+  "title": "Hannibal",
+  "year": 2001,
+  "actors": [
+   "Anthony Hopkins",
+   "Ray Liotta",
+   "Gary Oldman",
+   "Julianne Moore"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror"
+  ],
+  "rating": 3.06
+ },
+ {
+  "title": "Royal Tenenbaums, The",
+  "year": 2001,
+  "actors": [
+   "Gene Hackman",
+   "Ben Stiller",
+   "Gwyneth Paltrow",
+   "Anjelica Huston"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.75
+ },
+ {
+  "title": "Apollo 13",
+  "year": 1995,
+  "actors": [
+   "Gary Sinise",
+   "Kevin Bacon",
+   "Bill Paxton",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "IMAX",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 3.9
+ },
+ {
+  "title": "Howl's Moving Castle (Hauru no ugoku shiro)",
+  "year": 2004,
+  "actors": [
+   "Tatsuya Gashûin",
+   "Akihiro Miwa",
+   "Takuya Kimura",
+   "Chieko Baishô"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 4.2
+ },
+ {
+  "title": "Shrek the Third",
+  "year": 2007,
+  "actors": [
+   "Cameron Diaz",
+   "Antonio Banderas",
+   "Eddie Murphy",
+   "Mike Myers"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.12
+ },
+ {
+  "title": "Hellboy II: The Golden Army",
+  "year": 2008,
+  "actors": [
+   "Ron Perlman",
+   "John Alexander",
+   "Doug Jones",
+   "Selma Blair"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.31
+ },
+ {
+  "title": "Vanilla Sky",
+  "year": 2001,
+  "actors": [
+   "Penélope Cruz",
+   "Cameron Diaz",
+   "Kurt Russell",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Romance",
+   "Mystery"
+  ],
+  "rating": 3.01
+ },
+ {
+  "title": "Underworld",
+  "year": 2003,
+  "actors": [
+   "Kate Beckinsale",
+   "Shane Brolly",
+   "Michael Sheen",
+   "Scott Speedman"
+  ],
+  "genres": [
+   "Horror",
+   "Fantasy",
+   "Action"
+  ],
+  "rating": 3.19
+ },
+ {
+  "title": "Patriot, The",
+  "year": 2000,
+  "actors": [
+   "Heath Ledger",
+   "Jason Isaacs",
+   "Joely Richardson",
+   "Mel Gibson"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.29
+ },
+ {
+  "title": "Phone Booth",
+  "year": 2002,
+  "actors": [
+   "Radha Mitchell",
+   "Forest Whitaker",
+   "Kiefer Sutherland",
+   "Colin Farrell"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 3.41
+ },
+ {
+  "title": "Almost Famous",
+  "year": 2000,
+  "actors": [
+   "Billy Crudup",
+   "Jason Lee",
+   "Kate Hudson",
+   "Frances McDormand"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.89
+ },
+ {
+  "title": "Descendants, The",
+  "year": 2011,
+  "actors": [
+   "George Clooney",
+   "Nick Krause",
+   "Amara Miller",
+   "Shailene Woodley"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.8
+ },
+ {
+  "title": "Neighbors",
+  "year": 2014,
+  "actors": [
+   "Zoey Vargas",
+   "Elise Vargas",
+   "Rose Byrne",
+   "Seth Rogen"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.13
+ },
+ {
+  "title": "Panic Room",
+  "year": 2002,
+  "actors": [
+   "Jodie Foster",
+   "Dwight Yoakam",
+   "Forest Whitaker",
+   "Kristen Stewart"
+  ],
+  "genres": [
+   "Thriller"
+  ],
+  "rating": 3.22
+ },
+ {
+  "title": "Angels & Demons",
+  "year": 2009,
+  "actors": [
+   "Stellan Skarsgård",
+   "Ayelet Zurer",
+   "Ewan McGregor",
+   "Tom Hanks"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.2
+ },
+ {
+  "title": "Alien³ (a.k.a. Alien 3)",
+  "year": 1992,
+  "actors": [
+   "Sigourney Weaver",
+   "Paul McGann",
+   "Charles Dance",
+   "Charles S. Dutton"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Horror",
+   "Action"
+  ],
+  "rating": 3.18
+ },
+ {
+  "title": "Red Dragon",
+  "year": 2002,
+  "actors": [
+   "Anthony Hopkins",
+   "Edward Norton",
+   "Harvey Keitel",
+   "Ralph Fiennes"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Crime"
+  ],
+  "rating": 3.76
+ },
+ {
+  "title": "Grey, The",
+  "year": 2011,
+  "actors": [
+   "Dallas Roberts",
+   "Dermot Mulroney",
+   "Frank Grillo",
+   "Liam Neeson"
+  ],
+  "genres": [
+   "Drama",
+   "Action"
+  ],
+  "rating": 2.0
+ },
+ {
+  "title": "Jumanji",
+  "year": 1995,
+  "actors": [
+   "Bradley Pierce",
+   "Kirsten Dunst",
+   "Jonathan Hyde",
+   "Robin Williams"
+  ],
+  "genres": [
+   "Fantasy",
+   "Children",
+   "Adventure"
+  ],
+  "rating": 3.4
+ },
+ {
+  "title": "Chronicle",
+  "year": 2012,
+  "actors": [
+   "Michael Kelly",
+   "Michael B. Jordan",
+   "Alex Russell",
+   "Dane DeHaan"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.2
+ },
+ {
+  "title": "Battleship",
+  "year": 2012,
+  "actors": [
+   "Brooklyn Decker",
+   "Rihanna",
+   "Alexander Skarsgård",
+   "Taylor Kitsch"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 2.5
+ },
+ {
+  "title": "Total Recall",
+  "year": 2012,
+  "actors": [
+   "Bryan Cranston",
+   "Jessica Biel",
+   "Kate Beckinsale",
+   "Colin Farrell"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 2.72
+ },
+ {
+  "title": "Notting Hill",
+  "year": 1999,
+  "actors": [
+   "Julia Roberts",
+   "Rhys Ifans",
+   "Richard McCabe",
+   "Hugh Grant"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 3.38
+ },
+ {
+  "title": "Dredd",
+  "year": 2012,
+  "actors": [
+   "Porteus Xandau",
+   "Andile Mngadi",
+   "Rachel Wood",
+   "Karl Urban"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.2
+ },
+ {
+  "title": "Road to Perdition",
+  "year": 2002,
+  "actors": [
+   "Jennifer Jason Leigh",
+   "Liam Aiken",
+   "Rob Maxey",
+   "Tyler Hoechlin"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.39
+ },
+ {
+  "title": "American Pie 2",
+  "year": 2001,
+  "actors": [
+   "Chris Klein",
+   "Alyson Hannigan",
+   "Shannon Elizabeth",
+   "Jason Biggs"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 2.87
+ },
+ {
+  "title": "Changeling",
+  "year": 2008,
+  "actors": [
+   "Angelina Jolie",
+   "Michael Kelly",
+   "Michelle Gunn",
+   "Gattlin Griffith"
+  ],
+  "genres": [
+   "Mystery",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.67
+ },
+ {
+  "title": "Adjustment Bureau, The",
+  "year": 2011,
+  "actors": [
+   "Matt Damon",
+   "Florence Kastriner",
+   "Lisa Thoreson",
+   "Emily Blunt"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Romance"
+  ],
+  "rating": 3.29
+ },
+ {
+  "title": "Fast & Furious (Fast and the Furious 4, The)",
+  "year": 2009,
+  "actors": [
+   "Vin Diesel",
+   "Jordana Brewster",
+   "Paul Walker",
+   "Michelle Rodriguez"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.2
+ },
+ {
+  "title": "Office Space",
+  "year": 1999,
+  "actors": [
+   "Ron Livingston",
+   "Ajay Naidu",
+   "David Herman",
+   "Jennifer Aniston"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "GoldenEye",
+  "year": 1995,
+  "actors": [
+   "Pierce Brosnan",
+   "Famke Janssen",
+   "Izabella Scorupco",
+   "Sean Bean"
+  ],
+  "genres": [
+   "Thriller",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.45
+ },
+ {
+  "title": "Boondock Saints, The",
+  "year": 1999,
+  "actors": [
+   "Willem Dafoe",
+   "David Della Rocco",
+   "Norman Reedus",
+   "Sean Patrick Flanery"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.52
+ },
+ {
+  "title": "Lone Survivor",
+  "year": 2013,
+  "actors": [
+   "Taylor Kitsch",
+   "Ben Foster",
+   "Mark Wahlberg",
+   "Emile Hirsch"
+  ],
+  "genres": [
+   "War",
+   "Thriller",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "Kick-Ass 2",
+  "year": 2013,
+  "actors": [
+   "Claudia Lee",
+   "Morris Chestnut",
+   "Chloë Grace Moretz",
+   "Aaron Taylor-Johnson"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 2.33
+ },
+ {
+  "title": "3 Idiots",
+  "year": 2009,
+  "actors": [
+   "R. Madhavan",
+   "Aamir Khan",
+   "Kareena Kapoor",
+   "Sharman Joshi"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Noah",
+  "year": 2014,
+  "actors": [
+   "Ray Winstone",
+   "Jennifer Connelly",
+   "Russell Crowe",
+   "Anthony Hopkins"
+  ],
+  "genres": [
+   "IMAX",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 2.25
+ },
+ {
+  "title": "Contact",
+  "year": 1997,
+  "actors": [
+   "Geoffrey Blake",
+   "Jodie Foster",
+   "David Morse",
+   "Jena Malone"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Drama"
+  ],
+  "rating": 3.73
+ },
+ {
+  "title": "Zoolander",
+  "year": 2001,
+  "actors": [
+   "Will Ferrell",
+   "Christine Taylor",
+   "Owen Wilson",
+   "Ben Stiller"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.23
+ },
+ {
+  "title": "Blow",
+  "year": 2001,
+  "actors": [
+   "Penélope Cruz",
+   "Franka Potente",
+   "Rachel Griffiths",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.49
+ },
+ {
+  "title": "Resident Evil",
+  "year": 2002,
+  "actors": [
+   "Anna Bolt",
+   "Indra Ové",
+   "Oscar Pearce",
+   "Ryan McCluskey"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Horror",
+   "Action"
+  ],
+  "rating": 3.0
+ },
+ {
+  "title": "Dark Shadows",
+  "year": 2012,
+  "actors": [
+   "Helena Bonham Carter",
+   "Eva Green",
+   "Michelle Pfeiffer",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "IMAX",
+   "Horror",
+   "Comedy"
+  ],
+  "rating": 2.25
+ },
+ {
+  "title": "Role Models",
+  "year": 2008,
+  "actors": [
+   "Seann William Scott",
+   "Bobb'e J. Thompson",
+   "Christopher Mintz-Plasse",
+   "Paul Rudd"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.43
+ },
+ {
+  "title": "Vicky Cristina Barcelona",
+  "year": 2008,
+  "actors": [
+   "Chris Messina",
+   "Christopher Evan Welch",
+   "Scarlett Johansson",
+   "Rebecca Hall"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.21
+ },
+ {
+  "title": "Lincoln",
+  "year": 2012,
+  "actors": [
+   "Joseph Gordon-Levitt",
+   "David Strathairn",
+   "Sally Field",
+   "Daniel Day-Lewis"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 3.43
+ },
+ {
+  "title": "Sucker Punch",
+  "year": 2011,
+  "actors": [
+   "Emily Browning",
+   "Jena Malone",
+   "Vanessa Hudgens",
+   "Abbie Cornish"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Fantasy",
+   "Action"
+  ],
+  "rating": 2.17
+ },
+ {
+  "title": "Non-Stop",
+  "year": 2014,
+  "actors": [
+   "Scoot McNairy",
+   "Liam Neeson",
+   "Michelle Dockery",
+   "Julianne Moore"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Action"
+  ],
+  "rating": 3.58
+ },
+ {
+  "title": "Home Alone 2: Lost in New York",
+  "year": 1992,
+  "actors": [
+   "Macaulay Culkin",
+   "Catherine O'Hara",
+   "Daniel Stern",
+   "Joe Pesci"
+  ],
+  "genres": [
+   "Comedy",
+   "Children"
+  ],
+  "rating": 2.47
+ },
+ {
+  "title": "Insidious",
+  "year": 2010,
+  "actors": [
+   "Patrick Wilson",
+   "Lin Shaye",
+   "Ty Simpkins",
+   "Rose Byrne"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Fantasy"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "Crank",
+  "year": 2006,
+  "actors": [
+   "Jason Statham",
+   "Efren Ramirez",
+   "Jose Pablo Cantillo",
+   "Amy Smart"
+  ],
+  "genres": [
+   "Thriller",
+   "Action"
+  ],
+  "rating": 3.14
+ },
+ {
+  "title": "About Time",
+  "year": 2013,
+  "actors": [
+   "Lydia Wilson",
+   "Bill Nighy",
+   "Rachel McAdams",
+   "Domhnall Gleeson"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 4.03
+ },
+ {
+  "title": "I Am Number Four",
+  "year": 2011,
+  "actors": [
+   "Dianna Agron",
+   "Teresa Palmer",
+   "Timothy Olyphant",
+   "Alex Pettyfer"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 2.67
+ },
+ {
+  "title": "Village, The",
+  "year": 2004,
+  "actors": [
+   "Adrien Brody",
+   "Joaquin Phoenix",
+   "Bryce Dallas Howard",
+   "William Hurt"
+  ],
+  "genres": [
+   "Thriller",
+   "Mystery",
+   "Drama"
+  ],
+  "rating": 3.02
+ },
+ {
+  "title": "Thank You for Smoking",
+  "year": 2005,
+  "actors": [
+   "Aaron Eckhart",
+   "Mary Jo Smith",
+   "Eric Haberman",
+   "Joan Lunden"
+  ],
+  "genres": [
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.91
+ },
+ {
+  "title": "Pitch Black",
+  "year": 2000,
+  "actors": [
+   "Vin Diesel",
+   "Keith David",
+   "Cole Hauser",
+   "Radha Mitchell"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Horror"
+  ],
+  "rating": 3.27
+ },
+ {
+  "title": "RocknRolla",
+  "year": 2008,
+  "actors": [
+   "Mark Strong",
+   "Thandie Newton",
+   "Tom Wilkinson",
+   "Gerard Butler"
+  ],
+  "genres": [
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.55
+ },
+ {
+  "title": "Scent of a Woman",
+  "year": 1992,
+  "actors": [
+   "Al Pacino",
+   "Gabrielle Anwar",
+   "James Rebhorn",
+   "Chris O'Donnell"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.95
+ },
+ {
+  "title": "Dawn of the Dead",
+  "year": 2004,
+  "actors": [
+   "Sarah Polley",
+   "Mekhi Phifer",
+   "Jake Weber",
+   "Ving Rhames"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Drama",
+   "Action"
+  ],
+  "rating": 3.4
+ },
+ {
+  "title": "Van Helsing",
+  "year": 2004,
+  "actors": [
+   "Hugh Jackman",
+   "David Wenham",
+   "Richard Roxburgh",
+   "Kate Beckinsale"
+  ],
+  "genres": [
+   "Horror",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.84
+ },
+ {
+  "title": "Olympus Has Fallen",
+  "year": 2013,
+  "actors": [
+   "Aaron Eckhart",
+   "Dylan McDermott",
+   "Finley Jacobsen",
+   "Gerard Butler"
+  ],
+  "genres": [
+   "Thriller",
+   "Action"
+  ],
+  "rating": 3.1
+ },
+ {
+  "title": "Atonement",
+  "year": 2007,
+  "actors": [
+   "Saoirse Ronan",
+   "Keira Knightley",
+   "Julia West",
+   "Brenda Blethyn"
+  ],
+  "genres": [
+   "War",
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.83
+ },
+ {
+  "title": "Pride & Prejudice",
+  "year": 2005,
+  "actors": [
+   "Keira Knightley",
+   "Jena Malone",
+   "Rosamund Pike",
+   "Talulah Riley"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.73
+ },
+ {
+  "title": "21",
+  "year": 2008,
+  "actors": [
+   "Jim Sturgess",
+   "Aaron Yoo",
+   "Kevin Spacey",
+   "Kate Bosworth"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.81
+ },
+ {
+  "title": "Gone Baby Gone",
+  "year": 2007,
+  "actors": [
+   "Casey Affleck",
+   "Ed Harris",
+   "Morgan Freeman",
+   "Michelle Monaghan"
+  ],
+  "genres": [
+   "Mystery",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.79
+ },
+ {
+  "title": "Fountain, The",
+  "year": 2006,
+  "actors": [
+   "Hugh Jackman",
+   "Mark Margolis",
+   "Ellen Burstyn",
+   "Rachel Weisz"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Drama"
+  ],
+  "rating": 3.13
+ },
+ {
+  "title": "Paul",
+  "year": 2011,
+  "actors": [
+   "Simon Pegg",
+   "Nick Frost",
+   "Mia Stallard",
+   "Seth Rogen"
+  ],
+  "genres": [
+   "Sci-Fi",
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 2.81
+ },
+ {
+  "title": "Perfume: The Story of a Murderer",
+  "year": 2006,
+  "actors": [
+   "Ben Whishaw",
+   "Roger Salvany",
+   "Gonzalo Cunill",
+   "Francesc Albiol"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.22
+ },
+ {
+  "title": "Lethal Weapon",
+  "year": 1987,
+  "actors": [
+   "Danny Glover",
+   "Mitchell Ryan",
+   "Gary Busey",
+   "Mel Gibson"
+  ],
+  "genres": [
+   "Drama",
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.59
+ },
+ {
+  "title": "Eastern Promises",
+  "year": 2007,
+  "actors": [
+   "Naomi Watts",
+   "Sarah-Jeanne Labrosse",
+   "Mina E. Mina",
+   "Josef Altin"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.71
+ },
+ {
+  "title": "Ice Age 2: The Meltdown",
+  "year": 2006,
+  "actors": [
+   "Seann William Scott",
+   "Denis Leary",
+   "John Leguizamo",
+   "Ray Romano"
+  ],
+  "genres": [
+   "Comedy",
+   "Children",
+   "Animation",
+   "Adventure"
+  ],
+  "rating": 3.18
+ },
+ {
+  "title": "The Artist",
+  "year": 2011,
+  "actors": [
+   "James Cromwell",
+   "John Goodman",
+   "Bérénice Bejo",
+   "Jean Dujardin"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.83
+ },
+ {
+  "title": "True Lies",
+  "year": 1994,
+  "actors": [
+   "Arnold Schwarzenegger",
+   "Bill Paxton",
+   "Tom Arnold",
+   "Jamie Lee Curtis"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 3.52
+ },
+ {
+  "title": "Annie Hall",
+  "year": 1977,
+  "actors": [
+   "Carol Kane",
+   "Tony Roberts",
+   "Diane Keaton",
+   "Woody Allen"
+  ],
+  "genres": [
+   "Romance",
+   "Comedy"
+  ],
+  "rating": 4.09
+ },
+ {
+  "title": "Garden State",
+  "year": 2004,
+  "actors": [
+   "Zach Braff",
+   "Austin Lysy",
+   "George C. Wolfe",
+   "Kenneth Graymez"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "21 Grams",
+  "year": 2003,
+  "actors": [
+   "Sean Penn",
+   "Carly Nahon",
+   "Danny Huston",
+   "Naomi Watts"
+  ],
+  "genres": [
+   "Thriller",
+   "Romance",
+   "Mystery",
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.32
+ },
+ {
+  "title": "Walk the Line",
+  "year": 2005,
+  "actors": [
+   "Robert Patrick",
+   "Ginnifer Goodwin",
+   "Reese Witherspoon",
+   "Joaquin Phoenix"
+  ],
+  "genres": [
+   "Romance",
+   "Musical",
+   "Drama"
+  ],
+  "rating": 3.88
+ },
+ {
+  "title": "Jerry Maguire",
+  "year": 1996,
+  "actors": [
+   "Kelly Preston",
+   "Renée Zellweger",
+   "Cuba Gooding Jr.",
+   "Tom Cruise"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.7
+ },
+ {
+  "title": "Sunshine",
+  "year": 2007,
+  "actors": [
+   "Michelle Yeoh",
+   "Cillian Murphy",
+   "Rose Byrne",
+   "Troy Garity"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 3.41
+ },
+ {
+  "title": "Ides of March, The",
+  "year": 2011,
+  "actors": [
+   "Paul Giamatti",
+   "Philip Seymour Hoffman",
+   "George Clooney",
+   "Ryan Gosling"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.94
+ },
+ {
+  "title": "Lawrence of Arabia",
+  "year": 1962,
+  "actors": [
+   "Jack Hawkins",
+   "Anthony Quinn",
+   "Alec Guinness",
+   "Peter O'Toole"
+  ],
+  "genres": [
+   "War",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 4.22
+ },
+ {
+  "title": "Don Jon",
+  "year": 2013,
+  "actors": [
+   "Tony Danza",
+   "Joseph Gordon-Levitt",
+   "Julianne Moore",
+   "Scarlett Johansson"
+  ],
+  "genres": [
+   "Romance",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.2
+ },
+ {
+  "title": "Reader, The",
+  "year": 2008,
+  "actors": [
+   "Ralph Fiennes",
+   "Kate Winslet",
+   "David Kross",
+   "Jeanette Hain"
+  ],
+  "genres": [
+   "Romance",
+   "Drama"
+  ],
+  "rating": 3.25
+ },
+ {
+  "title": "Blade",
+  "year": 1998,
+  "actors": [
+   "Wesley Snipes",
+   "Stephen Dorff",
+   "N'Bushe Wright",
+   "Kris Kristofferson"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Action"
+  ],
+  "rating": 3.31
+ },
+ {
+  "title": "Batman Forever",
+  "year": 1995,
+  "actors": [
+   "Nicole Kidman",
+   "Jim Carrey",
+   "Tommy Lee Jones",
+   "Val Kilmer"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.78
+ },
+ {
+  "title": "2 Fast 2 Furious (Fast and the Furious 2, The)",
+  "year": 2003,
+  "actors": [
+   "Tyrese Gibson",
+   "Paul Walker",
+   "Cole Hauser",
+   "Eva Mendes"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Action"
+  ],
+  "rating": 1.92
+ },
+ {
+  "title": "Batman & Robin",
+  "year": 1997,
+  "actors": [
+   "Arnold Schwarzenegger",
+   "Uma Thurman",
+   "Chris O'Donnell",
+   "George Clooney"
+  ],
+  "genres": [
+   "Thriller",
+   "Fantasy",
+   "Adventure",
+   "Action"
+  ],
+  "rating": 2.15
+ },
+ {
+  "title": "Boogie Nights",
+  "year": 1997,
+  "actors": [
+   "Luis Guzmán",
+   "Rico Bueno",
+   "Julianne Moore",
+   "Burt Reynolds"
+  ],
+  "genres": [
+   "Drama"
+  ],
+  "rating": 3.92
+ },
+ {
+  "title": "Saw II",
+  "year": 2005,
+  "actors": [
+   "Erik Knudsen",
+   "Donnie Wahlberg",
+   "Shawnee Smith",
+   "Tobin Bell"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror"
+  ],
+  "rating": 3.25
+ },
+ {
+  "title": "Stranger than Fiction",
+  "year": 2006,
+  "actors": [
+   "Martha Espinoza",
+   "Guy Massey",
+   "William Dick",
+   "Will Ferrell"
+  ],
+  "genres": [
+   "Romance",
+   "Fantasy",
+   "Drama",
+   "Comedy"
+  ],
+  "rating": 3.66
+ },
+ {
+  "title": "Disturbia",
+  "year": 2007,
+  "actors": [
+   "David Morse",
+   "Carrie-Anne Moss",
+   "Sarah Roemer",
+   "Shia LaBeouf"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama"
+  ],
+  "rating": 3.65
+ },
+ {
+  "title": "Enemy of the State",
+  "year": 1998,
+  "actors": [
+   "Will Smith",
+   "Lisa Bonet",
+   "Jon Voight",
+   "Gene Hackman"
+  ],
+  "genres": [
+   "Thriller",
+   "Action"
+  ],
+  "rating": 3.48
+ },
+ {
+  "title": "Knowing",
+  "year": 2009,
+  "actors": [
+   "Lara Robinson",
+   "Rose Byrne",
+   "Chandler Canterbury",
+   "Nicolas Cage"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Mystery",
+   "Drama",
+   "Action"
+  ],
+  "rating": 2.71
+ },
+ {
+  "title": "Other Guys, The",
+  "year": 2010,
+  "actors": [
+   "Mark Wahlberg",
+   "Eva Mendes",
+   "Derek Jeter",
+   "Will Ferrell"
+  ],
+  "genres": [
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.43
+ },
+ {
+  "title": "Enemy at the Gates",
+  "year": 2001,
+  "actors": [
+   "Jude Law",
+   "Ed Harris",
+   "Joseph Fiennes",
+   "Rachel Weisz"
+  ],
+  "genres": [
+   "War",
+   "Drama"
+  ],
+  "rating": 3.69
+ },
+ {
+  "title": "Scary Movie",
+  "year": 2000,
+  "actors": [
+   "Carmen Electra",
+   "Giacomo Baessato",
+   "Frank B. Moore",
+   "Dave Sheridan"
+  ],
+  "genres": [
+   "Horror",
+   "Comedy"
+  ],
+  "rating": 2.58
+ },
+ {
+  "title": "History of Violence, A",
+  "year": 2005,
+  "actors": [
+   "Ed Harris",
+   "William Hurt",
+   "Maria Bello",
+   "Viggo Mortensen"
+  ],
+  "genres": [
+   "Thriller",
+   "Drama",
+   "Crime",
+   "Action"
+  ],
+  "rating": 3.63
+ },
+ {
+  "title": "Old School",
+  "year": 2003,
+  "actors": [
+   "Will Ferrell",
+   "Jeremy Piven",
+   "Vince Vaughn",
+   "Luke Wilson"
+  ],
+  "genres": [
+   "Comedy"
+  ],
+  "rating": 3.5
+ },
+ {
+  "title": "Corpse Bride",
+  "year": 2005,
+  "actors": [
+   "Emily Watson",
+   "Helena Bonham Carter",
+   "Tracey Ullman",
+   "Johnny Depp"
+  ],
+  "genres": [
+   "Romance",
+   "Musical",
+   "Fantasy",
+   "Comedy",
+   "Animation"
+  ],
+  "rating": 3.74
+ },
+ {
+  "title": "Beetlejuice",
+  "year": 1988,
+  "actors": [
+   "Maurice Page",
+   "Annie McEnroe",
+   "Geena Davis",
+   "Alec Baldwin"
+  ],
+  "genres": [
+   "Fantasy",
+   "Comedy"
+  ],
+  "rating": 3.44
+ },
+ {
+  "title": "Dances with Wolves",
+  "year": 1990,
+  "actors": [
+   "Rodney A. Grant",
+   "Graham Greene",
+   "Mary McDonnell",
+   "Kevin Costner"
+  ],
+  "genres": [
+   "Western",
+   "Drama",
+   "Adventure"
+  ],
+  "rating": 3.72
+ },
+ {
+  "title": "Me, Myself & Irene",
+  "year": 2000,
+  "actors": [
+   "Jim Carrey",
+   "Mongo Brownlee",
+   "Anthony Anderson",
+   "Renée Zellweger"
+  ],
+  "genres": [
+   "Comedy",
+   "Adventure"
+  ],
+  "rating": 2.77
+ },
+ {
+  "title": "Rush Hour",
+  "year": 1998,
+  "actors": [
+   "Jackie Chan",
+   "Tzi Ma",
+   "Tom Wilkinson",
+   "Ken Leung"
+  ],
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Comedy",
+   "Action"
+  ],
+  "rating": 3.56
+ },
+ {
+  "title": "Place Beyond the Pines, The",
+  "year": 2012,
+  "actors": [
+   "Olga Merediz",
+   "Eva Mendes",
+   "Craig Van Hook",
+   "Ryan Gosling"
+  ],
+  "genres": [
+   "Drama",
+   "Crime"
+  ],
+  "rating": 3.9
+ },
+ {
+  "title": "Blair Witch Project, The",
+  "year": 1999,
+  "actors": [
+   "Bob Griffith",
+   "Michael C. Williams",
+   "Joshua Leonard",
+   "Heather Donahue"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror",
+   "Drama"
+  ],
+  "rating": 2.74
+ },
+ {
+  "title": "Seven Psychopaths",
+  "year": 2012,
+  "actors": [
+   "Michael Pitt",
+   "Colin Farrell",
+   "Sam Rockwell",
+   "Michael Stuhlbarg"
+  ],
+  "genres": [
+   "Crime",
+   "Comedy"
+  ],
+  "rating": 4.0
+ },
+ {
+  "title": "Paranormal Activity",
+  "year": 2007,
+  "actors": [
+   "Amber Armstrong",
+   "Mark Fredrichs",
+   "Micah Sloat",
+   "Katie Featherston"
+  ],
+  "genres": [
+   "Thriller",
+   "Horror"
+  ],
+  "rating": 2.93
+ },
+ {
+  "title": "Chronicles of Riddick, The",
+  "year": 2004,
+  "actors": [
+   "Colm Feore",
+   "Vin Diesel",
+   "Judi Dench",
+   "Thandie Newton"
+  ],
+  "genres": [
+   "Thriller",
+   "Sci-Fi",
+   "Action"
+  ],
+  "rating": 3.2
+ },
+ {
+  "title": "Twilight Saga: Eclipse, The",
+  "year": 2010,
+  "actors": [
+   "Billy Burke",
+   "Robert Pattinson",
+   "Kristen Stewart",
+   "Xavier Samuel"
+  ],
+  "genres": [
+   "IMAX",
+   "Thriller",
+   "Romance",
+   "Fantasy"
+  ],
+  "rating": 1.75
+ }
+]
