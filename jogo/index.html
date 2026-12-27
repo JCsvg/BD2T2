@@ -1,62 +1,36 @@
 <!doctype html>
-<html lang="pt-BR">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Cinedle: o filme do dia</title>
-  <link rel="icon" href="data:," />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:wght@400;600;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
-  <script>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinedle: o filme do dia</title>
+<link rel="icon" href="data:,">
+<!-- Fonte Marcellus (SIL OFL 1.1, licença em fontes/). Cenário, logotipo, ícones e capas desenhados em SVG. -->
+<link rel="stylesheet" href="style.css">
+<script>
+  // tema salvo antes do primeiro desenho, para a tela não piscar
+  try {
+    const salvo = JSON.parse(localStorage.getItem("cinedle:v2"));
     document.documentElement.dataset.theme =
-      new URLSearchParams(location.search).get("t") ||
-      localStorage.getItem("cinedle:tema") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  </script>
-  <header class="letreiro">
-    <div class="lamp"></div>
-    <button id="tema">Claro / escuro</button>
-    <h1>CINEDLE</h1>
-    <p>Um filme secreto por dia. Chute, leia as cores e chegue nele.</p>
-    <div class="lamp"></div>
-  </header>
-  <nav>
-    <button data-page="cinedle">Filme do dia</button>
-    <button data-page="explorar">Conexões</button>
-    <button data-page="jogo">Desafio diário</button>
-    <button data-page="perfil">Para você</button>
-  </nav>
-  <main>
-    <section id="cinedle">
-      <div class="icones">
-        <button id="bs">Estatísticas</button>
-        <button id="bh">Como jogar</button>
-        <button id="bd">Dica</button>
-      </div>
-      <div id="painel" aria-live="polite"></div>
-      <div class="busca">
-        <input
-          id="chute"
-          placeholder="Digite o nome de um filme (em inglês)"
-          autocomplete="off"
-          aria-label="Nome do filme"
-        />
-        <ul id="sug"></ul>
-      </div>
-      <p class="info" id="st"></p>
-      <div class="rolo"><div id="grade" class="grade"></div></div>
-      <div id="fim"></div>
-      <div class="legenda">
-        <span><i class="g"></i>igual</span>
-        <span><i class="a"></i>perto ou em parte</span>
-        <span><i class="v"></i>diferente</span>
-        <span>▲ o secreto é maior</span>
-        <span>▼ o secreto é menor</span>
-      </div>
-    </section>
-    <section id="explorar" hidden>
+      new URLSearchParams(location.search).get("t") || salvo?.tema || localStorage.getItem("cinedle:tema") || "dark";
+  } catch {}
+</script>
+</head>
+<body>
+<svg id="cenario" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><style>#cenario .par{fill:#141019}#cenario .cor{fill:#4a1620}#cenario .dob{fill:#2c0b13}#cenario .tela{opacity:.22}#cenario .feixe{fill:#ffe7b0;opacity:.05}#cenario .cad{fill:#3a1018;stroke:#64202c;stroke-width:3}#cenario .gente{fill:#0d0a12;stroke:#3a2630;stroke-width:2}#cenario .rolo{fill:none;stroke:#b89a5c;stroke-width:7;opacity:.28}#cenario .veu{fill:#000;opacity:.4}:root[data-theme="light"] #cenario .par{fill:#eadcbf}:root[data-theme="light"] #cenario .cor{fill:#c4606a}:root[data-theme="light"] #cenario .dob{fill:#a9434f}:root[data-theme="light"] #cenario .tela{opacity:.3}:root[data-theme="light"] #cenario .feixe{fill:#fff6d8;opacity:.5}:root[data-theme="light"] #cenario .cad{fill:#b96a63;stroke:#8d4440}:root[data-theme="light"] #cenario .gente{fill:#7a5450}:root[data-theme="light"] #cenario .veu{fill:#f4e8cf;opacity:.58}</style><rect class="par" width="1600" height="1000"/><radialGradient id="luz" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#8d84ad"/><stop offset="1" stop-color="#8d84ad" stop-opacity="0"/></radialGradient><rect class="tela" width="1600" height="1000" fill="url(#luz)"/><path class="feixe" d="M780 -20 330 660h940L820 -20z"/><path class="feixe" d="M790 -20 560 660h480L810 -20z"/><path class="cor" d="M0 0H250C230 260 170 420 90 540 190 650 230 820 240 1000H0z"/><path class="dob" d="M40 0h22C50 250 20 440 60 540 40 660 70 830 76 1000h-24C46 800 10 650 40 540 -10 420 36 250 40 0z"/><path class="dob" d="M100 0h22C110 250 80 440 68 540 100 660 130 830 136 1000h-24C106 800 70 650 40 540 50 420 96 250 100 0z"/><path class="dob" d="M160 0h22C170 250 140 440 76 540 160 660 190 830 196 1000h-24C166 800 130 650 40 540 110 420 156 250 160 0z"/><path class="cor" d="M1600 0H1350C1370 260 1430 420 1510 540 1410 650 1370 820 1360 1000H1600z"/><path class="dob" d="M1560 0h-22C1550 250 1580 440 1540 540 1560 660 1530 830 1524 1000h24C1554 800 1590 650 1560 540 1610 420 1564 250 1560 0z"/><path class="dob" d="M1500 0h-22C1490 250 1520 440 1532 540 1500 660 1470 830 1464 1000h24C1494 800 1530 650 1560 540 1550 420 1504 250 1500 0z"/><path class="dob" d="M1440 0h-22C1430 250 1460 440 1524 540 1440 660 1410 830 1404 1000h24C1434 800 1470 650 1560 540 1490 420 1444 250 1440 0z"/><path class="cor" d="M0 0h1600v54q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0q-50 46-100 0z"/><g class="rolo"><circle cx="330" cy="150" r="74"/><circle cx="330" cy="150" r="12"/><circle cx="330" cy="109" r="15"/><circle cx="368" cy="137" r="15"/><circle cx="354" cy="183" r="15"/><circle cx="306" cy="183" r="15"/><circle cx="292" cy="137" r="15"/><path d="M330 224q74 37 148 7"/></g><g class="rolo"><circle cx="1290" cy="235" r="52"/><circle cx="1290" cy="235" r="8"/><circle cx="1290" cy="206" r="10"/><circle cx="1317" cy="226" r="10"/><circle cx="1307" cy="258" r="10"/><circle cx="1273" cy="258" r="10"/><circle cx="1263" cy="226" r="10"/><path d="M1290 287q52 26 104 5"/></g><rect class="cad" x="0" y="735" width="95" height="92" rx="26"/><rect class="cad" x="108" y="735" width="95" height="92" rx="26"/><rect class="cad" x="216" y="735" width="95" height="92" rx="26"/><rect class="cad" x="324" y="735" width="95" height="92" rx="26"/><path class="gente" d="M335 767q0 -26 26 -30q-11 -9 -9 -22a19 22 0 0 1 39 0q2 13 -9 22q26 4 26 30z"/><rect class="cad" x="432" y="735" width="95" height="92" rx="26"/><rect class="cad" x="540" y="735" width="95" height="92" rx="26"/><rect class="cad" x="648" y="735" width="95" height="92" rx="26"/><rect class="cad" x="756" y="735" width="95" height="92" rx="26"/><rect class="cad" x="864" y="735" width="95" height="92" rx="26"/><rect class="cad" x="972" y="735" width="95" height="92" rx="26"/><path class="gente" d="M983 767q0 -26 26 -30q-11 -9 -9 -22a19 22 0 0 1 39 0q2 13 -9 22q26 4 26 30z"/><rect class="cad" x="1080" y="735" width="95" height="92" rx="26"/><rect class="cad" x="1188" y="735" width="95" height="92" rx="26"/><rect class="cad" x="1296" y="735" width="95" height="92" rx="26"/><rect class="cad" x="1404" y="735" width="95" height="92" rx="26"/><rect class="cad" x="1512" y="735" width="95" height="92" rx="26"/><rect class="cad" x="1620" y="735" width="95" height="92" rx="26"/><rect class="cad" x="-69" y="820" width="121" height="117" rx="33"/><rect class="cad" x="69" y="820" width="121" height="117" rx="33"/><rect class="cad" x="207" y="820" width="121" height="117" rx="33"/><path class="gente" d="M221 861q0 -33 33 -39q-14 -11 -11 -28a25 28 0 0 1 50 0q3 17 -11 28q33 6 33 39z"/><rect class="cad" x="345" y="820" width="121" height="117" rx="33"/><rect class="cad" x="483" y="820" width="121" height="117" rx="33"/><rect class="cad" x="621" y="820" width="121" height="117" rx="33"/><rect class="cad" x="759" y="820" width="121" height="117" rx="33"/><rect class="cad" x="897" y="820" width="121" height="117" rx="33"/><path class="gente" d="M911 861q0 -33 33 -39q-14 -11 -11 -28a25 28 0 0 1 50 0q3 17 -11 28q33 6 33 39z"/><rect class="cad" x="1035" y="820" width="121" height="117" rx="33"/><rect class="cad" x="1173" y="820" width="121" height="117" rx="33"/><rect class="cad" x="1311" y="820" width="121" height="117" rx="33"/><rect class="cad" x="1449" y="820" width="121" height="117" rx="33"/><rect class="cad" x="1587" y="820" width="121" height="117" rx="33"/><rect class="cad" x="0" y="920" width="155" height="150" rx="42"/><rect class="cad" x="176" y="920" width="155" height="150" rx="42"/><rect class="cad" x="352" y="920" width="155" height="150" rx="42"/><rect class="cad" x="528" y="920" width="155" height="150" rx="42"/><rect class="cad" x="704" y="920" width="155" height="150" rx="42"/><rect class="cad" x="880" y="920" width="155" height="150" rx="42"/><rect class="cad" x="1056" y="920" width="155" height="150" rx="42"/><path class="gente" d="M1074 973q0 -42 42 -49q-18 -14 -14 -35a32 35 0 0 1 63 0q4 21 -14 35q42 7 42 49z"/><rect class="cad" x="1232" y="920" width="155" height="150" rx="42"/><rect class="cad" x="1408" y="920" width="155" height="150" rx="42"/><rect class="cad" x="1584" y="920" width="155" height="150" rx="42"/><rect class="cad" x="1760" y="920" width="155" height="150" rx="42"/><rect class="veu" width="1600" height="1000"/></svg>
+<header>
+<button type="button" class="redondo" id="b-ajustes" title="Ajustes" aria-label="Ajustes"></button>
+<a href="#" aria-label="Cinedle, voltar ao início"><svg viewBox="0 0 360 104" role="img" aria-label="Cinedle">
+<defs><linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".55" stop-color="#e5b64c"/><stop offset="1" stop-color="#8a5c12"/></linearGradient></defs>
+<path d="M30 12h300q0 16 18 16v48q-18 0-18 16H30q0-16-18-16V28q18 0 18-16z" fill="#4a1119" stroke="url(#ouro)" stroke-width="4"/>
+<g fill="#ffe9a8"><circle cx="46.0" cy="21" r="3"/><circle cx="70.4" cy="21" r="3"/><circle cx="94.8" cy="21" r="3"/><circle cx="119.2" cy="21" r="3"/><circle cx="143.6" cy="21" r="3"/><circle cx="168.0" cy="21" r="3"/><circle cx="192.4" cy="21" r="3"/><circle cx="216.8" cy="21" r="3"/><circle cx="241.2" cy="21" r="3"/><circle cx="265.6" cy="21" r="3"/><circle cx="290.0" cy="21" r="3"/><circle cx="314.4" cy="21" r="3"/><circle cx="46.0" cy="83" r="3"/><circle cx="70.4" cy="83" r="3"/><circle cx="94.8" cy="83" r="3"/><circle cx="119.2" cy="83" r="3"/><circle cx="143.6" cy="83" r="3"/><circle cx="168.0" cy="83" r="3"/><circle cx="192.4" cy="83" r="3"/><circle cx="216.8" cy="83" r="3"/><circle cx="241.2" cy="83" r="3"/><circle cx="265.6" cy="83" r="3"/><circle cx="290.0" cy="83" r="3"/><circle cx="314.4" cy="83" r="3"/></g>
+<text x="180" y="69" text-anchor="middle" font-family="Marcellus, Georgia, serif" font-size="55" letter-spacing="4" fill="url(#ouro)" stroke="#1c0a04" stroke-width="5" paint-order="stroke">CINEDLE</text>
+</svg></a>
+<button type="button" class="redondo" id="b-tema" title="Claro ou escuro" aria-label="Alternar tema claro e escuro"></button>
+</header>
+<main>
+    <div id="app" style="display:contents"></div>
+      <section id="explorar" class="tela" hidden>
       <h2 class="titulo">Quem conecta esses atores?</h2>
       <div class="row">
         <label>De<input id="a" list="atores" value="Keanu Reeves" /></label
@@ -94,7 +68,7 @@
         <pre id="cypher"></pre>
       </details>
     </section>
-    <section id="jogo" hidden>
+      <section id="jogo" class="tela" hidden>
       <h2 class="titulo">Um elenco de distância</h2>
       <p>
         Ligue os atores usando o menor número de filmes possível. A dupla muda
@@ -113,7 +87,7 @@
         <p id="tip"></p>
       </article>
     </section>
-    <section id="perfil" hidden>
+      <section id="perfil" class="tela" hidden>
       <h2 class="titulo">Sua próxima sessão</h2>
       <p>
         Avalie cinco filmes. As sugestões usam os gêneros e atores que aparecem
@@ -130,13 +104,20 @@
         <div id="suggestions"></div>
       </article>
     </section>
-    <footer>
-      650 filmes, de 1939 a 2016. Dados do
-      <a href="https://github.com/neo4j-graph-examples/recommendations"
-        >Neo4j Recommendations</a
-      >.
-      <a href="https://github.com/JCsvg/BD2T2">Projeto e consultas</a>
-    </footer>
-  </main>
-  <script type="module" src="app.mjs"></script>
+    <aside class="quadro mais">
+      <h2>Mais telas do catálogo</h2>
+      <div>
+        <a href="#explorar"><span class="medalha" data-icone="grafo"></span>Conexões entre atores</a>
+        <a href="#jogo"><span class="medalha" data-icone="caminho"></span>Desafio de elenco</a>
+        <a href="#perfil"><span class="medalha" data-icone="estrela"></span>Para você</a>
+      </div>
+    </aside>
+</main>
+<footer>650 filmes de 1939 a 2016, dados do
+<a href="https://github.com/neo4j-graph-examples/recommendations">Neo4j Recommendations</a>.
+<a href="https://github.com/JCsvg/BD2T2">Projeto e consultas</a>.</footer>
+<dialog id="janela"></dialog>
+<noscript><p>O jogo precisa de JavaScript.</p></noscript>
+<script type="module" src="app.mjs"></script>
+</body>
 </html>

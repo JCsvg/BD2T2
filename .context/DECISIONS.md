@@ -72,3 +72,9 @@ Perguntas (d) e (g) do TASK.md. (d) Prints: tabelas em texto, salvas direto da s
 
 - **Decisão (JC):** tirar a faixa verde e o círculo do número; páginas no padrão do Marco (número simples embaixo, capa só com o logo). Os prints do nvim passam a ser captura real da janela, em tamanho real (não a versão grande desenhada por script). Plano B do JC, se não desse: trechos com o estilo de código do template LaTeX.
 - **Como saiu:** o Hyprland 0.56 usa config em Lua. `hyprctl dispatch 'hl.exec_cmd("comando", {float=true, size="W H", move="X Y", no_initial_focus=true})'` abre a janela flutuante sem tomar o foco (o hyprctl devolve erro 7 mesmo executando). Supera a nota de 2026-12-04 sobre o tmux (o `ansi2png.py` foi apagado). Plano B não foi preciso.
+
+## [2026-12-27] Cinedle v5: distância no grafo com diretor, sem o gênero IMAX
+
+- **Decisão (JC, ao autorizar o modelo v5):** a distância entre filmes passa a contar ator e diretor (antes só ator) e "IMAX" sai da lista de gêneros do jogo.
+- **Motivo:** vêm das mudanças de regra do modelo que o JC aceitou. IMAX é formato de exibição, não gênero (avaliação do Claude).
+- O sorteio do modo Clássico manteve a fórmula antiga, então o filme do dia não mudou na troca de versão. A lista de filmes e a ordem também não mudaram, e por isso os palpites salvos em `cinedle:v1` (índices) continuam valendo.

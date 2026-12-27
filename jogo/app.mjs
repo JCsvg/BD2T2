@@ -1,5 +1,5 @@
 import { indexar, caminho, desafio, afinidade } from "./grafo.mjs";
-import { cinedle } from "./jogar.mjs";
+import { iniciar } from "./jogar.mjs";
 const $ = (id) => document.getElementById(id);
 const filmes = await fetch("./filmes.json").then((r) => r.json());
 const todos = indexar(filmes),
@@ -22,29 +22,23 @@ function svg(tag, attrs, txt = "") {
   return el;
 }
 for (const n of atores) $("atores").append(new Option(n, n));
-const paginas = ["cinedle", "explorar", "jogo", "perfil"];
-function page() {
-  const id = paginas.includes(location.hash.slice(1))
-    ? location.hash.slice(1)
-    : "cinedle";
-  document.body.dataset.pagina = id;
-  for (const el of document.querySelectorAll("section"))
-    el.hidden = el.id !== id;
-  for (const b of document.querySelectorAll("nav button"))
-    b.ariaPressed = String(b.dataset.page === id);
+// Telas fora do jogo do dia. Qualquer outro endereço cai no Cinedle.
+const extras = ["explorar", "jogo", "perfil"];
+const jogo = iniciar(filmes);
+function rota() {
+  // #cinedle era o endereço do jogo na versão anterior
+  const id = location.hash.slice(1).replace("cinedle", "classico");
+  const extra = extras.includes(id);
+  if (extra) jogo.parar();
+  else jogo.mostrar(id);
+  $("app").hidden = extra;
+  for (const nome of extras) $(nome).hidden = nome !== id;
+  for (const a of document.querySelectorAll(".mais a"))
+    a.ariaCurrent = a.hash === "#" + id ? "page" : null;
+  scrollTo(0, 0);
 }
-for (const b of document.querySelectorAll("nav button"))
-  b.onclick = () => {
-    location.hash = b.dataset.page;
-  };
-window.onhashchange = page;
-page();
-$("tema").onclick = () => {
-  const raiz = document.documentElement;
-  raiz.dataset.theme = raiz.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("cinedle:tema", raiz.dataset.theme);
-};
-cinedle(filmes);
+window.addEventListener("hashchange", rota);
+rota();
 function draw(vertices) {
   const graph = $("graph"),
     width = Math.max(800, vertices.length * 164);

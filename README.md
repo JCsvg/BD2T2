@@ -4,7 +4,7 @@
 
 [![Cinedle com o filme do dia descoberto](imagens/readme/cinedle.png)](https://jcsvg.github.io/BD2T2/)
 
-A versão estática usa 650 filmes do [Neo4j Recommendations](https://github.com/neo4j-graph-examples/recommendations). O script `python src/exportar_jogo.py` lê o banco local. Para testar o grafo, use `node --test tests/grafo.mjs tests/cinedle.mjs` e `python -m http.server 4185 --directory jogo`.
+O Cinedle tem um filme por dia em 4 modos: Clássico (8 atributos comparados por cor), Elenco, Sinopse e Grafo (saltos entre filmes por atores e diretores em comum). A versão estática usa 650 filmes do [Neo4j Recommendations](https://github.com/neo4j-graph-examples/recommendations). O script `python src/exportar_jogo.py` lê o banco local. Para testar o grafo, use `node --test tests/grafo.mjs tests/cinedle.mjs` e `python -m http.server 4185 --directory jogo`.
 
 Projeto de Banco de Dados II da UEL. O catálogo permite filtrar 9.125 filmes por título, gênero e ano. Cada resultado mostra o elenco e a média das avaliações dos usuários do grafo.
 

@@ -16,6 +16,8 @@ Restrição de tempo do JC de 2026-11-16: no máximo 1 h por dia e 15 h no total
 
 ## Feito
 
+- [2026-12-27] Cinedle (`jogo/`) refeito no modelo v5 aprovado pelo JC (estilo LoLdle), em 4 modos, com as telas Conexões, Desafio de elenco e Para você mantidas e o progresso de `cinedle:v1` migrado para `cinedle:v2`. `src/exportar_jogo.py` passa a exportar `plot`, `runtime`, `countries` e `directors`. 19 testes e um jogo por modo no navegador headless (1366 e 390 px, claro e escuro).
+
 - [2026-12-23] Visual próprio no CineNexo (`jogo/`): mural de investigação em cortiça, atores em polaroide, filmes em ficha pautada, ligações em barbante vermelho, fontes Permanent Marker e Courier Prime em `jogo/fontes/` com as licenças. `grafo.mjs` e os dados não mudaram. 3 testes e os 3 fluxos conferidos em 1280, 390 e 320 px. `imagens/readme/nexo.png` atualizada.
 - [2026-12-04, 10] A pedido do JC, commit de tudo desde `13236e5` (as entradas 4 a 9, que dizem "Sem commit", entram nele). Ele recusou os dois ajustes extras propostos (explicar o 9126 e comentar mais a recomendação).
 

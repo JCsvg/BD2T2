@@ -14,7 +14,10 @@ WHERE size(cast)>1
 OPTIONAL MATCH ()-[r:RATED]->(m)
 WITH m, cast, round(avg(r.rating),2) AS rating
 RETURN m.title AS title, m.year AS year, cast AS actors,
- [(m)-[:IN_GENRE]->(g) | g.name] AS genres, rating
+ [(m)-[:IN_GENRE]->(g) WHERE g.name <> 'IMAX' | g.name] AS genres, rating,
+ COLLECT { MATCH (d:Director)-[:DIRECTED]->(m) RETURN DISTINCT trim(d.name) } AS directors,
+ coalesce(m.plot,'') AS plot, m.runtime AS runtime,
+ [c IN coalesce(m.countries,[]) | trim(c)] AS countries
 ORDER BY m.imdbVotes DESC, m.movieId
 """
 if __name__ == '__main__':
