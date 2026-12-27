@@ -365,7 +365,6 @@ RETURN length(caminho) / 2 AS saltos</pre>
       res = cinema.sugerir(inp.value, e.chutes);
       ul.hidden = false;
       inp.setAttribute("aria-expanded", "true");
-      // diretor e ano ficam de fora nos modos em que seriam pista
       ul.innerHTML = res.length
         ? res.map((i, k) => `<li id="op${k}" role="option" data-i="${i}">${capa(F[i])}<div><b>${esc(F[i].nome)}</b><small>${F[i].year}</small></div></li>`).join("")
         : '<li class="nada">Nenhum filme com esse nome</li>';
