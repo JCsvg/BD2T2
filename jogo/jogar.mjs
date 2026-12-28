@@ -1,7 +1,7 @@
 // Telas do Cinedle. As regras ficam em cinedle.mjs.
 import {
-  CHAVE, INICIO, MODOS, GENERO, PAIS, preparar, diaLocal, censura, dicas, elencoAberto, redeAberta,
-  detalhe, carregar, estado, registrar, sequencia, vezes, partilha,
+  CHAVE, INICIO, MODOS, GENERO, PAIS, preparar, diaLocal, normal, censura, dicas, elencoAberto, redeAberta,
+  detalhe, carregar, estado, registrar, sequencia, vezes, partilha, chaveDe, idiomaDe,
 } from "./cinedle.mjs";
 import { ICONE, capa, chama, seta } from "./desenhos.mjs";
 
@@ -15,8 +15,13 @@ const PALAVRA = { ok: "certo", meio: "perto ou em parte", nao: "errado" };
 const AJUDA = {
   classico: "<p>Cada palpite compara oito atributos com o filme secreto. Verde é igual, laranja listrado é perto ou em parte, vermelho é diferente. A seta aponta para onde está o valor secreto.</p><p>Perto quer dizer até 5 anos, 0,25 de nota ou 10 minutos de duração. Em listas, o nome em comum aparece sublinhado.</p><p>Grafo conta os saltos, ou seja, quantos filmes separam o palpite do secreto passando por atores ou diretores em comum.</p>",
   elenco: "<p>Começa com um nome do elenco. Cada erro abre mais um, até quatro. Ano, direção e gêneros abrem depois.</p>",
-  sinopse: "<p>A sinopse vem da base, em inglês. As palavras do título ficam cobertas. Gêneros, ano e um ator abrem com os erros.</p>",
+  sinopse: "<p>A sinopse foi traduzida do inglês. As palavras do título ficam cobertas. Gêneros, ano e um ator abrem com os erros.</p>",
   grafo: "<p>O centro é o filme secreto. As bolas em volta são filmes que dividem um ator ou diretor com ele.</p><p>Cada erro revela o nome de uma ligação ou um filme vizinho. Cada palpite mostra o menor caminho até o secreto, com o final escondido.</p>",
+};
+
+const AJUDA_EN = {
+  ...AJUDA,
+  sinopse: AJUDA.sinopse.replace("foi traduzida do inglês", "vem da base, em inglês"),
 };
 
 const sinopseCoberta = (f) =>
@@ -29,15 +34,21 @@ const curto = (n) => {
   return p.length < 2 ? n : p[0][0] + ". " + p.slice(1).join(" ");
 };
 
-export function iniciar(filmes) {
-  const cinema = preparar(filmes),
-    { F } = cinema;
+export function iniciar(filmes, traducao, aoTrocarIdioma) {
   const app = $("#app"),
     janela = $("#janela"),
     raiz = document.documentElement;
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DIA = diaLocal(new Date());
   const E = carregar((chave) => localStorage.getItem(chave));
+  let idioma = idiomaDe(E);
+  let cinema, F, porChave;
+  function monta() {
+    cinema = preparar(filmes, traducao, idioma);
+    F = cinema.F;
+    porChave = new Map(F.map((f) => [chaveDe(f), f]));
+  }
+  monta();
   const salva = () => {
     try {
       localStorage.setItem(CHAVE, JSON.stringify(E));
@@ -106,9 +117,25 @@ export function iniciar(filmes) {
   };
   for (const el of document.querySelectorAll("[data-icone]")) el.innerHTML = ICONE[el.dataset.icone];
 
+  /* ---------- idioma dos filmes ---------- */
+  const seletor = [...document.querySelectorAll("[data-idioma]")];
+  const marcaIdioma = () => seletor.forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === idioma));
+  marcaIdioma();
+  for (const b of seletor)
+    b.onclick = () => {
+      if (b.dataset.idioma === idioma) return;
+      idioma = E.idioma = b.dataset.idioma;
+      salva();
+      marcaIdioma();
+      monta();
+      aoTrocarIdioma();
+    };
+  const lema = (m) => (idioma === "en" && MODOS[m].lemaEn) || MODOS[m].lema;
+  const apoio = (f) => (f.original ? `<small class="original" lang="en">${esc(f.original)}</small>` : "");
+
   /* ---------- telas ---------- */
   const botaoModo = (m, extra = "") =>
-    `<a class="modo" href="#${m}"><span class="medalha">${ICONE[m]}</span><span class="placa"><b>${MODOS[m].nome}</b><small>${extra || MODOS[m].lema}</small></span></a>`;
+    `<a class="modo" href="#${m}"><span class="medalha">${ICONE[m]}</span><span class="placa"><b>${MODOS[m].nome}</b><small>${extra || lema(m)}</small></span></a>`;
   const trilho = (atual) =>
     `<nav class="trilho" aria-label="Modos de jogo">${Object.keys(MODOS)
       .map(
@@ -144,7 +171,7 @@ export function iniciar(filmes) {
   }
   function linha(i, alvo, anima) {
     const f = F[i];
-    return `<tr class="${anima ? "gira" : ""}"><td><div class="cel capa" style="--i:0" title="${esc(f.nome)}">${capa(f)}<span>${esc(f.breve)}</span></div></td>${cinema
+    return `<tr class="${anima ? "gira" : ""}"><td><div class="cel capa" style="--i:0" title="${esc(f.original ? `${f.nome} (${f.original})` : f.nome)}">${capa(f)}<span>${esc(f.breve)}</span></div></td>${cinema
       .compara(i, alvo)
       .map((p, c) => {
         const { corpo, fala } = celula(p, c);
@@ -169,7 +196,7 @@ export function iniciar(filmes) {
         <div id="dicas"></div>
       </section>
       <form class="busca" id="busca" autocomplete="off">
-        <input id="chute" type="text" role="combobox" aria-expanded="false" aria-controls="lista" aria-autocomplete="list" aria-label="Nome do filme" placeholder="Digite o nome do filme (em inglês)">
+        <input id="chute" type="text" role="combobox" aria-expanded="false" aria-controls="lista" aria-autocomplete="list" aria-label="Nome do filme" placeholder="${idioma === "en" ? "Digite o nome do filme (em inglês)" : "Digite o nome do filme"}">
         <button class="envia" aria-label="Enviar palpite"><span class="medalha">${ICONE.enviar}</span></button>
         <ul class="lista" id="lista" role="listbox" aria-label="Sugestões" hidden></ul>
       </form>
@@ -177,7 +204,7 @@ export function iniciar(filmes) {
       <div id="palpites" class="${m === "classico" ? "rolo" : "tiras"}"></div>
       <div class="quadro legenda" id="legenda" hidden></div>
       <div id="fim" style="display:contents"></div>
-      <p class="ontem">O filme de ontem foi <small>#${numero - 1}</small> <b>${esc(F[ontem].nome)}</b></p>`;
+      <p class="ontem">O filme de ontem foi <small>#${numero - 1}</small> <b>${esc(F[ontem].nome)}</b>${F[ontem].original ? ` <small lang="en">(${esc(F[ontem].original)})</small>` : ""}</p>`;
     let dicaAberta = -1;
     const e = estado(E, m, DIA);
     const erros = () => e.chutes.filter((i) => i !== alvo).length;
@@ -222,7 +249,7 @@ export function iniciar(filmes) {
           })
           .join("")}</ul>`;
       } else if (m === "sinopse") {
-        c.innerHTML = `<p class="sinopse" lang="en">${ganhou ? esc(a.plot) : sinopseCoberta(a)}</p>`;
+        c.innerHTML = `<p class="sinopse" lang="${a.idioma === "pt" ? "pt-BR" : "en"}">${ganhou ? esc(a.plot) : sinopseCoberta(a)}</p>`;
       } else teia(c, ganhou);
     }
     function teia(c, ganhou) {
@@ -258,7 +285,7 @@ RETURN length(caminho) / 2 AS saltos</pre>
     function tira(i, anima) {
       const f = F[i],
         certo = i === alvo;
-      return `<div class="tira ${certo ? "ok" : ""} ${anima ? "gira" : ""}">${capa(f)}<div><b>${esc(f.nome)}</b><small>${esc(detalhe(m, cinema, i, alvo))}</small><span class="so-leitor">${certo ? "certo" : "errado"}</span></div></div>`;
+      return `<div class="tira ${certo ? "ok" : ""} ${anima ? "gira" : ""}">${capa(f)}<div><b>${esc(f.nome)}</b>${apoio(f)}<small>${esc(detalhe(m, cinema, i, alvo))}</small><span class="so-leitor">${certo ? "certo" : "errado"}</span></div></div>`;
     }
     function palpites(novo) {
       const c = $("#palpites");
@@ -294,7 +321,7 @@ RETURN length(caminho) / 2 AS saltos</pre>
         const prox = Object.keys(MODOS).find((x) => x !== m && !venceu(x));
         c.innerHTML = `<section class="vitoria" id="vitoria" tabindex="-1">
           <h2>${n === 1 ? "De primeira!" : "Acertou!"}</h2>
-          <div class="filme">${capa(F[alvo])}<div>Você acertou<b>${esc(F[alvo].nome)}</b></div></div>
+          <div class="filme">${capa(F[alvo])}<div>Você acertou<b>${esc(F[alvo].nome)}</b>${apoio(F[alvo])}</div></div>
           <p>Número de tentativas: ${n}</p>
           <button type="button" class="botao" id="v-estat">Estatísticas</button>
           <p>Próximo filme em</p><p class="relogio" id="relogio">--:--:--</p>
@@ -366,7 +393,7 @@ RETURN length(caminho) / 2 AS saltos</pre>
       ul.hidden = false;
       inp.setAttribute("aria-expanded", "true");
       ul.innerHTML = res.length
-        ? res.map((i, k) => `<li id="op${k}" role="option" data-i="${i}">${capa(F[i])}<div><b>${esc(F[i].nome)}</b><small>${F[i].year}</small></div></li>`).join("")
+        ? res.map((i, k) => `<li id="op${k}" role="option" data-i="${i}">${capa(F[i])}<div><b>${esc(F[i].nome)}</b><small>${F[i].year}${F[i].original ? ` · ${esc(F[i].original)}` : ""}</small></div></li>`).join("")
         : '<li class="nada">Nenhum filme com esse nome</li>';
       if (res.length) marca(0);
     }
@@ -404,7 +431,7 @@ RETURN length(caminho) / 2 AS saltos</pre>
     }
     $("#b-estat").onclick = estatisticas;
     $("#b-seq").onclick = () => abre("Sequência", `<p>${sequencia(e, DIA)} dia(s) seguidos no modo ${MODOS[m].nome}. Melhor marca: ${e.max}.</p>`);
-    $("#b-ajuda").onclick = () => abre("Como jogar", AJUDA[m]);
+    $("#b-ajuda").onclick = () => abre("Como jogar", (idioma === "en" ? AJUDA_EN : AJUDA)[m]);
 
     chamaAtual();
     corpo();
@@ -416,6 +443,13 @@ RETURN length(caminho) / 2 AS saltos</pre>
 
   return {
     parar,
+    idioma: () => idioma,
+    // título na tela, para as outras telas do catálogo
+    nome: (f) => porChave.get(chaveDe(f)).nome,
+    combina(f, texto) {
+      const q = normal(texto);
+      return porChave.get(chaveDe(f)).busca.some((b) => b.includes(q));
+    },
     mostrar(m) {
       parar();
       if (MODOS[m]) tela(m);

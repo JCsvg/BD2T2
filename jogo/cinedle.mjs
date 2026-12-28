@@ -7,7 +7,7 @@ export const CHAVE_ANTIGA = "cinedle:v1";
 export const MODOS = {
   classico: { nome: "Clássico", lema: "Pistas por cor a cada tentativa", pergunta: "Adivinhe o filme de hoje" },
   elenco: { nome: "Elenco", lema: "Um nome do elenco a cada erro", pergunta: "Que filme reúne este elenco?" },
-  sinopse: { nome: "Sinopse", lema: "Adivinhe pela história, em inglês", pergunta: "Que filme tem esta sinopse?" },
+  sinopse: { nome: "Sinopse", lema: "Adivinhe pela história", lemaEn: "Adivinhe pela história, em inglês", pergunta: "Que filme tem esta sinopse?" },
   grafo: { nome: "Grafo", lema: "Siga as conexões do Neo4j", pergunta: "Que filme está no centro da rede?" },
 };
 
@@ -24,6 +24,9 @@ export const PAIS = {
   Sweden: "Suécia", Switzerland: "Suíça", Denmark: "Dinamarca", "South Africa": "África do Sul",
   "Czech Republic": "Tchéquia", "South Korea": "Coreia do Sul", Austria: "Áustria", Belgium: "Bélgica",
   Netherlands: "Holanda", Argentina: "Argentina", Norway: "Noruega", Poland: "Polônia", Russia: "Rússia",
+  Bahamas: "Bahamas", Hungary: "Hungria", Iceland: "Islândia", Malta: "Malta", Morocco: "Marrocos",
+  Singapore: "Singapura", Taiwan: "Taiwan", "United Arab Emirates": "Emirados Árabes Unidos",
+  "West Germany": "Alemanha Ocidental",
 };
 
 // "Matrix, The" vira "The Matrix"
@@ -47,15 +50,31 @@ export const diaLocal = (data) =>
 
 const SAL = { elenco: 0x51ed, sinopse: 0x9a3f, grafo: 0x2c77 };
 
+// português do Brasil é o padrão, o idioma do navegador não conta
+export const idiomaDe = (E) => (E.idioma === "en" ? "en" : "pt");
+
+// identifica o filme no arquivo de tradução
+export const chaveDe = (f) => `${f.title}|${f.year}`;
+
 // Monta o grafo filme, pessoa (ator ou diretor), filme sobre a amostra.
-export function preparar(filmes) {
+// A tradução só troca o que aparece na tela (nome e sinopse): a ordem, o sorteio e o
+// progresso salvo dependem da posição do filme na base, igual nos dois idiomas.
+export function preparar(filmes, traducao = {}, idioma = "en") {
   const F = filmes.map((f) => {
-    const nome = titulo(f.title);
+    const natural = titulo(f.title),
+      t = traducao[chaveDe(f)],
+      pt = idioma === "pt" && t ? t : null,
+      nome = pt?.t ?? natural;
     return {
       ...f,
       nome,
-      breve: nome.replace(/ \([^()]*\)$/, ""), // sem o título original, para células e nós
-      busca: normal(nome),
+      // sem o título entre parênteses, para células e nós
+      breve: pt?.t ?? natural.replace(/ \([^()]*\)$/, ""),
+      original: nome === natural ? "" : natural,
+      plot: pt?.s ?? f.plot,
+      idioma: pt ? "pt" : "en",
+      // a busca aceita os dois títulos em qualquer idioma
+      busca: [...new Set([nome, natural, t?.t ?? natural].map(normal))],
       gente: [...new Set([...f.actors, ...f.directors])],
     };
   });
@@ -167,14 +186,15 @@ export function preparar(filmes) {
   function sugerir(texto, fora = [], limite = 30) {
     const q = normal(texto);
     if (!q) return [];
-    const peso = (f) =>
-      f.busca.startsWith(q) || f.busca.replace(/^(the|an?) /, "").startsWith(q)
+    const nota = (nome) =>
+      nome.startsWith(q) || nome.replace(/^(the|an?|os?|as?|uma?) /, "").startsWith(q)
         ? 0
-        : f.busca.includes(" " + q)
+        : nome.includes(" " + q)
           ? 1
-          : f.busca.includes(q)
+          : nome.includes(q)
             ? 2
             : 9;
+    const peso = (f) => Math.min(...f.busca.map(nota));
     return F.map((f, i) => [peso(f), i])
       .filter(([p, i]) => p < 9 && !fora.includes(i))
       .sort((a, b) => a[0] - b[0] || a[1] - b[1])
@@ -187,16 +207,32 @@ export function preparar(filmes) {
 
 // Palavras da sinopse que aparecem no título saem escondidas.
 const VAZIAS = new Set(["the", "and", "of", "a", "an", "in", "on", "to", "for", "with", "from"]);
+const VAZIAS_PT = new Set([...VAZIAS, "das", "dos", "nas", "nos", "uma", "uns", "umas", "com", "por", "para", "que", "sem", "aos"]);
+const formasEn = (p) => [p, p.replace(/s$/, ""), p + "s"];
+// plural e singular do português ("incrível" e "incríveis", "ladrão" e "ladrões")
+const formasPt = (p) => [
+  p,
+  p.replace(/s$/, ""),
+  p.replace(/es$/, ""),
+  p.replace(/(oes|aes)$/, "ao"),
+  p.replace(/eis$/, "el"),
+  p.replace(/ais$/, "al"),
+].filter((x) => x.length > 2);
+
 export function censura(f) {
+  const pt = f.idioma === "pt",
+    formas = pt ? formasPt : formasEn,
+    vazias = pt ? VAZIAS_PT : VAZIAS;
+  // em português, vale o título traduzido e também o original
   const proibidas = new Set(
-    normal(f.nome)
-      .split(" ")
-      .filter((p) => p.length > 2 && !VAZIAS.has(p)),
+    (pt ? [f.nome, f.original] : [f.nome])
+      .flatMap((nome) => normal(nome).split(" "))
+      .filter((p) => p.length > 2 && !vazias.has(p))
+      .flatMap((p) => (pt ? formas(p) : [p])),
   );
   return f.plot.split(/([A-Za-zÀ-ÿ0-9]+)/).map((texto, k) => {
     const n = k % 2 ? normal(texto) : "";
-    const escondido =
-      k % 2 === 1 && (proibidas.has(n) || proibidas.has(n.replace(/s$/, "")) || proibidas.has(n + "s"));
+    const escondido = k % 2 === 1 && !(pt && vazias.has(n)) && formas(n).some((x) => proibidas.has(x));
     return { texto, escondido };
   });
 }

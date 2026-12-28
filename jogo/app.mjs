@@ -1,7 +1,10 @@
 import { indexar, caminho, desafio, afinidade, qtdFilmes } from "./grafo.mjs";
 import { iniciar } from "./jogar.mjs";
+import { GENERO } from "./cinedle.mjs";
 const $ = (id) => document.getElementById(id);
-const filmes = await fetch("./filmes.json").then((r) => r.json());
+const [filmes, traducao] = await Promise.all(
+  ["./filmes.json", "./traducao.json"].map((url) => fetch(url).then((r) => r.json())),
+);
 const todos = indexar(filmes),
   atores = [...todos.keys()].sort(),
   fora = new Set();
@@ -24,7 +27,17 @@ function svg(tag, attrs, txt = "") {
 for (const n of atores) $("atores").append(new Option(n, n));
 // Telas fora do jogo do dia. Qualquer outro endereço cai no Cinedle.
 const extras = ["explorar", "jogo", "perfil"];
-const jogo = iniciar(filmes);
+const jogo = iniciar(filmes, traducao, () => {
+  rota();
+  explore();
+  play();
+  cards();
+  suggest();
+});
+// título, gênero e nota no idioma escolhido; em inglês ficam como vêm da base
+const nome = (f) => jogo.nome(f);
+const genero = (g) => (jogo.idioma() === "pt" && GENERO[g]) || g;
+const nota = (n) => (jogo.idioma() === "pt" ? String(n).replace(".", ",") : n);
 function rota() {
   // #cinedle era o endereço do jogo na versão anterior
   const id = location.hash.slice(1).replace("cinedle", "classico");
@@ -132,16 +145,17 @@ function explore() {
   const details = $("detail");
   details.replaceChildren();
   function focus(name, film) {
-    details.replaceChildren(node("h2", name));
+    details.replaceChildren(node("h2", film ? nome(film) : name));
     if (film || ![a, b].includes(name))
       details.append(
         btn("Excluir da busca", () => {
-          fora.add(name);
+          // a exclusão usa o título da base, que não muda com o idioma
+          fora.add(film ? film.title : name);
           explore();
         }),
       );
     if (film)
-      details.append(node("p", film.year + " · " + film.genres.join(" / ")));
+      details.append(node("p", film.year + " · " + film.genres.map(genero).join(" / ")));
     else if (name !== a)
       details.append(
         btn("Usar como origem", () => {
@@ -155,12 +169,16 @@ function explore() {
           .map((n) => btn(n, () => focus(n)))
       : titles
           .filter((f) => f.actors.includes(name))
-          .map((f) => btn(f.title, () => focus(f.title, f)));
+          .map((f) => btn(nome(f), () => focus(f.title, f)));
     details.append(...links);
   }
+  const rotulo = (x) => {
+    const f = filmes.find((f) => f.title === x);
+    return f ? nome(f) : x;
+  };
   $("excluded").replaceChildren(
     ...Array.from(fora, (x) =>
-      btn(x + " ×", () => {
+      btn(rotulo(x) + " ×", () => {
         fora.delete(x);
         explore();
       }),
@@ -174,7 +192,7 @@ function explore() {
       ...(filme
         ? [
             {
-              name: filme.title,
+              name: nome(filme),
               film: filme,
               open: () => focus(filme.title, filme),
             },
@@ -201,6 +219,7 @@ function explore() {
             Object.keys(genres)
               .sort((x, y) => genres[y] - genres[x])
               .slice(0, 3)
+              .map(genero)
               .join(", "),
         ),
       );
@@ -210,7 +229,7 @@ function explore() {
         ...list.map((f) =>
           node(
             "p",
-            f.year + " · " + f.title + " · " + (f.rating ?? "sem nota"),
+            f.year + " · " + nome(f) + " · " + (f.rating == null ? "sem nota" : nota(f.rating)),
           ),
         ),
       );
@@ -222,7 +241,7 @@ function explore() {
     "Em comum · " +
     (titles
       .filter((f) => f.actors.includes(a) && f.actors.includes(b))
-      .map((f) => f.title)
+      .map(nome)
       .join(", ") || "nenhum título");
   $("cypher").textContent =
     "MATCH (a:Actor {name:$a}), (b:Actor {name:$b})\nMATCH p=shortestPath((a)-[:ACTED_IN*]-(b))\nWHERE all(n IN nodes(p) WHERE (NOT n:Movie OR n.year <= $ano)\n AND NOT coalesce(n.title,n.name) IN $fora)\nRETURN p\n" +
@@ -248,7 +267,7 @@ function play() {
   const last = trail.at(-1).ator;
   $("goal").textContent = start + " → " + target;
   $("trail").textContent = trail
-    .map((e) => (e.filme ? e.filme.title + " → " : "") + e.ator)
+    .map((e) => (e.filme ? nome(e.filme) + " → " : "") + e.ator)
     .join(" → ");
   const won = last === target;
   $("win").textContent = won
@@ -263,7 +282,7 @@ function play() {
     for (const p of todos.get(last))
       if (!trail.some((x) => x.ator === p.ator))
         $("moves").append(
-          btn(p.filme.title + " → " + p.ator, () => {
+          btn(nome(p.filme) + " → " + p.ator, () => {
             trail.push(p);
             play();
           }),
@@ -279,7 +298,7 @@ $("hint").onclick = () => {
   const next = caminho(todos, trail.at(-1).ator, target)[1];
   $("tip").textContent = trail.some((t) => t.ator === next.ator)
     ? "Volte uma etapa."
-    : "Tente " + next.filme.title + " → " + next.ator;
+    : "Tente " + nome(next.filme) + " → " + next.ator;
 };
 $("restart").onclick = () => {
   trail = [{ ator: start }];
@@ -295,7 +314,7 @@ function suggest() {
       ? [node("p", "Faltam " + (5 - notes.size) + " avaliações.")]
       : ranked.length
         ? ranked.map(({ f, razoes }) =>
-            node("p", f.title + " · Em comum: " + razoes.join(", ")),
+            node("p", nome(f) + " · Em comum: " + razoes.map(genero).join(", ")),
           )
         : [
             node(
@@ -307,13 +326,11 @@ function suggest() {
 }
 function cards() {
   const list = filmes
-    .filter((f) =>
-      f.title.toLowerCase().includes($("search").value.toLowerCase()),
-    )
+    .filter((f) => jogo.combina(f, $("search").value))
     .slice(0, 12);
   $("ratings").replaceChildren(
     ...list.map((f) => {
-      const l = node("label", f.title),
+      const l = node("label", nome(f)),
         select = node("select", "");
       for (let n = 0; n <= 5; n++)
         select.add(

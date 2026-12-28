@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   CHAVE, CHAVE_ANTIGA, MODOS, preparar, titulo, normal, censura, dicas, elencoAberto, redeAberta, detalhe,
-  migrar, carregar, estado, registrar, sequencia, partilha,
+  migrar, carregar, estado, registrar, sequencia, partilha, chaveDe, idiomaDe, GENERO, PAIS,
 } from "../jogo/cinedle.mjs";
 
 const filmes = JSON.parse(readFileSync(new URL("../jogo/filmes.json", import.meta.url)));
@@ -172,4 +172,84 @@ test("o texto para copiar tem o número, o modo e o endereço", () => {
   assert.equal(t.split("\n")[1], "🟩".repeat(8));
   assert.ok(t.endsWith("https://exemplo/"));
   assert.match(partilha("grafo", cinema, e, 0, 1, "x"), /\n🟥🟩\nx$/u);
+});
+
+/* tradução */
+
+const traducao = JSON.parse(readFileSync(new URL("../jogo/traducao.json", import.meta.url)));
+const pt = preparar(filmes, traducao, "pt"),
+  en = preparar(filmes, traducao, "en");
+
+test("todo filme tem título e sinopse em português", () => {
+  assert.deepEqual(Object.keys(traducao), filmes.map(chaveDe));
+  pt.F.forEach((f, i) => {
+    const t = traducao[chaveDe(f)];
+    assert.ok(f.nome.trim(), f.title);
+    assert.ok(t.s?.trim() && t.s !== filmes[i].plot, f.title);
+    assert.equal(f.plot, t.s);
+    assert.ok(!`${f.nome}${t.s}`.includes("\u2014"), f.title);
+    // o título original acompanha sempre que o da tela for outro
+    assert.equal(f.original, f.nome === en.F[i].nome ? "" : en.F[i].nome);
+  });
+  assert.equal(pt.F[id("Shawshank Redemption, The")].nome, "Um Sonho de Liberdade");
+  assert.equal(en.F[id("Shawshank Redemption, The")].nome, "The Shawshank Redemption");
+});
+
+test("em inglês, nome e sinopse ficam como na base", () => {
+  en.F.forEach((f, i) => {
+    assert.equal(f.nome, F[i].nome);
+    assert.equal(f.plot, filmes[i].plot);
+    assert.equal(f.original, "");
+    assert.deepEqual(censura(f), censura(F[i]));
+  });
+});
+
+test("a busca aceita o título em português e o original nos dois idiomas", () => {
+  for (const c of [pt, en]) {
+    const acha = (texto, title) => assert.ok(c.sugerir(texto).includes(id(title)), texto);
+    acha("um sonho de liberdade", "Shawshank Redemption, The");
+    acha("SHAWSHANK", "Shawshank Redemption, The");
+    acha("poderoso chefao", "Godfather, The");
+    acha("the godfather", "Godfather, The");
+    acha("Câmara Secreta", "Harry Potter and the Chamber of Secrets");
+    acha("fabuleux destin", "Amelie (Fabuleux destin d'Amélie Poulain, Le)");
+    c.F.forEach((f, i) => assert.ok(c.sugerir(f.nome).includes(i), f.nome));
+  }
+});
+
+test("a sinopse em português não entrega o título traduzido nem o original", () => {
+  pt.F.forEach((f, i) => {
+    const partes = censura(f);
+    assert.equal(partes.map((p) => p.texto).join(""), f.plot);
+    const visivel = ` ${normal(partes.map((p) => (p.escondido ? "#" : p.texto)).join(""))} `;
+    for (const nome of [f.nome, en.F[i].breve])
+      if (normal(nome).length > 2) assert.ok(!visivel.includes(` ${normal(nome)} `), `${nome}: ${visivel}`);
+  });
+  const escondidas = (title) => censura(pt.F[id(title)]).filter((p) => p.escondido).map((p) => normal(p.texto));
+  assert.ok(escondidas("Matrix Reloaded, The").every((p) => ["matrix", "reloaded"].includes(p)));
+  assert.ok(escondidas("Godfather, The").every((p) => ["poderoso", "chefao", "godfather"].includes(p)));
+  assert.ok(escondidas("Avengers: Age of Ultron").includes("ultron"));
+});
+
+test("trocar de idioma não muda o filme do dia, as cores nem o progresso salvo", () => {
+  for (const modo of Object.keys(MODOS))
+    for (let d = DIA; d < DIA + 400; d++) assert.equal(pt.sorteio(modo, d), cinema.sorteio(modo, d));
+  const salvo = { modos: { classico: { ...migrar(v1), dia: DIA, chutes: [5, 2] } } };
+  const E = carregar(armazem({ [CHAVE]: JSON.stringify(salvo) }));
+  assert.equal(idiomaDe(E), "pt"); // progresso anterior à tradução
+  E.idioma = "en";
+  const depois = carregar(armazem({ [CHAVE]: JSON.stringify(E) }));
+  assert.equal(idiomaDe(depois), "en");
+  assert.deepEqual(estado(depois, "classico", DIA).chutes, [5, 2]);
+  assert.equal(depois.modos.classico.seq, 3);
+  const cores = (c) => c.compara(5, 2).map((p) => p.k);
+  assert.deepEqual(cores(pt), cores(cinema));
+  assert.deepEqual(cores(en), cores(cinema));
+});
+
+test("país sem tradução não aparece na tela", () => {
+  for (const f of filmes) {
+    for (const p of f.countries) assert.ok(PAIS[p], p);
+    for (const g of f.genres) assert.ok(GENERO[g], g);
+  }
 });
