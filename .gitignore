@@ -15,3 +15,8 @@ build/
 .venv/
 __pycache__/
 web/app.js
+CLAUDE.md
+.claude/
+.context/
+ROADMAP.md
+TASK.md

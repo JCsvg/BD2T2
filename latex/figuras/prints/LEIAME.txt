@@ -1,4 +1,4 @@
-Prints do PDF. Nome numerado (P01-..., P02-...), lista em ROADMAP.md, etapa 13.
+Prints do PDF. Nome numerado (P01-..., P02-...).
 .txt  saida do cypher-shell, salva por redirecionamento pelo script de src/, sem edicao.
       No PDF: \saidatexto{P09-top-filmes}{legenda}
 .png  captura do Neo4j Browser (grafo, plano de EXPLAIN).
