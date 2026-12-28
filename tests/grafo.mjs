@@ -1,7 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { indexar, caminho, desafio, afinidade } from "../jogo/grafo.mjs";
+import {
+  indexar,
+  caminho,
+  desafio,
+  afinidade,
+  qtdFilmes,
+} from "../jogo/grafo.mjs";
 const filmes = JSON.parse(
   readFileSync(new URL("../jogo/filmes.json", import.meta.url)),
 );
@@ -27,4 +33,9 @@ test("recomendação não repete filme avaliado", () => {
   const r = afinidade(filmes, m);
   assert.equal(r.length, 6);
   assert.ok(r.every((x) => !m.has(x.f) && x.razoes.length));
+});
+test("a contagem de filmes usa o singular só para um", () => {
+  assert.equal(qtdFilmes(1), "1 filme");
+  assert.equal(qtdFilmes(0), "0 filmes");
+  assert.equal(qtdFilmes(2), "2 filmes");
 });

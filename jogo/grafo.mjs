@@ -60,3 +60,4 @@ export function afinidade(filmes, notas) {
     .sort((a, b) => b.pontos - a.pontos || b.f.rating - a.f.rating)
     .slice(0, 6);
 }
+export const qtdFilmes = (n) => `${n} ${n === 1 ? "filme" : "filmes"}`;

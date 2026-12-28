@@ -1,4 +1,4 @@
-import { indexar, caminho, desafio, afinidade } from "./grafo.mjs";
+import { indexar, caminho, desafio, afinidade, qtdFilmes } from "./grafo.mjs";
 import { iniciar } from "./jogar.mjs";
 const $ = (id) => document.getElementById(id);
 const filmes = await fetch("./filmes.json").then((r) => r.json());
@@ -167,7 +167,7 @@ function explore() {
     ),
   );
   $("result").textContent = path.length
-    ? path.length - 1 + " filmes no menor caminho"
+    ? qtdFilmes(path.length - 1) + " no menor caminho"
     : "Sem caminho. Confira os nomes, o ano e as exclusões.";
   draw(
     path.flatMap(({ ator, filme }) => [
@@ -196,8 +196,8 @@ function explore() {
         node("h2", n),
         node(
           "p",
-          list.length +
-            " filmes · " +
+          qtdFilmes(list.length) +
+            " · " +
             Object.keys(genres)
               .sort((x, y) => genres[y] - genres[x])
               .slice(0, 3)
